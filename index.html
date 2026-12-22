@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:wght@600&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#eef3f5);--soft:light-dark(#53626a,#a3b4bd);--panel:light-dark(#e3ecf0,#1b2930);--line:light-dark(#c9d5db,#314149);--slate:light-dark(#22617f,#7fc0de);--red:light-dark(#c70d08,#ff7a70);--edit:light-dark(#fff3c4,#463a10);--on:light-dark(#fff,#10191e)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#eef3f5);--soft:light-dark(#53626a,#a3b4bd);--panel:light-dark(#e3ecf0,#1b2930);--line:light-dark(#c9d5db,#314149);--slate:light-dark(#22617f,#7fc0de);--red:light-dark(#c70d08,#ff7a70);--edit:light-dark(#fff3c4,#463a10);--on:light-dark(#fff,#10191e)}
+:root,:root[data-theme]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -143,6 +143,7 @@ $('json').onclick=()=>{const V=plain('views'),I=plain('images'),many=new Set(['p
  give('eo-story-inputs.json',JSON.stringify(plain('stories').map(s=>({...Object.fromEntries(Object.entries(s).map(([k,v])=>[k,many.has(k)?v.split('\n').filter(Boolean):v])),views:V.filter(v=>v.story_id===s.story_id),image_details:I.filter(i=>i.story_id===s.story_id)})),null,2))};
 addEventListener('claude:export',e=>e.detail.setRows('#tb',plain(tab).map(r=>Object.fromEntries(COLS[tab].filter(c=>c[0]!=='thumb').map(c=>[c[1],r[c[0]]])))));
 async function start(){
+ if(location.protocol==='file:'){say('This page needs its server. In the project folder run: python serve.py   then open http://localhost:8000',1);return}
  try{const L=await Promise.all([...TABS,'thumbs'].map(f=>fetch(f+'.json').then(r=>{if(!r.ok)throw 0;return r.json()})));TABS.forEach((t,i)=>base[t]=L[i]);thumbs=L[3]}catch{say('The rows could not be loaded. Reload the page.',1);return}
  ver=await fetch('verification.json').then(r=>r.ok?r.json():{}).catch(()=>({}));
  sug=await fetch('paper_suggestions.json').then(r=>r.ok?r.json():{}).then(d=>d.stories||{}).catch(()=>({}));
