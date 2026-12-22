@@ -174,7 +174,7 @@ covid-co2-img-5,covid-co2,In story,https://admin.eoportal.org/documents/163813/6
 covid-co2-img-6,covid-co2,In story,https://global.jaxa.jp/projects/sat/gosat/images/gosat_main_001.jpg,,,Impacts on Greenhouse Gases
 covid-co2-img-7,covid-co2,In story,https://raw.githubusercontent.com/eurodatacube/eodash-assets/main/collections/N2_CO2_mean/CO2_figure1.png,,,Regional Scale Changes in CO2
 covid-co2-img-8,covid-co2,In story,https://raw.githubusercontent.com/eurodatacube/eodash-assets/main/collections/N2_CO2_mean/CO2_figure2.png,,,CO2 Changes in Large Urban Areas
-covid-no2-img-1,covid-no2,In story,https://raw.githubusercontent.com/eurodatacube/eodash-assets/main/stories/covid-no2/hero.jpg,,,Covid-19 Impacts on Air Quality
+covid-no2-img-1,covid-no2,Cover,https://raw.githubusercontent.com/eurodatacube/eodash-assets/main/stories/covid-no2/hero.jpg,,,
 covid-no2-img-2,covid-no2,Logo,https://raw.githubusercontent.com/eurodatacube/eodash-assets/refs/heads/main/logos/esa.jpg,ESA,,Effect of lockdown on Nitrogen Dioxide
 covid-no2-img-3,covid-no2,Logo,https://raw.githubusercontent.com/eurodatacube/eodash-assets/refs/heads/main/logos/nasa.jpeg,NASA,,Effect of lockdown on Nitrogen Dioxide
 covid-no2-img-4,covid-no2,Logo,https://raw.githubusercontent.com/eurodatacube/eodash-assets/refs/heads/main/logos/jaxa.jpeg,JAXA,,Effect of lockdown on Nitrogen Dioxide
@@ -182,7 +182,7 @@ covid-no2-img-5,covid-no2,In story,http://www.esa.int/var/esa/storage/images/esa
 covid-no2-img-6,covid-no2,In story,https://raw.githubusercontent.com/eurodatacube/eodash-assets/main/collections/N1_NO2_trilateral/OMI.png,,,Covid-19 Impacts on Air Quality
 covid-no2-img-7,covid-no2,In story,https://raw.githubusercontent.com/eurodatacube/eodash-assets/main/collections/N1_NO2_trilateral/TROPOMI_India.png,,,Covid-19 Impacts on Air Quality
 covid-no2-img-8,covid-no2,In story,https://raw.githubusercontent.com/eurodatacube/eodash-assets/main/collections/N1_NO2_trilateral/NO2_China.png,,,Covid-19 Impacts on Air Quality
-early_rice_planting-img-1,early_rice_planting,In story,https://raw.githubusercontent.com/eurodatacube/eodash-assets/main/stories/Earth%20Observing%20Dashboard-Agriculture-Rice/hero.jpg,,,Covid-19 Impacts on Rice Planting
+early_rice_planting-img-1,early_rice_planting,Cover,https://raw.githubusercontent.com/eurodatacube/eodash-assets/main/stories/Earth%20Observing%20Dashboard-Agriculture-Rice/hero.jpg,,,
 early_rice_planting-img-2,early_rice_planting,Logo,https://raw.githubusercontent.com/eurodatacube/eodash-assets/refs/heads/main/logos/esa.jpg,ESA,,Early Rice Planting in Sacramento (California)
 early_rice_planting-img-3,early_rice_planting,Logo,https://raw.githubusercontent.com/eurodatacube/eodash-assets/refs/heads/main/logos/nasa.jpeg,NASA,,Early Rice Planting in Sacramento (California)
 early_rice_planting-img-4,early_rice_planting,Logo,https://raw.githubusercontent.com/eurodatacube/eodash-assets/refs/heads/main/logos/jaxa.jpeg,JAXA,,Early Rice Planting in Sacramento (California)

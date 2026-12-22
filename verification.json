@@ -1,0 +1,157 @@
+{
+ "ghg-vulcan-ffco2": {
+  "status": "OK",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "ok",
+    "field": "collection_ids",
+    "text": "vulcan-ffco2-yeargrid-v4 exists at earth.gov/ghgcenter/api/stac; title \"Vulcan Fossil Fuel CO₂ Emissions v4.0\" matches."
+   },
+   {
+    "level": "ok",
+    "field": "licenses",
+    "text": "CC-BY-NC-4.0 matches the STAC record."
+   },
+   {
+    "level": "ok",
+    "field": "papers_in_story",
+    "text": "DOI 10.1029/2020JD032974 is Gurney et al. 2020, JGR Atmospheres. It is the paper the GHG Center lists as the key publication for this dataset. No v4.0 paper exists yet; the GHG Center says an ORNL DAAC data citation is coming."
+   },
+   {
+    "level": "fix",
+    "field": "notes",
+    "text": "The note says v4.0 covers 2011-2021. The STAC API has 12 yearly items, 2010-2021, and the GHG Center page says 2010-2021. Only the collection's extent field says 2011."
+   },
+   {
+    "level": "info",
+    "field": "notes",
+    "text": "The GHG Center says values shown before May 2025 were off by a factor of 44/12 and have since been corrected."
+   }
+  ]
+ },
+ "ghg-odiac-ffco2": {
+  "status": "OK",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "ok",
+    "field": "collection_ids",
+    "text": "odiac-ffco2-monthgrid-v2025 exists; title matches; monthly items, 2000-2024."
+   },
+   {
+    "level": "ok",
+    "field": "licenses",
+    "text": "CC-BY-4.0 matches the STAC record."
+   },
+   {
+    "level": "ok",
+    "field": "papers_in_story",
+    "text": "essd-10-87-2018 is Oda, Maksyutov & Andres 2018 (ODIAC2016), one of the two key publications the GHG Center lists."
+   },
+   {
+    "level": "info",
+    "field": "papers_in_story",
+    "text": "The other key publication is Oda & Maksyutov 2011, https://doi.org/10.5194/acp-11-543-2011. The data citation is DOI 10.17595/20170411.001 (ODIAC2025). Consider adding both."
+   }
+  ]
+ },
+ "ghg-black-marble": {
+  "status": "Needs fix",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "ok",
+    "field": "collection_ids",
+    "text": "VIIRS_SNPP_DayNightBand_At_Sensor_Radiance exists; title, CC0-1.0 license and 2020-11-18 to 2025-08-18 daily range all match."
+   },
+   {
+    "level": "ok",
+    "field": "papers_in_story",
+    "text": "NTRS 20180003019 is Román et al., \"NASA's Black Marble Nighttime Lights Product Suite\", which describes this product family. The source data DOI 10.5067/VIIRS/VNP46A1_NRT.002 resolves."
+   },
+   {
+    "level": "fix",
+    "field": "raster_url",
+    "text": "The collection has no STAC items, so the GHG raster API cannot serve it. It only points to NASA GIBS map tiles: https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/wmts.cgi (layer VIIRS_SNPP_DayNightBand_At_Sensor_Radiance, confirmed in GetCapabilities)."
+   }
+  ]
+ },
+ "ghg-omi-no2": {
+  "status": "Needs fix",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "ok",
+    "field": "collection_ids",
+    "text": "OMI_tropospheric_no2-eie exists; title, MIT license and 2005-2022 range match."
+   },
+   {
+    "level": "ok",
+    "field": "papers_in_story",
+    "text": "DOI 10.5194/amt-14-455-2021 is Lamsal et al. 2021, the OMI NO₂ standard product v4.0 paper."
+   },
+   {
+    "level": "fix",
+    "field": "veda_collection_ids",
+    "text": "The GHG Center record has 0 items of its own; its items link points to VEDA collection OMI_trno2-COG (18 yearly items, 2005-2022, MIT). veda_collection_ids should be OMI_trno2-COG, veda_stac_url https://openveda.cloud/api/stac, and raster_url probably https://openveda.cloud/api/raster rather than the GHG raster API."
+   },
+   {
+    "level": "info",
+    "field": "notes",
+    "text": "The data is yearly; the note could say \"2005 to 2022, yearly\"."
+   }
+  ]
+ },
+ "ElNinoPart4": {
+  "status": "Needs fix",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "ok",
+    "field": "collection_ids",
+    "text": "Lakes_S2L2A and alos2_floods are both in the catalog, both list this story, and both STAC URLs return 200. Satellites (Sentinel-2, ALOS-2) and agencies (European Commission, ESA, JAXA) match the catalog."
+   },
+   {
+    "level": "ok",
+    "field": "map_views",
+    "text": "11 map steps, matching the source. The coordinates, zoom, WMS layers and dates for each step match the source."
+   },
+   {
+    "level": "ok",
+    "field": "views.caption",
+    "text": "Fixed in harvest.py on 2026-12-22. Each step now has a caption column (the heading of the step) and a section column (the nearest ## heading). All 11 captions match the story; step 9 has none in the source."
+   },
+   {
+    "level": "ok",
+    "field": "views 5-7",
+    "text": "Fixed in harvest.py on 2026-12-22: steps 5-7 now have dates 2023-02-21T08:00, 2023-02-24T08:00 and 2023-03-14T08:00, read from the GSMaP tile URL. No catalog collection is assigned: the closest record, \"precipitation\" (Precipitation from GSMaP), is not listed in this story's front matter."
+   },
+   {
+    "level": "source",
+    "field": "views step 1",
+    "text": "Problem in the story itself: step 1's caption says 26 October 2023, but its map shows 2023-09-26."
+   },
+   {
+    "level": "source",
+    "field": "views step 7",
+    "text": "The caption says \"Final landfall in Quelimane\", which was on about 11 March 2023, but the map shows rain for 2023-03-14. Worth checking."
+   },
+   {
+    "level": "source",
+    "field": "stac_url",
+    "text": "Lakes_S2L2A's STAC extent ends 2023-06-08, before the story's map dates (Sept-Nov 2023). The map still works because it calls Sentinel Hub directly."
+   },
+   {
+    "level": "source",
+    "field": "papers_in_story",
+    "text": "The only paper, 10.1029/2024GL111964 (Chen et al. 2024, GRL), is about tropical cyclone activity in the North Pacific and Atlantic in 2023. The story cites it for Cyclone Freddy, a South Indian Ocean storm. Check whether it is the right citation."
+   },
+   {
+    "level": "fix",
+    "field": "images",
+    "text": "5 of 10 story images did not load in Chrome: Copernicus FloodsKenya (redirects to eu-space.europa.eu), Earth Observatory tcfreddy_vir_2023067 (no connection), Earthdata Flooding_Moz_Malawi (403), JAXA alos2_main_001 (403, may only block hotlinking), Lifegate cyclone photo (no connection). The cover image and the 3 logos load."
+   }
+  ]
+ }
+}

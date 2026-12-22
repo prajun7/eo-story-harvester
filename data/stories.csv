@@ -241,7 +241,7 @@ Paris Airport Charles de Gaule
 Copernicus Sentinel-2",,2,3,669,Not checked,
 12,eodashboard.org,algal-blooms,Global warming and environmental pollution have led to a rise in the number and severity of HAB outbreaks,Read more about how satellites track phytoplankton’s algal blooms and its impact on tourism and fisheries,,Earth,oceans,"algae
 phytoplankton
-marine",Yes,2025-01-01,https://eodashboard.org/story/?id=algal-blooms,https://raw.githubusercontent.com/ESA-eodashboards/eodashboard-narratives/main/algal-blooms.md,,,"N3a2_chl_concentration
+marine",Yes,2025-01-01,https://eodashboard.org/story/?id=algal-blooms,https://raw.githubusercontent.com/ESA-eodashboards/eodashboard-narratives/main/algal-blooms.md,,https://doi.org/10.1007/s10872-005-0074-7,"N3a2_chl_concentration
 N11_ocean_primary_productivity",https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/N11_ocean_primary_productivity/collection.json,N3a2_chl_concentration,,,,,,GCOM-C,JAXA,,https://raw.githubusercontent.com/eurodatacube/eodash/c59adc7d580c6ced1f85a44c5bdd18bf94b3c9ee/app/public/data/story-images/A2019267212500.CalifornaiCoastalBloom.jpg,"https://raw.githubusercontent.com/eurodatacube/eodash/c59adc7d580c6ced1f85a44c5bdd18bf94b3c9ee/app/public/data/story-images/NASA%20Ocean%20Fig%201.png
 https://raw.githubusercontent.com/eurodatacube/eodash/c59adc7d580c6ced1f85a44c5bdd18bf94b3c9ee/app/public/data/story-images/NASA%20Ocean%20Fig%202.png",,,,"Global warming and environmental pollution have led to a rise in the number and severity of HAB outbreaks
 Satellites Track Phytoplankton’s Algal Blooms and its Impact on Tourism and Fisheries
@@ -287,7 +287,7 @@ Open Science
 References
 Contributors",,3,11,2477,Not checked,
 14,eodashboard.org,atmosphere-combustion-intro,"NASA, ESA and JAXA, Working Together to Monitor our Atmosphere","Traffic, wildfires, and power plants all emit air pollutants and greenhouse gases as a product of combustion",,Earth,atmosphere,"wildfire
-pollution",Yes,2025-01-01,https://eodashboard.org/story/?id=atmosphere-combustion-intro,https://raw.githubusercontent.com/ESA-eodashboards/eodashboard-narratives/main/atmosphere-combustion-intro.md,,,"N1_NO2
+pollution",Yes,2025-01-01,https://eodashboard.org/story/?id=atmosphere-combustion-intro,https://raw.githubusercontent.com/ESA-eodashboards/eodashboard-narratives/main/atmosphere-combustion-intro.md,,https://doi.org/10.1038/s41558-020-0797-x,"N1_NO2
 N1_SO2
 N1_CO
 N2_CO2_jaxa_gosat
@@ -303,8 +303,8 @@ N1_NO2
 N1_SO2
 CO_3_daily",https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/CO_3_daily/collection.json,"N1_CO
 N1_NO2
-N1_SO2","EPA_Forest_fire_Methane_Daily
-EPA_Field_burning_Monthly
+N1_SO2","EPA_Field_burning_Monthly
+EPA_Forest_fire_Methane_Daily
 EPA_Forest_fire_Methane_Yearly",,,,services.sentinel-hub.com,Sentinel-5P,ESA,,https://raw.githubusercontent.com/eurodatacube/eodash/c59adc7d580c6ced1f85a44c5bdd18bf94b3c9ee/app/public/data/story-images/8-wildfires.jpg,"https://raw.githubusercontent.com/eurodatacube/eodash/c59adc7d580c6ced1f85a44c5bdd18bf94b3c9ee/app/public/data/story-images/Carbon_monoxide_from_fires_in_Australia_article.jpg
 https://raw.githubusercontent.com/eurodatacube/eodash/c59adc7d580c6ced1f85a44c5bdd18bf94b3c9ee/app/public/data/story-images/Monitoring_air_quality_pillars.jpg",,,"https://eodashboard.org/explore
 https://eodashboard.org/explore?indicator=N1_CO
@@ -322,7 +322,12 @@ Map Tour Example
 09 November 2019
 Open Science",,6,2,907,Not checked,
 16,eodashboard.org,biomass-harmonization-activity,A view from space monitors land cover and tree to track aboveground biomass and carbon content,Read more about taking stock of global biomass maps,,Earth,biomass,"forest
-carbon",Yes,2025-01-01,https://eodashboard.org/story/?id=biomass-harmonization-activity,https://raw.githubusercontent.com/ESA-eodashboards/eodashboard-narratives/main/biomass-harmonization-activity.md,,,"nceo_africa_2017
+carbon",Yes,2025-01-01,https://eodashboard.org/story/?id=biomass-harmonization-activity,https://raw.githubusercontent.com/ESA-eodashboards/eodashboard-narratives/main/biomass-harmonization-activity.md,,"https://doi.org/10.5281/zenodo.7245450
+https://doi.org/10.1126/sciadv.abe1603
+https://doi.org/10.1016/j.rse.2020.112238
+https://doi.org/10.5281/zenodo.3928660
+https://doi.org/10.1126/sciadv.abc7447
+https://doi.org/10.5194/bg-13-4291-2016","nceo_africa_2017
 RECCAP2_6_deforested_biomass
 RECCAP2_7_degraded_biomass
 RECCAP2_8_edge_biomass_change
@@ -341,11 +346,11 @@ https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/RECCAP2_9_inta
 https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/RECCAP2_5_SF_biomass_growth/collection.json
 https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/FNF_Palsar/collection.json
 https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/ESDC_kndvi/collection.json
-https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/ESDC_net_ecosystem_exchange/collection.json",E10e_ndvi,"RECCAP2_12_intact_biomass_change_trend_mean
+https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/ESDC_net_ecosystem_exchange/collection.json",E10e_ndvi,"RECCAP2_10_intact_biomass_change_smooth_max
+RECCAP2_11_intact_biomass_change_smooth_mean
+RECCAP2_12_intact_biomass_change_trend_mean
 RECCAP2_2_AGC_LVOD_amazonia_smooth_max_crop
 RECCAP2_3_AGC_LVOD_amazonia_smooth_mean_crop
-RECCAP2_10_intact_biomass_change_smooth_max
-RECCAP2_11_intact_biomass_change_smooth_mean
 RECCAP2_4_AGC_LVOD_amazonia_trend_mean_crop",nceo_africa_2017,https://openveda.cloud/api/stac,https://openveda.cloud/api/raster,openveda.cloud,"Other
 SMOS
 ALOS
@@ -373,7 +378,10 @@ Explore Datasets
 Aboveground Woody Biomass",,1,2,826,Not checked,
 17,eodashboard.org,cairo-farmlands,Farmlands North of Cairo absorb so much atmospheric CO2 it can be measured from space,Satellite observations of solar-induced fluorescence shed light on plant photosynthetic activity,,Earth,atmosphere,"carbon
 crops
-co2",Yes,2025-01-01,https://eodashboard.org/story/?id=cairo-farmlands,https://raw.githubusercontent.com/ESA-eodashboards/eodashboard-narratives/main/cairo-farmlands.md,https://doi.org/10.22002/D1.1347,,"N2_CO2_jaxa_gosat
+co2",Yes,2025-01-01,https://eodashboard.org/story/?id=cairo-farmlands,https://raw.githubusercontent.com/ESA-eodashboards/eodashboard-narratives/main/cairo-farmlands.md,https://doi.org/10.22002/D1.1347,"https://doi.org/10.1038/s41558-020-0797-x
+https://doi.org/10.1029/2018GL079031
+https://doi.org/10.5270/esa-s5p_innovation-sif-20180501_20210320-v2.1-202104
+https://doi.org/10.5194/essd2021-199","N2_CO2_jaxa_gosat
 SIF_solar_induced_chlorophyll_fluorescence
 N1_NO2_jaxa
 N2_CO2_mean
@@ -415,8 +423,8 @@ SITI_IS2SITMOGR4-cog",https://esa-eodashboards.github.io/eodashboard-catalog/tri
 SIC_sea_ice_thickness_cryosat
 SIE_sea_ice_thickness_envisat",,IS2SITMOGR4-cog,https://openveda.cloud/api/stac,https://openveda.cloud/api/raster,,ICESat-2,NASA,,https://raw.githubusercontent.com/eurodatacube/eodash/c59adc7d580c6ced1f85a44c5bdd18bf94b3c9ee/app/public/data/story-images/1-sea-ice.jpg,,,,,An International Collaboration for Understanding Changes in Arctic Sea Ice,,0,0,409,Not checked,
 19,eodashboard.org,covid-cars,Covid-19 Impact on the Automotive Industry,"The effect of lockdown on the automotive industry, observed from space",,Earth,covid-19,cars,Yes,2025-01-01,https://eodashboard.org/story/?id=covid-cars,https://raw.githubusercontent.com/ESA-eodashboards/eodashboard-narratives/main/covid-cars.md,,,E9_car_containers,,E9_car_containers,"car_containers
-OW_Covid_19_vaccinations_trilateral
-GG_Google_Mobility_Data_trilateral",,,,,,,,https://raw.githubusercontent.com/eurodatacube/eodash-assets/main/stories/covid-cars-containers/hero.jpg,"https://raw.githubusercontent.com/eurodatacube/eodash-assets/main/collections/E9_car_containers/Tri_E8.png
+GG_Google_Mobility_Data_trilateral
+OW_Covid_19_vaccinations_trilateral",,,,,,,,https://raw.githubusercontent.com/eurodatacube/eodash-assets/main/stories/covid-cars-containers/hero.jpg,"https://raw.githubusercontent.com/eurodatacube/eodash-assets/main/collections/E9_car_containers/Tri_E8.png
 https://raw.githubusercontent.com/eurodatacube/eodash-assets/main/collections/E9_car_containers/Tri_1_E8.png
 https://safety4sea.com/wp-content/uploads/2023/07/shutterstock_669659890.jpg
 https://raw.githubusercontent.com/eurodatacube/eodash-assets/main/collections/E9_car_containers/JP02-E9-Fig1.png
@@ -433,13 +441,13 @@ https://raw.githubusercontent.com/eurodatacube/eodash-assets/main/collections/E9
 Japan: Port of Nagoya
 Singapore terminal
 Los Angeles International Airport",,0,14,1441,Not checked,
-20,eodashboard.org,covid-co2,Covid-19 Impacts on Greenhouse Gases,Effect of lockdown on Carbon Dioxide,,Earth,covid-19,co2,Yes,2025-01-01,https://eodashboard.org/story/?id=covid-co2,https://raw.githubusercontent.com/ESA-eodashboards/eodashboard-narratives/main/covid-co2.md,https://www.nature.com/articles/s41558-020-0797-x,,"N2_CO2_mean
+20,eodashboard.org,covid-co2,Covid-19 Impacts on Greenhouse Gases,Effect of lockdown on Carbon Dioxide,,Earth,covid-19,co2,Yes,2025-01-01,https://eodashboard.org/story/?id=covid-co2,https://raw.githubusercontent.com/ESA-eodashboards/eodashboard-narratives/main/covid-co2.md,https://www.nature.com/articles/s41558-020-0797-x,https://doi.org/10.1038/s41558-020-0797-x,"N2_CO2_mean
 N2_CO2_jaxa_gosat
 N1_NO2_trilateral
 CV_Covid_19_cases","https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/N2_CO2_mean/collection.json
 https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/N2_CO2_jaxa_gosat/collection.json","N1_NO2_trilateral
-CV_Covid_19_cases","OW_Covid_19_vaccinations_trilateral
-GG_Google_Mobility_Data_trilateral",co2-mean,https://openveda.cloud/api/stac,https://openveda.cloud/api/raster,,"OCO-2
+CV_Covid_19_cases","GG_Google_Mobility_Data_trilateral
+OW_Covid_19_vaccinations_trilateral",co2-mean,https://openveda.cloud/api/stac,https://openveda.cloud/api/raster,,"OCO-2
 GOSAT","NASA
 JAXA",,https://raw.githubusercontent.com/eurodatacube/eodash-assets/main/stories/covid-co2/hero.jpg,"https://admin.eoportal.org/documents/163813/6584772/OCO-2.jpg/c03826f2-7e52-558f-4282-e35a239c599e?t=1667648517773
 https://global.jaxa.jp/projects/sat/gosat/images/gosat_main_001.jpg
@@ -451,20 +459,18 @@ CO2 Changes in Large Urban Areas",,0,4,1172,Not checked,
 N1_NO2
 CV_Covid_19_cases",,"N1_NO2_trilateral
 N1_NO2
-CV_Covid_19_cases","Tropospheric Column NO₂ by Sentinel-5P TROPOMI (Daily)
+CV_Covid_19_cases","GG_Google_Mobility_Data_trilateral
 OW_Covid_19_vaccinations_trilateral
-GG_Google_Mobility_Data_trilateral",,,,,,,,"""https://raw.githubusercontent.com/eurodatacube/eodash-assets/main/stories/covid-no2/hero.jpg""","https://raw.githubusercontent.com/eurodatacube/eodash-assets/main/stories/covid-no2/hero.jpg
-http://www.esa.int/var/esa/storage/images/esa_multimedia/images/2020/04/nitrogen_dioxide_concentrations_over_europe/21956023-2-eng-GB/Nitrogen_dioxide_concentrations_over_Europe_pillars.jpg
+Tropospheric Column NO₂ by Sentinel-5P TROPOMI (Daily)",,,,,,,,https://raw.githubusercontent.com/eurodatacube/eodash-assets/main/stories/covid-no2/hero.jpg,"http://www.esa.int/var/esa/storage/images/esa_multimedia/images/2020/04/nitrogen_dioxide_concentrations_over_europe/21956023-2-eng-GB/Nitrogen_dioxide_concentrations_over_Europe_pillars.jpg
 https://raw.githubusercontent.com/eurodatacube/eodash-assets/main/collections/N1_NO2_trilateral/OMI.png
 https://raw.githubusercontent.com/eurodatacube/eodash-assets/main/collections/N1_NO2_trilateral/TROPOMI_India.png
-https://raw.githubusercontent.com/eurodatacube/eodash-assets/main/collections/N1_NO2_trilateral/NO2_China.png",,,,Covid-19 Impacts on Air Quality,,0,5,516,Not checked,
+https://raw.githubusercontent.com/eurodatacube/eodash-assets/main/collections/N1_NO2_trilateral/NO2_China.png",,,,Covid-19 Impacts on Air Quality,,0,4,516,Not checked,
 22,eodashboard.org,early_rice_planting,Covid-19 Impacts on Rice Planting,Early Rice Planting in Sacramento (California),,Earth,covid-19,agriculture,Yes,2025-01-01,https://eodashboard.org/story/?id=early_rice_planting,https://raw.githubusercontent.com/ESA-eodashboards/eodashboard-narratives/main/early_rice_planting.md,,,"E10c_rice_planting
 CV_Covid_19_cases",,"E10c_rice_planting
-CV_Covid_19_cases","rice_planting
-CV_Covid_19_cases_trilateral
-OW_Covid_19_vaccinations_trilateral
-GG_Google_Mobility_Data_trilateral",,,,8ib71h0627.execute-api.us-east-1.amazonaws.com,,,,"""https://raw.githubusercontent.com/eurodatacube/eodash-assets/main/stories/Earth%20Observing%20Dashboard-Agriculture-Rice/hero.jpg""","https://raw.githubusercontent.com/eurodatacube/eodash-assets/main/stories/Earth%20Observing%20Dashboard-Agriculture-Rice/hero.jpg
-https://raw.githubusercontent.com/eurodatacube/eodash-assets/main/collections/E10c_rice_planting/US07-E10c-Fig1.png
+CV_Covid_19_cases","CV_Covid_19_cases_trilateral
+rice_planting
+GG_Google_Mobility_Data_trilateral
+OW_Covid_19_vaccinations_trilateral",,,,8ib71h0627.execute-api.us-east-1.amazonaws.com,,,,https://raw.githubusercontent.com/eurodatacube/eodash-assets/main/stories/Earth%20Observing%20Dashboard-Agriculture-Rice/hero.jpg,"https://raw.githubusercontent.com/eurodatacube/eodash-assets/main/collections/E10c_rice_planting/US07-E10c-Fig1.png
 https://raw.githubusercontent.com/eurodatacube/eodash-assets/main/collections/E10c_rice_planting/US07-E10c-Fig2.png
 https://raw.githubusercontent.com/eurodatacube/eodash-assets/main/collections/E10c_rice_planting/US07-E10c-Fig3a.png
 https://raw.githubusercontent.com/eurodatacube/eodash-assets/main/collections/E10c_rice_planting/US07-E10c-Fig3b.png
@@ -481,13 +487,13 @@ https://raw.githubusercontent.com/eurodatacube/eodash-assets/main/collections/E1
 Observation and Analysis Results
 NDVI Time Series
 Machine Learning
-Multi-mission approach",,1,15,1667,Not checked,
+Multi-mission approach",,1,14,1667,Not checked,
 23,eodashboard.org,el_nino_part_3_food_security,El Niño 2023-2024: Impacts on food security,,,Earth,agriculture,food-security,Yes,2025-01-01,https://eodashboard.org/story/?id=el_nino_part_3_food_security,https://raw.githubusercontent.com/ESA-eodashboards/eodashboard-narratives/main/el_nino_part_3_food_security.md,"https://www.sciencedirect.com/science/article/abs/pii/S0308521X22002001
 https://www.mdpi.com/2073-4395/13/5/1339
 https://doi.org/10.1016/j.plaphy.2017.03.011
-https://doi.org/10.3390/agronomy13051339",,N6_geoglam,https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/N6_geoglam/collection.json,,"precipitation_anomaly
-precipitation
-precipitation_timeseries",geoglam,https://openveda.cloud/api/stac,https://openveda.cloud/api/raster,openveda.cloud,Other,"NASA
+https://doi.org/10.3390/agronomy13051339",,N6_geoglam,https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/N6_geoglam/collection.json,,"precipitation
+precipitation_timeseries
+precipitation_anomaly",geoglam,https://openveda.cloud/api/stac,https://openveda.cloud/api/raster,openveda.cloud,Other,"NASA
 ESA
 JAXA",,https://raw.githubusercontent.com/eurodatacube/eodash-assets/refs/heads/main/stories/el_nino_part_3/elNinoPart3StoryHeaderImage.jpg,"https://raw.githubusercontent.com/eurodatacube/eodash-assets/main/stories/el_nino_food_security/elnino_crops_2023.jpg
 https://raw.githubusercontent.com/eurodatacube/eodash-assets/main/collections/N6_geoglam/N6_legend.png
@@ -505,7 +511,7 @@ Contributors",,3,5,2123,Not checked,
 24,eodashboard.org,esa-thwaites,Rapid Retreat of the Thwaites Glacier,The observations of the glacier are crucial for understanding and adapting to the impacts of global sea level rise,,Earth,cryosphere,"climate
 ice
 antarctica
-warming",Yes,2025-01-01,https://eodashboard.org/story/?id=esa-thwaites,https://raw.githubusercontent.com/ESA-eodashboards/eodashboard-narratives/main/esa-thwaites.md,,,"ADD_West_Antarctica_S1
+warming",Yes,2025-01-01,https://eodashboard.org/story/?id=esa-thwaites,https://raw.githubusercontent.com/ESA-eodashboards/eodashboard-narratives/main/esa-thwaites.md,,https://doi.org/10.5285/836f016a-33be-6ddc-e053-6c86abc0788e,"ADD_West_Antarctica_S1
 ADD_Meltmap
 ADD_Melt_Onset
 ADD_Melt_Season_End
@@ -539,7 +545,8 @@ Map baselayer and geometries",,5,3,1993,Not checked,
 25,eodashboard.org,european_fires,Evaluating Fire Impact on Populated Areas in Europe,"How the 2022 Gironde wildfire affected urban areas near Bordeaux, France",,Earth,atmosphere,"wildfires
 forests
 co
-carbon-monoxide",Yes,2025-01-01,https://eodashboard.org/story/?id=european_fires,https://raw.githubusercontent.com/ESA-eodashboards/eodashboard-narratives/main/european_fires.md,,https://doi.org/10.2905/9F06F36F-4B11-47EC-ABB0-4F8B7B1D72EA,"N1_CO
+carbon-monoxide",Yes,2025-01-01,https://eodashboard.org/story/?id=european_fires,https://raw.githubusercontent.com/ESA-eodashboards/eodashboard-narratives/main/european_fires.md,,"https://doi.org/10.2905/9F06F36F-4B11-47EC-ABB0-4F8B7B1D72EA
+https://doi.org/10.2760/098587","N1_CO
 GHS-BUILT-S-R2023A
 CO_3_daily","https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/GHS-BUILT-S-R2023A/collection.json
 https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/CO_3_daily/collection.json",N1_CO,,,,,services.sentinel-hub.com,"Sentinel-2
@@ -565,9 +572,9 @@ facebook_population_density
 population_density
 CO_3_daily","https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/facebook_population_density/collection.json
 https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/population_density/collection.json
-https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/CO_3_daily/collection.json",N1_CO,"Tropospheric Column NO₂ by Sentinel-5P TROPOMI (Daily)
-windu_ERA5-SingleLevel_100m_GLOBAL
-windv_ERA5-SingleLevel_100m_GLOBAL",facebook_population_density,https://openveda.cloud/api/stac,https://openveda.cloud/api/raster,services.sentinel-hub.com,Sentinel-5P,"NASA
+https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/CO_3_daily/collection.json",N1_CO,"windu_ERA5-SingleLevel_100m_GLOBAL
+windv_ERA5-SingleLevel_100m_GLOBAL
+Tropospheric Column NO₂ by Sentinel-5P TROPOMI (Daily)",facebook_population_density,https://openveda.cloud/api/stac,https://openveda.cloud/api/raster,services.sentinel-hub.com,Sentinel-5P,"NASA
 ESA",CC-BY-NC-4.0,https://raw.githubusercontent.com/eurodatacube/eodash-assets/main/stories/ScienceHub-Challenge-February-2024/AirPollutionIndia/cover-pakistan.jpg,"https://raw.githubusercontent.com/eurodatacube/eodash-assets/main/stories/ScienceHub-Challenge-February-2024/AirPollutionIndia/tropomi_above-earth.png
 https://raw.githubusercontent.com/eurodatacube/eodash-assets/main/stories/ScienceHub-Challenge-February-2024/AirPollutionIndia/Lahore.png
 https://raw.githubusercontent.com/eurodatacube/eodash-assets/main/stories/ScienceHub-Challenge-February-2024/AirPollutionIndia/NewDelhi.png
@@ -594,7 +601,9 @@ https://www.sciencedirect.com/topics/agricultural-and-biological-sciences/temper
 https://www.nature.com/articles/s41586-022-04959-9
 https://besjournals.onlinelibrary.wiley.com/doi/pdf/10.1111/1365-2745.12337
 https://www.nature.com/articles/s41467-018-07539-6
-https://iopscience.iop.org/article/10.1088/1748-9326/7/4/044009",,"FNF_Palsar
+https://iopscience.iop.org/article/10.1088/1748-9326/7/4/044009","https://doi.org/10.5281/zenodo.7245450
+https://doi.org/10.1038/s41558-020-0797-x
+https://doi.org/10.5281/zenodo.3928660","FNF_Palsar
 E10e_ndvi
 LIS_Global_DA_Evap
 RECCAP2_6_deforested_biomass
@@ -605,19 +614,19 @@ https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/LIS_Global_DA_
 https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/RECCAP2_6_deforested_biomass/collection.json
 https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/N2_CO2_diff/collection.json
 https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/RECCAP2_5_SF_biomass_growth/collection.json
-https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/ndvi/collection.json",E10e_ndvi,"RECCAP2_7_degraded_biomass
-RECCAP2_9_intact_biomass_change_methods_mean
+https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/ndvi/collection.json",E10e_ndvi,"EPA_Field_burning_Monthly
+EPA_Forest_fire_Methane_Daily
+EPA_Forest_fire_Methane_Yearly
+RECCAP2_10_intact_biomass_change_smooth_max
+RECCAP2_11_intact_biomass_change_smooth_mean
 RECCAP2_12_intact_biomass_change_trend_mean
+RECCAP2_1_AGC_LVOD_amazonia_methods_mean_crop
 RECCAP2_2_AGC_LVOD_amazonia_smooth_max_crop
 RECCAP2_3_AGC_LVOD_amazonia_smooth_mean_crop
-EPA_Forest_fire_Methane_Daily
-RECCAP2_10_intact_biomass_change_smooth_max
-EPA_Field_burning_Monthly
-RECCAP2_11_intact_biomass_change_smooth_mean
-RECCAP2_8_edge_biomass_change
 RECCAP2_4_AGC_LVOD_amazonia_trend_mean_crop
-EPA_Forest_fire_Methane_Yearly
-RECCAP2_1_AGC_LVOD_amazonia_methods_mean_crop","lis-global-da-evap
+RECCAP2_7_degraded_biomass
+RECCAP2_8_edge_biomass_change
+RECCAP2_9_intact_biomass_change_methods_mean","lis-global-da-evap
 co2-diff",https://openveda.cloud/api/stac,https://openveda.cloud/api/raster,"ogcpreview1.restecmap.com
 gpwmap.jaxa.jp
 openveda.cloud
@@ -674,11 +683,11 @@ N1_NO2
 S5P-L3GRD-AAI-DAY
 so2_daily",https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/so2_daily/collection.json,"N1_SO2
 N1_NO2
-S5P-L3GRD-AAI-DAY","Volcanic SO₂ COBRA (7km) NRT by Sentinel-5P TROPOMI (Daily)
-windu_ERA5-SingleLevel_100m_GLOBAL
-Volcanic SO₂ (7km) NRT by Sentinel-5P TROPOMI (Daily)
+S5P-L3GRD-AAI-DAY","windu_ERA5-SingleLevel_100m_GLOBAL
+windv_ERA5-SingleLevel_100m_GLOBAL
 Volcanic SO₂ (7km) by Sentinel-5P TROPOMI (Daily)
-windv_ERA5-SingleLevel_100m_GLOBAL",,,,services.sentinel-hub.com,Sentinel-5P,ESA,,https://raw.githubusercontent.com/eurodatacube/eodash-assets/main/stories/ScienceHub-Challenge-February-2024/hunga-tonga/cover-hunga.jpg,"https://upload.wikimedia.org/wikipedia/commons/c/c6/Tonga_Volcano_Eruption_2022-01-15_0320Z_to_0610Z_Himawari-8_visible.gif
+Volcanic SO₂ COBRA (7km) NRT by Sentinel-5P TROPOMI (Daily)
+Volcanic SO₂ (7km) NRT by Sentinel-5P TROPOMI (Daily)",,,,services.sentinel-hub.com,Sentinel-5P,ESA,,https://raw.githubusercontent.com/eurodatacube/eodash-assets/main/stories/ScienceHub-Challenge-February-2024/hunga-tonga/cover-hunga.jpg,"https://upload.wikimedia.org/wikipedia/commons/c/c6/Tonga_Volcano_Eruption_2022-01-15_0320Z_to_0610Z_Himawari-8_visible.gif
 https://www.gsi.go.jp/common/000237467.png
 https://www.gsi.go.jp/common/000237469.png
 https://raw.githubusercontent.com/eurodatacube/eodash-assets/main/stories/ScienceHub-Challenge-February-2024/hunga-tonga/Plume-before-interpolation.gif
@@ -721,7 +730,7 @@ water",Yes,2025-01-01,https://eodashboard.org/story/?id=lakes-algae,https://raw.
 https://scholarlypublishingcollective.org/msup/aehm/article-abstract/17/4/341/171417/Increasing-algal-biomass-in-Lake-Vanern-despite?redirectedFrom=fulltext
 https://www.tandfonline.com/doi/abs/10.1080/14634988.2014.976532
 https://www.sciencedirect.com/science/article/pii/S0380133023000291
-https://link.springer.com/chapter/10.1007/978-3-319-39745-0_10",,"Lakes_SWT_surface_water_temperature
+https://link.springer.com/chapter/10.1007/978-3-319-39745-0_10",https://doi.org/10.1038/s41597-022-01889-z,"Lakes_SWT_surface_water_temperature
 NLK_lakes
 NLK_lake_biwa","https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/Lakes_SWT_surface_water_temperature/collection.json
 https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/NLK_lakes/collection.json
@@ -756,16 +765,16 @@ https://academic.oup.com/bioscience/article/72/11/1050/6639495
 https://www.nature.com/articles/s43017-020-0067-5
 https://essd.copernicus.org/articles/10/391/2018/essd-10-391-2018.pdf
 https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2020GL091108
-https://www.mdpi.com/2073-4441/10/1/70",,"Lakes_S2L2A
+https://www.mdpi.com/2073-4441/10/1/70",https://doi.org/10.1038/s41597-022-01889-z,"Lakes_S2L2A
 Lakes_ALOS2
 Lakes_SWT_surface_water_temperature","https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/Lakes_S2L2A/collection.json
 https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/Lakes_ALOS2/collection.json
-https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/Lakes_SWT_surface_water_temperature/collection.json",,"NLK_lake_vanern
-NLK_lake_aral
-NLK_lake_tonle_sap
-NLK_lakes
+https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/Lakes_SWT_surface_water_temperature/collection.json",,"NLK_lake_aral
 NLK_lake_balaton
-NLK_lake_biwa",,,,services.sentinel-hub.com,"Sentinel-2
+NLK_lake_biwa
+NLK_lake_tonle_sap
+NLK_lake_vanern
+NLK_lakes",,,,services.sentinel-hub.com,"Sentinel-2
 ALOS-2
 Other","European Commission
 ESA
@@ -798,11 +807,11 @@ Contributors",,7,6,2095,Not checked,
 NLK_lakes
 NLK_lake_aral","https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/Lakes_WQ_TURB_water_turbidity/collection.json
 https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/NLK_lakes/collection.json
-https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/NLK_lake_aral/collection.json",,"NLK_lake_vanern
-NLK_lake_tonle_sap
+https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/NLK_lake_aral/collection.json",,"Lakes_S2L2A
 NLK_lake_balaton
-Lakes_S2L2A
-NLK_lake_biwa",landsat-c2l2-sr-lakes-aral-sea,https://openveda.cloud/api/stac,https://openveda.cloud/api/raster,"services.sentinel-hub.com
+NLK_lake_biwa
+NLK_lake_tonle_sap
+NLK_lake_vanern",landsat-c2l2-sr-lakes-aral-sea,https://openveda.cloud/api/stac,https://openveda.cloud/api/raster,"services.sentinel-hub.com
 openveda.cloud","Sentinel-3
 Landsat-8","European Commission
 ESA
@@ -820,7 +829,7 @@ lakes
 water",Yes,2025-01-01,https://eodashboard.org/story/?id=lakes-intro,https://raw.githubusercontent.com/ESA-eodashboards/eodashboard-narratives/main/lakes-intro.md,"https://www.tandfonline.com/doi/epdf/10.5268/IW-4.1.705?needAccess=true&role=button
 https://ntrs.nasa.gov/citations/20210026776
 https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6959231/
-https://www.nature.com/articles/s41558-020-0855-4",,"Lakes_SWT_surface_water_temperature
+https://www.nature.com/articles/s41558-020-0855-4",https://doi.org/10.1038/s41597-022-01889-z,"Lakes_SWT_surface_water_temperature
 Lakes_WQ_TURB_water_turbidity
 Lakes_S2L2A
 Lakes_ALOS2
@@ -831,13 +840,13 @@ https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/Lakes_WQ_TURB_
 https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/Lakes_S2L2A/collection.json
 https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/Lakes_ALOS2/collection.json
 https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/NLK_lakes/collection.json","LWE_lake_water_extent
-LWL_lake_water_level","NLK_lake_vanern
-NLK_lake_aral
+LWL_lake_water_level","lake_water_extent
 lake_water_level
-NLK_lake_tonle_sap
+NLK_lake_aral
 NLK_lake_balaton
 NLK_lake_biwa
-lake_water_extent",,,,,"Other
+NLK_lake_tonle_sap
+NLK_lake_vanern",,,,,"Other
 Sentinel-3
 Sentinel-2
 ALOS-2
@@ -852,12 +861,12 @@ Jupyter Notebook",,0,1,856,Not checked,
 34,eodashboard.org,nasa-thwaites,Pine Island Glacier and Thwaites Glacier,Two of the main pathways for ice from the West Antarctic Ice Sheet entering the Amundsen Sea,,Earth,cryosphere,"climate
 ice
 polar
-warming",Yes,2025-01-01,https://eodashboard.org/story/?id=nasa-thwaites,https://raw.githubusercontent.com/ESA-eodashboards/eodashboard-narratives/main/nasa-thwaites.md,,,"ADD_L2_Thwaites
+warming",Yes,2025-01-01,https://eodashboard.org/story/?id=nasa-thwaites,https://raw.githubusercontent.com/ESA-eodashboards/eodashboard-narratives/main/nasa-thwaites.md,,https://doi.org/10.5285/836f016a-33be-6ddc-e053-6c86abc0788e,"ADD_L2_Thwaites
 ADD_L2_Pine_Island","https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/ADD_L2_Thwaites/collection.json
-https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/ADD_L2_Pine_Island/collection.json",,"ADD_Melt_Season_End
+https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/ADD_L2_Pine_Island/collection.json",,"ADD_Melt_Duration
 ADD_Melt_Onset
+ADD_Melt_Season_End
 ADD_Meltmap
-ADD_Melt_Duration
 ADD_West_Antarctica_S1","landsat-c2l2-sr-antarctic-glaciers-thwaites
 landsat-c2l2-sr-antarctic-glaciers-pine-island",https://openveda.cloud/api/stac,https://openveda.cloud/api/raster,"openveda.cloud
 raw.githubusercontent.com","Landsat-7
@@ -878,11 +887,11 @@ night
 lockdown",Yes,2025-01-01,https://eodashboard.org/story/?id=nightlights,https://raw.githubusercontent.com/ESA-eodashboards/eodashboard-narratives/main/nightlights.md,,,"N5_nightlights
 CV_Covid_19_cases
 nightlights",https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/nightlights/collection.json,"N5_nightlights
-CV_Covid_19_cases","JAXA_Nighttimelevel_Urban
-CV_Covid_19_cases_trilateral
-OW_Covid_19_vaccinations_trilateral
+CV_Covid_19_cases","CV_Covid_19_cases_trilateral
+GG_Google_Mobility_Data_trilateral
 JAXA_Nighttimelevel_Rural
-GG_Google_Mobility_Data_trilateral",nightlights-hd-monthly,https://openveda.cloud/api/stac,https://openveda.cloud/api/raster,openveda.cloud,Suomi,NASA,,https://raw.githubusercontent.com/eurodatacube/eodash/c59adc7d580c6ced1f85a44c5bdd18bf94b3c9ee/app/public/data/story-images/13-nightlights.jpg,,,,"https://eodashboard.org/explore/?indicator=N5&x=2.3303&y=51.0405&z=13.3451&datetime=2019-01-01&template=expert&poi=FR03
+JAXA_Nighttimelevel_Urban
+OW_Covid_19_vaccinations_trilateral",nightlights-hd-monthly,https://openveda.cloud/api/stac,https://openveda.cloud/api/raster,openveda.cloud,Suomi,NASA,,https://raw.githubusercontent.com/eurodatacube/eodash/c59adc7d580c6ced1f85a44c5bdd18bf94b3c9ee/app/public/data/story-images/13-nightlights.jpg,,,,"https://eodashboard.org/explore/?indicator=N5&x=2.3303&y=51.0405&z=13.3451&datetime=2019-01-01&template=expert&poi=FR03
 https://eodashboard.org/explore?indicator=N5&poi=BD01
 https://eodashboard.org/explore?indicator=N5&poi=BE01
 https://eodashboard.org/explore?indicator=N5&poi=CN01
@@ -916,7 +925,7 @@ Suomi-NPP Visible Infrared Imaging Radiometer Suite (VIIRS)
 NASA Nightlights datasets are available for the following cities:",,4,0,738,Not checked,
 36,eodashboard.org,nightlights_from_space,Observing Nighlights from Space,,,Earth,economy,"light
 night
-lockdown",Yes,2025-01-01,https://eodashboard.org/story/?id=nightlights_from_space,https://raw.githubusercontent.com/ESA-eodashboards/eodashboard-narratives/main/nightlights_from_space.md,https://doi.org/10.11487/oukan.2021.0_B-4-4,,"NTLU_nightlights_urban
+lockdown",Yes,2025-01-01,https://eodashboard.org/story/?id=nightlights_from_space,https://raw.githubusercontent.com/ESA-eodashboards/eodashboard-narratives/main/nightlights_from_space.md,https://doi.org/10.11487/oukan.2021.0_B-4-4,https://doi.org/10.11487/oukan.2021.0_B-4-4,"NTLU_nightlights_urban
 NTLR_nightlights_rural
 N5_nightlights
 CV_Covid_19_cases
@@ -926,8 +935,8 @@ https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/JAXA_Nighttime
 NTLR_nightlights_rural
 N5_nightlights
 CV_Covid_19_cases","CV_Covid_19_cases_trilateral
-OW_Covid_19_vaccinations_trilateral
-GG_Google_Mobility_Data_trilateral",,,,services.sentinel-hub.com,Suomi NPP,JAXA,,https://raw.githubusercontent.com/eurodatacube/eodash-assets/refs/heads/main/stories/Nightlights/nightlights_hero.jpeg,"https://www.esa.int/var/esa/storage/images/esa_multimedia/images/2013/10/night_lights/13355175-1-eng-GB/Night_lights_pillars.jpg
+GG_Google_Mobility_Data_trilateral
+OW_Covid_19_vaccinations_trilateral",,,,services.sentinel-hub.com,Suomi NPP,JAXA,,https://raw.githubusercontent.com/eurodatacube/eodash-assets/refs/heads/main/stories/Nightlights/nightlights_hero.jpeg,"https://www.esa.int/var/esa/storage/images/esa_multimedia/images/2013/10/night_lights/13355175-1-eng-GB/Night_lights_pillars.jpg
 https://science.nasa.gov/wp-content/uploads/2023/06/img-press-140106-suomi-npp-jpg.webp
 https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Flive.staticflickr.com%2F8745%2F16384318544_178f2f5482_b.jpg&f=1&nofb=1&ipt=25829b7e1b15806e923ac37a1f3283fca53fcec2090012dc5cd4fa2d91cceaa7&ipo=images
 https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Flive.staticflickr.com%2F3235%2F2878685617_eeff89373a_z.jpg&f=1&nofb=1&ipt=6f0925220b598c383594d4fe09dd64cf085f3474e27ddb90ccdb727f5d1e627e&ipo=images",,https://esa-eodashboards.github.io/eodashboard-notebooks/notebooks/nightlights-notebook/night-lights-blending,"https://eodashboard.org/explore?indicator=N5
@@ -944,7 +953,7 @@ Contributors",,3,4,1040,Not checked,
 37,eodashboard.org,ocean-colours,Understanding climate change effects on water temperature and ocean currents is vital to managing these resources,Read more about Satellite Sensors Tracking Ocean Color Changes to Predict Phytoplankton Health,,Earth,oceans,"ocean
 life
 diversity",Yes,2025-01-01,https://eodashboard.org/story/?id=ocean-colours,https://raw.githubusercontent.com/ESA-eodashboards/eodashboard-narratives/main/ocean-colours.md,"https://onlinelibrary.wiley.com/doi/10.1111/j.1365-2486.2009.01890.x
-https://doi.org/10.1007/s10872-016-0367-z",,"N11_ocean_primary_productivity
+https://doi.org/10.1007/s10872-016-0367-z",https://doi.org/10.1007/s10872-005-0074-7,"N11_ocean_primary_productivity
 NPP_ocean_primary_productivity
 NPPN_ocean_primary_productivity",https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/N11_ocean_primary_productivity/collection.json,"NPP_ocean_primary_productivity
 NPPN_ocean_primary_productivity",,,,,gpwmap.jaxa.jp,GCOM-C,JAXA,,https://raw.githubusercontent.com/eurodatacube/eodash/c59adc7d580c6ced1f85a44c5bdd18bf94b3c9ee/app/public/data/story-images/1-EO_PIX_Ocean_COVER_Photo.jpeg,"https://raw.githubusercontent.com/eurodatacube/eodash/c59adc7d580c6ced1f85a44c5bdd18bf94b3c9ee/app/public/data/story-images/JAXA%20Ocean%20Cover.jpeg
@@ -960,7 +969,9 @@ Map Example
 References",,1,5,474,Not checked,
 38,eodashboard.org,ocean_plants,Satellite images reveal a view of the ocean that is as rich and complex as that of land,Read more about following the activity of plants in the ocean from space,,Earth,oceans,"ocean
 life
-diversity",Yes,2025-01-01,https://eodashboard.org/story/?id=ocean_plants,https://raw.githubusercontent.com/ESA-eodashboards/eodashboard-narratives/main/ocean_plants.md,,,"NPP_ocean_primary_productivity
+diversity",Yes,2025-01-01,https://eodashboard.org/story/?id=ocean_plants,https://raw.githubusercontent.com/ESA-eodashboards/eodashboard-narratives/main/ocean_plants.md,,"https://doi.org/10.1007/s10872-005-0074-7
+https://doi.org/10.5285/69b2c9c6c4714517ba10dab3515e4ee6
+https://doi.org/10.4319/lo.1997.42.1.0001","NPP_ocean_primary_productivity
 NPPN_ocean_primary_productivity
 N11_ocean_primary_productivity
 N3a2_chl_concentration
@@ -993,7 +1004,7 @@ Monthly global Marine Phytoplankton Primary Production
 Map Example",,3,4,1036,Not checked,
 39,eodashboard.org,primary-productivity,One of the most important processes in nature is primary productivity,Read more about how satellite sensors take the pulse of our marine ecosystems,,Earth,oceans,"chlorophyll
 marine",Yes,2025-01-01,https://eodashboard.org/story/?id=primary-productivity,https://raw.githubusercontent.com/ESA-eodashboards/eodashboard-narratives/main/primary-productivity.md,"https://doi.org/10.3390/rs12050826
-https://www.frontiersin.org/article/10.3389/fmars.2015.00001",,"NPPN_ocean_primary_productivity
+https://www.frontiersin.org/article/10.3389/fmars.2015.00001",https://doi.org/10.4319/lo.1997.42.1.0001,"NPPN_ocean_primary_productivity
 net_primary_production",https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/net_primary_production/collection.json,NPPN_ocean_primary_productivity,ocean_primary_productivity,MO_NPP_npp_vgpm,https://openveda.cloud/api/stac,https://openveda.cloud/api/raster,openveda.cloud,Aqua,NASA,,https://raw.githubusercontent.com/eurodatacube/eodash/c59adc7d580c6ced1f85a44c5bdd18bf94b3c9ee/app/public/data/story-images/4-ocean-carbon.jpg,"https://raw.githubusercontent.com/eurodatacube/eodash/c59adc7d580c6ced1f85a44c5bdd18bf94b3c9ee/app/public/data/story-images/Global%20map%20of%20Chl-a.png
 https://raw.githubusercontent.com/eurodatacube/eodash/c59adc7d580c6ced1f85a44c5bdd18bf94b3c9ee/app/public/data/story-images/1-EO-Dashboard_Water_Story_Images.png
 https://raw.githubusercontent.com/eurodatacube/eodash/c59adc7d580c6ced1f85a44c5bdd18bf94b3c9ee/app/public/data/story-images/Delta%20NPP.png
@@ -1192,7 +1203,7 @@ Future work
 Open Science
 References",,1,10,2071,Not checked,
 46,eodashboard.org,scienceHub_timeSeries_vegetation,Evaluating time series interpolation techniques for vegetation monitoring using remote sensing data,,"Denise Hick¹, Frances O'Leary¹ and Mae Evans¹",Earth,biomass,"some
-tags",No,2025-01-01,https://eodashboard.org/story/?id=scienceHub_timeSeries_vegetation,https://raw.githubusercontent.com/ESA-eodashboards/eodashboard-narratives/main/scienceHub_timeSeries_vegetation.md,https://doi.org/10.3390/f14040828,,"ESDC_kndvi
+tags",No,2025-01-01,https://eodashboard.org/story/?id=scienceHub_timeSeries_vegetation,https://raw.githubusercontent.com/ESA-eodashboards/eodashboard-narratives/main/scienceHub_timeSeries_vegetation.md,https://doi.org/10.3390/f14040828,https://doi.org/10.1126/sciadv.abc7447,"ESDC_kndvi
 ndvi_deepESDL","https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/ESDC_kndvi/collection.json
 https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/ndvi_deepESDL/collection.json",,,,,,api.earthsystemdatalab.net,"Other
 Aqua",NASA,,https://ichef.bbci.co.uk/ace/standard/976/cpsprodpb/10678/production/_92329176_c0157414-lowland_rainforest_danum_valley_sabah-spl.jpg.webp,"https://raw.githubusercontent.com/eurodatacube/eodash-assets/main/stories/ScienceHub-Challenge-September-2025/Team-1/images.png
@@ -1256,7 +1267,8 @@ Open Data",,2,2,893,Not checked,
 48,eodashboard.org,sea-ice-freeboard-thickness,Measuring Thickness of Sea Ice in the Polar Oceans,Read more about monitoring Sea Ice Freeboard & Thickness from Satellite Altimetry.,,Earth,cryosphere,"climate
 ice
 polar
-warming",Yes,2025-01-01,https://eodashboard.org/story/?id=sea-ice-freeboard-thickness,https://raw.githubusercontent.com/ESA-eodashboards/eodashboard-narratives/main/sea-ice-freeboard-thickness.md,,https://doi.org/10.5067/OE8BDP5KU30Q,"SITI_IS2SITMOGR4-cog
+warming",Yes,2025-01-01,https://eodashboard.org/story/?id=sea-ice-freeboard-thickness,https://raw.githubusercontent.com/ESA-eodashboards/eodashboard-narratives/main/sea-ice-freeboard-thickness.md,,"https://doi.org/10.5067/OE8BDP5KU30Q
+https://doi.org/10.5285/54e2ee0803764b4e84c906da3f16d81b","SITI_IS2SITMOGR4-cog
 SIE_sea_ice_thickness_envisat
 SIC_sea_ice_thickness_cryosat
 N12_sea_ice_concentration
@@ -1280,8 +1292,8 @@ ENVISAT Map
 Envisat Sea Ice Thickness Product",,2,0,667,Not checked,
 49,eodashboard.org,shipping,Travel restrictions interrupted Global Supply chains dependent on cargo shipping,"Covid-19 Impacts on global shipping, observed from satellites",,Earth,covid-19,shipping,Yes,2025-01-01,https://eodashboard.org/story/?id=shipping,https://raw.githubusercontent.com/ESA-eodashboards/eodashboard-narratives/main/shipping.md,,,"E13c_shipping_activity
 CV_Covid_19_cases",https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/E13c_shipping_activity/collection.json,CV_Covid_19_cases,"CV_Covid_19_cases_trilateral
-OW_Covid_19_vaccinations_trilateral
-GG_Google_Mobility_Data_trilateral",,,,services.sentinel-hub.com,"Sentinel-2
+GG_Google_Mobility_Data_trilateral
+OW_Covid_19_vaccinations_trilateral",,,,services.sentinel-hub.com,"Sentinel-2
 PlanetScope","ESA
 NASA",,https://raw.githubusercontent.com/eurodatacube/eodash/c59adc7d580c6ced1f85a44c5bdd18bf94b3c9ee/app/public/data/story-images/12-ship-traffic.jpg,,,,,"Satellite observations of supply chains
 Detection of ships on PlanetScope images
@@ -1291,7 +1303,7 @@ Copernicus Sentinel-2
 Port of Genoa, Italy",,3,0,660,Not checked,
 50,eodashboard.org,thwaites-intro,Collaboration on Glaciers and Ice Sheets Research,Researchers and scientists across the globe are paying daily attention to ice formations in Antarctica and Greenland,,Earth,cryosphere,"glacier
 ice
-climate",Yes,2025-01-01,https://eodashboard.org/story/?id=thwaites-intro,https://raw.githubusercontent.com/ESA-eodashboards/eodashboard-narratives/main/thwaites-intro.md,,,"ADD_L2_Thwaites
+climate",Yes,2025-01-01,https://eodashboard.org/story/?id=thwaites-intro,https://raw.githubusercontent.com/ESA-eodashboards/eodashboard-narratives/main/thwaites-intro.md,,https://doi.org/10.5285/836f016a-33be-6ddc-e053-6c86abc0788e,"ADD_L2_Thwaites
 ADD_L2_Pine_Island
 ADD_West_Antarctica_S1
 ADD_Meltmap
@@ -1322,7 +1334,8 @@ ESA
 EUMETSAT",,https://raw.githubusercontent.com/eurodatacube/eodash/c59adc7d580c6ced1f85a44c5bdd18bf94b3c9ee/app/public/data/story-images/Iceberg_in_Antarctica.jpg,,,,,Research Collaboration on Glaciers and other ice formations,,0,0,381,Not checked,
 51,eodashboard.org,urban-health-final,Urban Health and Megacities: the case of New Delhi,Satellite perspective provide urban health indicators,,Earth,atmosphere,"health
 atmosphere",Yes,2026-02-04,https://eodashboard.org/story/?id=urban-health-final,https://raw.githubusercontent.com/ESA-eodashboards/eodashboard-narratives/main/urban-health-final.md,https://www.nature.com/articles/s41597-024-04228-6,"https://doi.org/10.7927/3xxe-ap97
-https://doi.org/10.7927/H4F47M65","facebook_population_density
+https://doi.org/10.7927/H4F47M65
+https://doi.org/10.11487/oukan.2021.0_B-4-4","facebook_population_density
 GCOM_LST
 N1_NO2
 NTLU_nightlights_urban
@@ -1343,16 +1356,16 @@ https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/JAXA_Nighttime
 N1_NO2
 NTLU_nightlights_urban
 NASAPopulation
-CV_Covid_19_cases","Tropospheric Column NO₂ by Sentinel-5P TROPOMI (Daily)
-grdi-imr-raster
-CV_Covid_19_cases_trilateral
+CV_Covid_19_cases","CV_Covid_19_cases_trilateral
+GG_Google_Mobility_Data_trilateral
+Tropospheric Column NO₂ by Sentinel-5P TROPOMI (Daily)
 world_settlement_footprint
+WSF_world_settlement_footprint_2019
+grdi-cdr-raster
+grdi-imr-raster
 grdi-shdi-raster
 grdi-v1-built
 grdi-vnl-raster
-WSF_world_settlement_footprint_2019
-grdi-cdr-raster
-GG_Google_Mobility_Data_trilateral
 WSF_world_settlement_footprint_ind","facebook_population_density
 grdi-v1-raster
 grdi-vnl-slope-raster",https://openveda.cloud/api/stac,https://openveda.cloud/api/raster,"services.sentinel-hub.com
@@ -1399,12 +1412,12 @@ Open Science
 Jupyter Notebook",,12,10,1763,Not checked,
 52,eodashboard.org,world_crop_supply_and_demand,"Satellites are providing insights into agricultural production, crop conditions, and food supply",Satellite data applications for environmental impacts on world cereal supply and demand (2022),,Earth,agriculture,"crop
 food
-supply",Yes,2025-01-01,https://eodashboard.org/story/?id=world_crop_supply_and_demand,https://raw.githubusercontent.com/ESA-eodashboards/eodashboard-narratives/main/world_crop_supply_and_demand.md,,,N6_geoglam,https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/N6_geoglam/collection.json,,"soil_moisture_content
-precipitation_anomaly
-precipitation
-soil_moisture_anomaly
-soil_moisture_timeseries
+supply",Yes,2025-01-01,https://eodashboard.org/story/?id=world_crop_supply_and_demand,https://raw.githubusercontent.com/ESA-eodashboards/eodashboard-narratives/main/world_crop_supply_and_demand.md,,,N6_geoglam,https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/N6_geoglam/collection.json,,"precipitation
 precipitation_timeseries
+precipitation_anomaly
+soil_moisture_content
+soil_moisture_timeseries
+soil_moisture_anomaly
 vegetation_index_timeseries",geoglam,https://openveda.cloud/api/stac,https://openveda.cloud/api/raster,openveda.cloud,Other,"NASA
 ESA
 JAXA",,https://raw.githubusercontent.com/eurodatacube/eodash/c59adc7d580c6ced1f85a44c5bdd18bf94b3c9ee/app/public/data/story-images/12-ship-traffic.jpg,"https://raw.githubusercontent.com/eurodatacube/eodash/master/app/public/data/story-images/Agriculture.jpeg

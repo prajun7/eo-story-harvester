@@ -40,8 +40,8 @@ def clone(cache, name):
 
 def load_catalog(path):
     cat = {}
-    for f in list((path / "collections").glob("*.json")) + list((path / "indicators").glob("*.json")):
-        d = json.loads(f.read_text())
+    for f in sorted((path / "collections").glob("*.json")) + sorted((path / "indicators").glob("*.json")):   # sorted, so output order is stable
+        d = json.loads(f.read_text(encoding="utf-8"))
         cat[d.get("Name", f.stem)] = d
     return cat
 
@@ -106,11 +106,37 @@ def view_layer(layer, cat):
     src = unquote(q.get("url", [""])[0])
     wms = params.get("layers", "")
     wms = ", ".join(wms) if isinstance(wms, list) else str(wms)
-    when = str(params.get("time") or "") or next(iter(DATE.findall(lid)), "") or next(iter(DATE.findall(unquote(url))), "")
+    when = str(params.get("time") or "") or next(iter(DATE.findall(lid)), "") or next(iter(DATE.findall(unquote(url))), "") or url_date(q)
     return {"dataset_in_map": coll or named, "layer_id": lid, "layer_title": title if title != lid else "", "collection_id": coll, "date": when,
             "item_id": parts[1] if len(parts) > 2 and not DATE.fullmatch(parts[1]) else "",
             "service_type": s.get("type", ""), "tile_url": url, "raster_url": VEDA_RASTER if "openveda.cloud/api/raster" in url else "",
             "wms_layer": wms, "source_file": src}
+
+
+def url_date(q):
+    """Date given as separate year=, month=, day= (and hour=, min=) URL parameters, as JAXA GSMaP tiles do."""
+    try:
+        y, m, d = (int(q[k][0]) for k in ("year", "month", "day"))
+    except (KeyError, ValueError):
+        return ""
+    t = f"{y:04}-{m:02}-{d:02}"
+    if "hour" in q and q["hour"][0].isdigit():
+        mi = q.get("min", ["0"])[0]
+        t += f"T{int(q['hour'][0]):02}:{int(mi) if mi.isdigit() else 0:02}"
+    return t
+
+
+def caption_of(body, start, end):
+    """Heading that captions a map step: text on the heading line holding the map settings, or else the
+    heading straight below them when nothing comes between and it is not a higher level."""
+    line = body[body.rfind("\n", 0, start) + 1:start]
+    own = re.match(r"\s{0,3}(#{1,6})[ \t]*(.*)$", line)
+    if own and clean(own[2]):
+        return clean(own[2])
+    nxt = re.match(r"\s*(#{1,6})[ \t]+([^\n]*)", body[end:])
+    if nxt and (not own or len(nxt[1]) >= len(own[1])):
+        return clean(nxt[2])
+    return ""
 
 
 def attr(d, key):
@@ -119,9 +145,9 @@ def attr(d, key):
 
 
 def parse(path, cat, with_text):
-    t, sid = path.read_text(), path.stem
+    t, sid = path.read_text(encoding="utf-8"), path.stem
     fm_text, body = (t.split("---", 2)[1:] if t.lstrip().startswith("---") else ("", t))
-    fm = {k.strip().replace("offifial", "official"): v.strip() for k, v in (l.split(":", 1) for l in fm_text.splitlines() if ":" in l)}
+    fm = {k.strip().replace("offifial", "official"): v.strip().strip("\"'") for k, v in (l.split(":", 1) for l in fm_text.splitlines() if ":" in l)}
     heads = [(m.start(), len(m[1]), clean(m[2])) for m in re.finditer(r"^\s{0,3}(#{1,6})\s(.*)$", body, re.M)]
     title = next((h for _, n, h in heads if n == 1 and h), sid)
     ti = next((i for i, x in enumerate(heads) if x[1] == 1 and x[2]), 0)
@@ -138,10 +164,11 @@ def parse(path, cat, with_text):
             lm2 = re.search(r"layers\s*=\s*'?(?=\[)", fixed)
             parsed = json_at(fixed, lm2.end())
         tail = re.sub(r"layers\s*=\s*'.*?\]'", " ", d, flags=re.S)
-        inside = [h for p, _, h in heads if p <= m.start() and h]
-        after = [h for p, n, h in heads if m.start() >= p and "\n" not in body[p:m.start()].strip("\n ")][-1:]
+        # Section: the nearest ## (or #) heading above the map; else the nearest heading of any level after the title
+        above = [(n, h) for i, (p, n, h) in enumerate(heads) if p <= m.start() and h and i > ti]
+        inside = [h for n, h in above if n <= 2] or [h for _, h in above]
         c = re.findall(r"-?\d+(?:\.\d+)?", attr(tail, "center"))
-        common = {"story_id": sid, "step": step, "section": inside[-1] if inside else "", "lon": c[0] if len(c) > 1 else "",
+        common = {"story_id": sid, "step": step, "section": inside[-1] if inside else "", "caption": caption_of(body, m.start(), m.end()), "lon": c[0] if len(c) > 1 else "",
                   "lat": c[1] if len(c) > 1 else "", "zoom": attr(tail, "zoom"), "projection": attr(tail, "projection")}
         found = [v for v in (view_layer(l, cat) for l in flat(parsed)) if v]
         if not found:
@@ -184,11 +211,14 @@ def parse(path, cat, with_text):
     recs = [cat[c] for c in known]
     sat = [x for r in recs for ds in (r.get("DataSource") or {}).values() if isinstance(ds, dict) for x in ds.get("Satellite", []) or []]
     dataset_papers = []
-    for r in recs:
+    for r in recs:                                # DOIs sit in Citation, or in each entry of Citation.Publication
         c = r.get("Citation")
-        if isinstance(c, dict) and c.get("DOI"):
-            doi = str(c["DOI"]).strip()
-            dataset_papers.append(doi if doi.startswith("http") else "https://doi.org/" + doi)
+        if not isinstance(c, dict): continue
+        for e in [c] + [p for p in c.get("Publication") or [] if isinstance(p, dict)]:
+            raw = str(e.get("DOI") or "").strip()
+            doi = re.search(r"10\.\d{4,9}/[^\s,;]+", raw)     # the DOI itself, without text after it such as ", 2016"
+            if raw:
+                dataset_papers.append("https://doi.org/" + doi[0] if doi else raw)
     para = ""
     if with_text:
         for block in re.split(r"\n\s*\n", body[heads[ti][0]:] if heads else body):
@@ -232,14 +262,14 @@ def main():
         stories.append(r); views += v; images += i
     extra = HERE / "extra_stories.json"          # rows added by hand (GHG Center)
     if extra.exists():
-        stories = [{k: x.get(k, "") for k in stories[0]} for x in json.loads(extra.read_text())] + stories
+        stories = [{k: x.get(k, "") for k in stories[0]} for x in json.loads(extra.read_text(encoding="utf-8"))] + stories
     for n, s in enumerate(stories, 1): s["sn"] = str(n)
     a.out.mkdir(parents=True, exist_ok=True)
     order = {"stories": ["sn"], "views": ["view_id"], "images": ["image_id"]}
     for name, rows in (("stories", stories), ("views", views), ("images", images)):
         cols = list(dict.fromkeys(order[name] + [k for r in rows for k in r]))
         rows = [{k: str(r.get(k, "")) for k in cols} for r in rows]
-        (a.out / f"{name}.json").write_text("[\n" + ",\n".join(json.dumps(r, ensure_ascii=False) for r in rows) + "\n]\n")
+        (a.out / f"{name}.json").write_text("[\n" + ",\n".join(json.dumps(r, ensure_ascii=False) for r in rows) + "\n]\n", encoding="utf-8")
         with open(a.out / f"{name}.csv", "w", newline="", encoding="utf-8-sig") as f:
             w = csv.DictWriter(f, cols); w.writeheader(); w.writerows(rows)
         print(f"{name}: {len(rows)} rows, {len(cols)} columns")
