@@ -1,0 +1,54 @@
+[
+ {
+  "source": "U.S. GHG Center",
+  "story_id": "ghg-vulcan-ffco2",
+  "title": "Vulcan Fossil Fuel CO₂ Emissions v4.0",
+  "story_type": "Earth",
+  "papers_in_story": "https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2020JD032974",
+  "collection_ids": "vulcan-ffco2-yeargrid-v4",
+  "stac_url": "https://earth.gov/ghgcenter/api/stac",
+  "raster_url": "https://earth.gov/ghgcenter/api/raster",
+  "licenses": "CC-BY-NC-4.0",
+  "review_status": "Not checked",
+  "notes": "Paper describes Vulcan v3.0 (2010-2015); this collection is v4.0 (2011-2021, yearly). Confirm the ground paper."
+ },
+ {
+  "source": "U.S. GHG Center",
+  "story_id": "ghg-odiac-ffco2",
+  "title": "ODIAC Fossil Fuel CO₂ Emissions v2025",
+  "story_type": "Earth",
+  "papers_in_story": "https://essd.copernicus.org/articles/10/87/2018/",
+  "collection_ids": "odiac-ffco2-monthgrid-v2025",
+  "stac_url": "https://earth.gov/ghgcenter/api/stac",
+  "raster_url": "https://earth.gov/ghgcenter/api/raster",
+  "licenses": "CC-BY-4.0",
+  "review_status": "Not checked",
+  "notes": "Paper describes ODIAC2016; this collection is v2025 (2000-2024, monthly). Confirm the ground paper."
+ },
+ {
+  "source": "U.S. GHG Center",
+  "story_id": "ghg-black-marble",
+  "title": "Black Marble Nighttime at Sensor Radiance v2 NRT",
+  "story_type": "Earth",
+  "papers_in_story": "https://ntrs.nasa.gov/citations/20180003019",
+  "collection_ids": "VIIRS_SNPP_DayNightBand_At_Sensor_Radiance",
+  "stac_url": "https://earth.gov/ghgcenter/api/stac",
+  "raster_url": "https://earth.gov/ghgcenter/api/raster",
+  "licenses": "CC0-1.0",
+  "review_status": "Not checked",
+  "notes": "Collection: 2020-11-18 to 2025-08-18, daily."
+ },
+ {
+  "source": "U.S. GHG Center",
+  "story_id": "ghg-omi-no2",
+  "title": "OMI/Aura Tropospheric Nitrogen Dioxide",
+  "story_type": "Earth",
+  "papers_in_story": "https://doi.org/10.5194/amt-14-455-2021",
+  "collection_ids": "OMI_tropospheric_no2-eie",
+  "stac_url": "https://earth.gov/ghgcenter/api/stac",
+  "raster_url": "https://earth.gov/ghgcenter/api/raster",
+  "licenses": "MIT",
+  "review_status": "Not checked",
+  "notes": "Collection: 2005 to 2022."
+ }
+]
