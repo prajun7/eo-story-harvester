@@ -1,8 +1,28 @@
 {
  "ghg-vulcan-ffco2": {
-  "status": "OK",
+  "status": "Needs fix",
   "checked": "2026-12-22",
   "findings": [
+   {
+    "level": "fix",
+    "field": "notes",
+    "text": "The note says v4.0 covers 2011-2021. The STAC API has 12 yearly items, 2010-2021, and the GHG Center page says 2010-2021. Only the collection's extent field says 2011."
+   },
+   {
+    "level": "check",
+    "field": "raster_url",
+    "text": "The address is right, but on 2026-12-22 the GHG raster API answered 500 Internal Server Error for every Vulcan v4 layer (13 layers; years 2010, 2020 and 2021 tried), while ODIAC drew fine on the same service. This looks like a fault at the GHG Center; try again later."
+   },
+   {
+    "level": "info",
+    "field": "notes",
+    "text": "The GHG Center says values shown before May 2025 were off by a factor of 44/12 and have since been corrected."
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The publisher did not let the automated check in, but DOI 10.1029/2020JD032974 is registered (Crossref: \"The Vulcan Version 3.0 High‐Resolution Fossil Fuel CO 2 Emissions for the United States\") and doi.org sends readers to https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2020JD032974. Link: https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2020JD032974"
+   },
    {
     "level": "ok",
     "field": "collection_ids",
@@ -19,14 +39,9 @@
     "text": "DOI 10.1029/2020JD032974 is Gurney et al. 2020, JGR Atmospheres. It is the paper the GHG Center lists as the key publication for this dataset. No v4.0 paper exists yet; the GHG Center says an ORNL DAAC data citation is coming."
    },
    {
-    "level": "fix",
-    "field": "notes",
-    "text": "The note says v4.0 covers 2011-2021. The STAC API has 12 yearly items, 2010-2021, and the GHG Center page says 2010-2021. Only the collection's extent field says 2011."
-   },
-   {
-    "level": "info",
-    "field": "notes",
-    "text": "The GHG Center says values shown before May 2025 were off by a factor of 44/12 and have since been corrected."
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 1 of 2 outside links open; 1 more is confirmed through doi.org or the Internet Archive (papers and STAC addresses; the raster address has its own line)."
    }
   ]
  },
@@ -34,6 +49,11 @@
   "status": "OK",
   "checked": "2026-12-22",
   "findings": [
+   {
+    "level": "info",
+    "field": "papers_in_story",
+    "text": "The other key publication is Oda & Maksyutov 2011, https://doi.org/10.5194/acp-11-543-2011. The data citation is DOI 10.17595/20170411.001 (ODIAC2025)."
+   },
    {
     "level": "ok",
     "field": "collection_ids",
@@ -50,14 +70,19 @@
     "text": "essd-10-87-2018 is Oda, Maksyutov & Andres 2018 (ODIAC2016), one of the two key publications the GHG Center lists."
    },
    {
-    "level": "info",
-    "field": "papers_in_story",
-    "text": "The other key publication is Oda & Maksyutov 2011, https://doi.org/10.5194/acp-11-543-2011. The data citation is DOI 10.17595/20170411.001 (ODIAC2025)."
+    "level": "ok",
+    "field": "raster_url",
+    "text": "The GHG raster API draws a tile of item odiac-ffco2-monthgrid-v2025-odiac2025_1km_excl_intl_202412 (checked 2026-12-22)."
+   },
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 2 of 2 outside links open (papers and STAC addresses; the raster address has its own line)."
    }
   ]
  },
  "ghg-black-marble": {
-  "status": "Needs fix",
+  "status": "OK",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -71,16 +96,26 @@
     "text": "NTRS 20180003019 is Román et al., \"NASA's Black Marble Nighttime Lights Product Suite\", which describes this product family. The source data DOI 10.5067/VIIRS/VNP46A1_NRT.002 resolves."
    },
    {
-    "level": "fix",
+    "level": "ok",
     "field": "raster_url",
-    "text": "The collection has no STAC items, so the GHG raster API cannot serve it. It only points to NASA GIBS map tiles: https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/wmts.cgi (layer VIIRS_SNPP_DayNightBand_At_Sensor_Radiance, confirmed in GetCapabilities)."
+    "text": "Corrected on 2026-12-22 in extra_stories.json: the collection has no STAC items, so the GHG raster API cannot draw it; its only map link is to NASA GIBS, https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/wmts.cgi. GIBS lists layer VIIRS_SNPP_DayNightBand_At_Sensor_Radiance in GetCapabilities, and a tile for 2025-08-18 loads."
+   },
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 2 of 2 outside links open (papers and STAC addresses; the raster address has its own line)."
    }
   ]
  },
  "ghg-omi-no2": {
-  "status": "Needs fix",
+  "status": "OK",
   "checked": "2026-12-22",
   "findings": [
+   {
+    "level": "info",
+    "field": "notes",
+    "text": "The data is yearly; the note could say \"2005 to 2022, yearly\"."
+   },
    {
     "level": "ok",
     "field": "collection_ids",
@@ -92,14 +127,14 @@
     "text": "DOI 10.5194/amt-14-455-2021 is Lamsal et al. 2021, the OMI NO₂ standard product v4.0 paper."
    },
    {
-    "level": "fix",
+    "level": "ok",
     "field": "veda_collection_ids",
-    "text": "The GHG Center record has 0 items of its own; its items link points to VEDA collection OMI_trno2-COG (18 yearly items, 2005-2022, MIT). veda_collection_ids should be OMI_trno2-COG, veda_stac_url https://openveda.cloud/api/stac, and raster_url probably https://openveda.cloud/api/raster rather than the GHG raster API."
+    "text": "Corrected on 2026-12-22 in extra_stories.json: the GHG Center record has no items of its own and points to VEDA collection OMI_trno2-COG (18 yearly items, 2005-2022, MIT). veda_stac_url is now https://openveda.cloud/api/stac and raster_url https://openveda.cloud/api/raster: the VEDA raster API draws a tile of item OMI_trno2_0.10x0.10_2022_Col3_V4, while the GHG raster API answers 404 for it."
    },
    {
-    "level": "info",
-    "field": "notes",
-    "text": "The data is yearly; the note could say \"2005 to 2022, yearly\"."
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 2 of 2 outside links open (papers and STAC addresses; the raster address has its own line)."
    }
   ]
  },
@@ -107,6 +142,106 @@
   "status": "Needs fix",
   "checked": "2026-12-22",
   "findings": [
+   {
+    "level": "source",
+    "field": "views step 1",
+    "text": "Problem in the story itself: step 1's caption says 26 October 2023, but its map shows 2023-09-26."
+   },
+   {
+    "level": "source",
+    "field": "images",
+    "text": "Image does not load: now redirects to the EU Space Programme home page, a web page, not an image. https://www.copernicus.eu/system/files/styles/image_of_the_day/private/2024-05/image_day/20240503_FloodsKenya.jpg?itok=J7bQdg3N"
+   },
+   {
+    "level": "source",
+    "field": "images",
+    "text": "Image does not load: its host cdn.lifegate.it no longer exists. https://cdn.lifegate.it/ylhm1DBgHDSsOqQ2I-_yWkFAVhI=/1960x980/smart/https://www.lifegate.it/app/uploads/2023/03/i-danni-provocati-dal-passaggio-del-ciclone-freddy.jpg"
+   },
+   {
+    "level": "check",
+    "field": "views step 7",
+    "text": "The caption says \"Final landfall in Quelimane\", which was on about 11 March 2023, but the map shows rain for 2023-03-14. Worth checking."
+   },
+   {
+    "level": "check",
+    "field": "papers_in_story",
+    "text": "The only paper, 10.1029/2024GL111964 (Chen et al. 2024, GRL), is about tropical cyclone activity in the North Pacific and Atlantic in 2023. The story cites it for Cyclone Freddy, a South Indian Ocean storm. Check whether it is the right citation."
+   },
+   {
+    "level": "check",
+    "field": "images",
+    "text": "Image did not load in Chrome: the server did not answer within 45 seconds; this may be a network problem on our side. https://eoimages.gsfc.nasa.gov/images/imagerecords/151000/151065/tcfreddy_vir_2023067.jpg"
+   },
+   {
+    "level": "check",
+    "field": "links",
+    "text": "The site shows a bot check, so the link could not be confirmed: https://www.islamic-relief.org.uk/somali-city-of-beledweyne-is-85-under-water-following-devastating-floods/?utm_source=chatgpt.com"
+   },
+   {
+    "level": "check",
+    "field": "links",
+    "text": "The site refused the automated check (answer 406); open it by hand to confirm: https://news.un.org/en/story/2024/05/1149461"
+   },
+   {
+    "level": "info",
+    "field": "stac_url",
+    "text": "Lakes_S2L2A's STAC extent ends 2023-06-08, before the story's map dates (Sept-Nov 2023). The map still works because it calls Sentinel Hub directly."
+   },
+   {
+    "level": "info",
+    "field": "map",
+    "text": "The GSMaP rain layer (steps 5, 6, 7) did not show on 2026-12-22: JAXA has suspended GSMaP after unauthorized access to its systems (https://earth.jaxa.jp/service-status/). It should return when JAXA restores the service."
+   },
+   {
+    "level": "info",
+    "field": "map",
+    "text": "The page reports \"section-step 7: visible is not allowed\" for the cyclone section's map settings; the step still shows."
+   },
+   {
+    "level": "info",
+    "field": "images",
+    "text": "global.jaxa.jp blocks requests from our location (403 \"Request blocked\"), but the Internet Archive saved this image with status 200 on 2026-12-10, so it was online then. Image: https://global.jaxa.jp/projects/sat/alos2/images/alos2_main_001.jpg"
+   },
+   {
+    "level": "info",
+    "field": "views step 1",
+    "text": "The map shows 2023-09-26, outside the STAC time range of Lakes_S2L2A (2016-11-29 to 2023-06-08). The map calls the data service directly, so this is not a fault by itself."
+   },
+   {
+    "level": "info",
+    "field": "views step 2",
+    "text": "The map shows 2023-11-20, outside the STAC time range of Lakes_S2L2A (2016-11-29 to 2023-06-08). The map calls the data service directly, so this is not a fault by itself."
+   },
+   {
+    "level": "info",
+    "field": "views step 3",
+    "text": "The map shows 2023-11-20, outside the STAC time range of Lakes_S2L2A (2016-11-29 to 2023-06-08). The map calls the data service directly, so this is not a fault by itself."
+   },
+   {
+    "level": "info",
+    "field": "views step 4",
+    "text": "The map shows 2023-11-20, outside the STAC time range of Lakes_S2L2A (2016-11-29 to 2023-06-08). The map calls the data service directly, so this is not a fault by itself."
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The site did not let the automated check in, but the Internet Archive saved the page with status 200 on 2026-12-21, so it was online then: https://global.jaxa.jp/"
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The publisher did not let the automated check in, but DOI 10.1029/2024GL111964 is registered (Crossref: \"Possible Causes for the Unprecedented Low/High Tropical Cyclone Activities in the Northern Pacific/Atlantic in 2023 El Niño\") and doi.org sends readers to https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2024GL111964. Link: https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2024GL111964"
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "global.jaxa.jp blocks requests from our location (403 \"Request blocked\" from its CloudFront server), but the Internet Archive saved this page (index.html) with status 200 on 2026-12-10, so it was online then. Link: https://global.jaxa.jp/projects/sat/alos2/"
+   },
+   {
+    "level": "info",
+    "field": "components",
+    "text": "Checked on 2026-12-22: 13 interactive components; 2 of 2 data addresses (STAC records, chart files) open."
+   },
    {
     "level": "ok",
     "field": "collection_ids",
@@ -128,29 +263,2185 @@
     "text": "Fixed in harvest.py on 2026-12-22: steps 5-7 now have dates 2023-02-21T08:00, 2023-02-24T08:00 and 2023-03-14T08:00, read from the GSMaP tile URL. No catalog collection is assigned: the closest record, \"precipitation\" (Precipitation from GSMaP), is not listed in this story's front matter."
    },
    {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 2 collection IDs (2 in the catalog, 2 of 2 STAC addresses open, 2 catalog records list this story); 11 map steps compared with STAC time ranges and their captions; 24 of 29 outside links open; 3 more are confirmed through doi.org or the Internet Archive; 2 need opening by hand. Page: 3 of 4 map data layers loaded tiles, 7 of 11 images loaded, 26 outside links."
+   }
+  ]
+ },
+ "IND-MangroveMonitoring": {
+  "status": "OK",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The publisher did not let the automated check in, but DOI 10.1126/science.abm9583 is registered (Crossref: \"High-resolution mapping of losses and gains of Earth’s tidal wetlands\") and doi.org sends readers to https://www.science.org/doi/10.1126/science.abm9583. Link: https://doi.org/10.1126/science.abm9583"
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "global.jaxa.jp blocks requests from our location (403 \"Request blocked\" from its CloudFront server), but the Internet Archive saved this page (index.html) with status 200 on 2026-12-10, so it was online then. Link: https://global.jaxa.jp/projects/sat/alos2/"
+   },
+   {
+    "level": "info",
+    "field": "components",
+    "text": "Checked on 2026-12-22: 7 interactive components; 0 of 0 data addresses (STAC records, chart files) open."
+   },
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 0 collection IDs (0 in the catalog, 0 of 0 STAC addresses open, 0 catalog records list this story); 6 map steps compared with STAC time ranges and their captions; 7 of 9 outside links open; 2 more are confirmed through doi.org or the Internet Archive. Page: 2 of 2 map data layers loaded tiles, 18 of 18 images loaded, 8 outside links."
+   }
+  ]
+ },
+ "Phil-ForestMonitoringLband": {
+  "status": "OK",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The site did not let the automated check in, but the Internet Archive saved the page with status 200 on 2026-07-14, so it was online then: https://news.mongabay.com/2024/02/landslide-in-philippines-mining-town-kills-nearly-100-prompts-calls-for-action/"
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The publisher did not let the automated check in, but DOI 10.1126/science.1244693 is registered (Crossref: \"High-Resolution Global Maps of 21st-Century Forest Cover Change\") and doi.org sends readers to https://www.science.org/doi/10.1126/science.1244693. Link: https://doi.org/10.1126/science.1244693"
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "global.jaxa.jp blocks requests from our location (403 \"Request blocked\" from its CloudFront server), but the Internet Archive saved this page (index.html) with status 200 on 2026-12-10, so it was online then. Link: https://global.jaxa.jp/projects/sat/alos2/"
+   },
+   {
+    "level": "info",
+    "field": "components",
+    "text": "Checked on 2026-12-22: 5 interactive components; 0 of 0 data addresses (STAC records, chart files) open."
+   },
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 0 collection IDs (0 in the catalog, 0 of 0 STAC addresses open, 0 catalog records list this story); 4 map steps compared with STAC time ranges and their captions; 20 of 23 outside links open; 3 more are confirmed through doi.org or the Internet Archive. Page: 1 of 1 map data layers loaded tiles, 11 of 11 images loaded, 22 outside links."
+   }
+  ]
+ },
+ "Thai-RiceYeildModeling": {
+  "status": "Needs a look",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "check",
+    "field": "views step 4",
+    "text": "The step caption names 2025-05-10, but its map shows 2025-05-01. The growth-stage maps may be dated by period; check with the authors."
+   },
+   {
+    "level": "check",
+    "field": "views step 5",
+    "text": "The step caption names 2025-07-19, but its map shows 2025-07-14. The growth-stage maps may be dated by period; check with the authors."
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "global.jaxa.jp blocks requests from our location (403 \"Request blocked\" from its CloudFront server), but the Internet Archive saved this page (index.html) with status 200 on 2026-12-10, so it was online then. Link: https://global.jaxa.jp/projects/sat/alos2/"
+   },
+   {
+    "level": "info",
+    "field": "components",
+    "text": "Checked on 2026-12-22: 7 interactive components; 0 of 0 data addresses (STAC records, chart files) open."
+   },
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 0 collection IDs (0 in the catalog, 0 of 0 STAC addresses open, 0 catalog records list this story); 6 map steps compared with STAC time ranges and their captions; 9 of 10 outside links open; 1 more is confirmed through doi.org or the Internet Archive. Page: 1 of 1 map data layers loaded tiles, 10 of 10 images loaded, 9 outside links."
+   }
+  ]
+ },
+ "VTN-UrbanExpansion": {
+  "status": "Needs fix",
+  "checked": "2026-12-22",
+  "findings": [
+   {
     "level": "source",
-    "field": "views step 1",
-    "text": "Problem in the story itself: step 1's caption says 26 October 2023, but its map shows 2023-09-26."
+    "field": "dois",
+    "text": "The DOI 10.15625/vap.2025.0196 written in the story does not open: doi.org answers not found (404). No registry record matches it; check the DOI with the authors."
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The story writes the doi.org prefix twice, but doi.org still opens the paper (checked): https://doi.org/https://doi.org/10.1016/j.rse.2014.04.014"
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The site did not let the automated check in, but the Internet Archive saved the page with status 200 on 2026-10-24, so it was online then: https://unhabitat.org/world-cities-report-2016"
+   },
+   {
+    "level": "info",
+    "field": "components",
+    "text": "Checked on 2026-12-22: 6 interactive components; 0 of 0 data addresses (STAC records, chart files) open."
+   },
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 0 collection IDs (0 in the catalog, 0 of 0 STAC addresses open, 0 catalog records list this story); 4 map steps compared with STAC time ranges and their captions; 16 of 19 outside links open; 2 more are confirmed through doi.org or the Internet Archive; 1 is broken. Page: 1 of 1 map data layers loaded tiles, 12 of 12 images loaded, 18 outside links."
+   }
+  ]
+ },
+ "air-pollution-us-india-china": {
+  "status": "Needs fix",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "source",
+    "field": "notebooks",
+    "text": "The notebook https://github.com/ESA-eodashboards/eodashboard-notebooks/blob/main/notebooks/veda_api_bids_2023.ipynb uses staging-raster.delta-backend.com, staging-stac.delta-backend.com, which no longer exist (no such domain on 2026-12-22), so its code fails as written. The collections it names (OMI_trno2-COG, OMSO2PCA-COG, no2-monthly) are on VEDA's current servers, https://openveda.cloud/api/stac and https://openveda.cloud/api/raster; statistics and a map tile were fetched from there on 2026-12-22."
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The site did not let the automated check in, but the Internet Archive saved the page with status 200 on 2026-12-21, so it was online then: https://global.jaxa.jp/"
+   },
+   {
+    "level": "info",
+    "field": "components",
+    "text": "Checked on 2026-12-22: 5 interactive components; 3 of 3 data addresses (STAC records, chart files) open."
+   },
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 3 collection IDs (3 in the catalog, 3 of 3 STAC addresses open, 0 catalog records list this story); 3 map steps compared with STAC time ranges and their captions; 10 of 11 outside links open; 1 more is confirmed through doi.org or the Internet Archive. Page: 1 of 1 map data layers loaded tiles, 8 of 8 images loaded, 5 outside links."
+   }
+  ]
+ },
+ "airports": {
+  "status": "Needs fix",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "source",
+    "field": "links",
+    "text": "Link does not open: its web address no longer exists (ERR_NAME_NOT_RESOLVED): https://sentinel.esa.int/web/sentinel/missions/sentinel-1"
    },
    {
     "level": "source",
-    "field": "views step 7",
-    "text": "The caption says \"Final landfall in Quelimane\", which was on about 11 March 2023, but the map shows rain for 2023-03-14. Worth checking."
+    "field": "links",
+    "text": "Link does not open: its web address no longer exists (ERR_NAME_NOT_RESOLVED): https://sentinel.esa.int/web/sentinel/missions/sentinel-2"
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The site did not let the automated check in, but the Internet Archive saved the page with status 200 on 2026-12-21, so it was online then: https://global.jaxa.jp/"
+   },
+   {
+    "level": "info",
+    "field": "components",
+    "text": "Checked on 2026-12-22: 3 interactive components; 1 of 1 data addresses (STAC records, chart files) open."
+   },
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 2 collection IDs (1 in the catalog, 2 of 2 STAC addresses open, 1 catalog records list this story); 2 map steps compared with STAC time ranges and their captions; 4 of 7 outside links open; 1 more is confirmed through doi.org or the Internet Archive; 2 are broken. Page: 1 of 1 map data layers loaded tiles, 4 of 4 images loaded, 5 outside links."
+   }
+  ]
+ },
+ "algal-blooms": {
+  "status": "OK",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The site did not let the automated check in, but the Internet Archive saved the page with status 200 on 2026-12-21, so it was online then: https://global.jaxa.jp/"
+   },
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 2 collection IDs (1 in the catalog, 1 of 1 STAC addresses open, 0 catalog records list this story); 0 map steps compared with STAC time ranges and their captions; 3 of 4 outside links open; 1 more is confirmed through doi.org or the Internet Archive. Page: 0 of 0 map data layers loaded tiles, 3 of 3 images loaded, 3 outside links."
+   }
+  ]
+ },
+ "antarctic_sea_ice_lows": {
+  "status": "Needs a look",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "check",
+    "field": "map",
+    "text": "The polar background layer gebco_south_polar_view (in the story's map settings) never loaded: the page asked wms.gebco.net for it in EPSG:3857 and the server refused (\"Invalid CRS\"). Check by eye whether the background shows."
+   },
+   {
+    "level": "info",
+    "field": "map",
+    "text": "Layer EODASH:SIC_S (steps 1, 2, 3) did not show on 2026-12-22: gpwmap.jaxa.jp answers 503 Service Unavailable. JAXA has suspended several services after unauthorized access (https://earth.jaxa.jp/service-status/); this server is not named there, so check again later."
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The site did not let the automated check in, but the Internet Archive saved the page with status 200 on 2026-12-21, so it was online then: https://global.jaxa.jp/"
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The publisher did not let the automated check in, but DOI 10.1029/2023GL104518 is registered (Crossref: \"Subsurface Warming of the West Antarctic Continental Shelf Linked to El Niño‐Southern Oscillation\") and doi.org sends readers to https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2023GL104518. Link: https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2023GL104518"
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The publisher did not let the automated check in, but DOI 10.1002/2017GL073656 is registered (Crossref: \"Unprecedented springtime retreat of Antarctic sea ice in 2016\") and doi.org sends readers to https://agupubs.onlinelibrary.wiley.com/doi/10.1002/2017GL073656. Link: https://agupubs.onlinelibrary.wiley.com/doi/full/10.1002/2017GL073656"
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The publisher did not let the automated check in, but DOI 10.1002/2017GL074691 is registered (Crossref: \"Conditions leading to the unprecedented low Antarctic sea ice extent during the 2016 austral spring season\") and doi.org sends readers to https://agupubs.onlinelibrary.wiley.com/doi/10.1002/2017GL074691. Link: https://doi.org/10.1002/2017GL074691"
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The publisher did not let the automated check in, but DOI 10.1029/2022GL098904 is registered (Crossref: \"Record Low Antarctic Sea Ice Cover in February 2022\") and doi.org sends readers to https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2022GL098904. Link: https://doi.org/10.1029/2022GL098904"
+   },
+   {
+    "level": "info",
+    "field": "components",
+    "text": "Checked on 2026-12-22: 4 interactive components; 1 of 1 data addresses (STAC records, chart files) open."
+   },
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 3 collection IDs (2 in the catalog, 2 of 2 STAC addresses open, 0 catalog records list this story); 3 map steps compared with STAC time ranges and their captions; 23 of 28 outside links open; 5 more are confirmed through doi.org or the Internet Archive. Page: 0 of 2 map data layers loaded tiles, 12 of 12 images loaded, 25 outside links."
+   }
+  ]
+ },
+ "atmosphere-combustion-intro": {
+  "status": "OK",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "info",
+    "field": "collection_ids",
+    "text": "The story names N1_NO2, which is the catalog file name of collection NO2_daily. The table matches it by that exact file name and gives the published STAC record, https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/NO2_daily/collection.json."
+   },
+   {
+    "level": "info",
+    "field": "collection_ids",
+    "text": "The story names N1_SO2, which is the catalog file name of collection so2_daily. The table matches it by that exact file name and gives the published STAC record, https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/so2_daily/collection.json."
+   },
+   {
+    "level": "info",
+    "field": "collection_ids",
+    "text": "The story names N1_CO, which is the catalog file name of collection CO_3_daily. The table matches it by that exact file name and gives the published STAC record, https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/CO_3_daily/collection.json."
+   },
+   {
+    "level": "info",
+    "field": "collection_ids",
+    "text": "The story names SIF_solar_induced_chlorophyll_fluorescence, which is the catalog file name of collection solar_induced_chlorophyll_fluorescence. The table matches it by that exact file name and gives the published STAC record, https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/solar_induced_chlorophyll_fluorescence/collection.json."
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The site did not let the automated check in, but the Internet Archive saved the page with status 200 on 2026-12-21, so it was online then: https://global.jaxa.jp/"
+   },
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 5 collection IDs (5 in the catalog, 5 of 5 STAC addresses open, 0 catalog records list this story); 0 map steps compared with STAC time ranges and their captions; 6 of 7 outside links open; 1 more is confirmed through doi.org or the Internet Archive. Page: 0 of 0 map data layers loaded tiles, 1 of 1 images loaded, 5 outside links."
+   }
+  ]
+ },
+ "australian-bushfires": {
+  "status": "Needs fix",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "source",
+    "field": "links",
+    "text": "Link does not open: the site answers 404 Not Found: https://sentinels.copernicus.eu/web/sentinel/missions/sentinel-5p"
+   },
+   {
+    "level": "info",
+    "field": "collection_ids",
+    "text": "The story names N1_CO, which is the catalog file name of collection CO_3_daily. The table matches it by that exact file name and gives the published STAC record, https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/CO_3_daily/collection.json."
+   },
+   {
+    "level": "info",
+    "field": "collection_ids",
+    "text": "The story names N1_NO2, which is the catalog file name of collection NO2_daily. The table matches it by that exact file name and gives the published STAC record, https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/NO2_daily/collection.json."
+   },
+   {
+    "level": "info",
+    "field": "collection_ids",
+    "text": "The story names N1_SO2, which is the catalog file name of collection so2_daily. The table matches it by that exact file name and gives the published STAC record, https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/so2_daily/collection.json."
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The site did not let the automated check in, but the Internet Archive saved the page with status 200 on 2026-12-21, so it was online then: https://global.jaxa.jp/"
+   },
+   {
+    "level": "info",
+    "field": "components",
+    "text": "Checked on 2026-12-22: 7 interactive components; 3 of 3 data addresses (STAC records, chart files) open."
+   },
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 4 collection IDs (3 in the catalog, 3 of 3 STAC addresses open, 0 catalog records list this story); 6 map steps compared with STAC time ranges and their captions; 9 of 11 outside links open; 1 more is confirmed through doi.org or the Internet Archive; 1 is broken. Page: 1 of 1 map data layers loaded tiles, 3 of 3 images loaded, 5 outside links."
+   }
+  ]
+ },
+ "biomass-harmonization-activity": {
+  "status": "OK",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "info",
+    "field": "collection_ids",
+    "text": "The story names E10e_ndvi, which is the catalog file name of collection ndvi. The table matches it by that exact file name and gives the published STAC record, https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/ndvi/collection.json."
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The site did not let the automated check in, but the Internet Archive saved the page with status 200 on 2026-12-21, so it was online then: https://global.jaxa.jp/"
+   },
+   {
+    "level": "info",
+    "field": "components",
+    "text": "Checked on 2026-12-22: 1 interactive components; 15 of 15 data addresses (STAC records, chart files) open."
+   },
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 11 collection IDs (11 in the catalog, 11 of 11 STAC addresses open, 6 catalog records list this story); 1 map steps compared with STAC time ranges and their captions; 22 of 23 outside links open; 1 more is confirmed through doi.org or the Internet Archive. Page: 1 of 1 map data layers loaded tiles, 3 of 3 images loaded, 7 outside links."
+   }
+  ]
+ },
+ "cairo-farmlands": {
+  "status": "Needs fix",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "source",
+    "field": "views step 4",
+    "text": "Step 4's caption says \"CO2 observed on 10 May 2019\", but its map, the wind image and the text below all say 2019-10-05. The caption reads the date the wrong way round."
    },
    {
     "level": "source",
-    "field": "stac_url",
-    "text": "Lakes_S2L2A's STAC extent ends 2023-06-08, before the story's map dates (Sept-Nov 2023). The map still works because it calls Sentinel Hub directly."
+    "field": "links",
+    "text": "Link does not open: the site answers 404 Not Found: https://data-portal.s5p-pal.com/products/no2.html"
    },
+   {
+    "level": "info",
+    "field": "map",
+    "text": "Layer EODASH:SIF-TROPOMI-Cairo-Monthly (steps 5) did not show on 2026-12-22: gpwmap.jaxa.jp answers 503 Service Unavailable. JAXA has suspended several services after unauthorized access (https://earth.jaxa.jp/service-status/); this server is not named there, so check again later."
+   },
+   {
+    "level": "info",
+    "field": "map",
+    "text": "Layer EODASH:XCO2-GOSAT-Cairo (steps 2, 3, 4) did not show on 2026-12-22: gpwmap.jaxa.jp answers 503 Service Unavailable. JAXA has suspended several services after unauthorized access (https://earth.jaxa.jp/service-status/); this server is not named there, so check again later."
+   },
+   {
+    "level": "info",
+    "field": "map",
+    "text": "Layer EODASH:NO2-TROPOMI-Cairo-Daily (steps 6) did not show on 2026-12-22: gpwmap.jaxa.jp answers 503 Service Unavailable. JAXA has suspended several services after unauthorized access (https://earth.jaxa.jp/service-status/); this server is not named there, so check again later."
+   },
+   {
+    "level": "info",
+    "field": "collection_ids",
+    "text": "The story names SIF_solar_induced_chlorophyll_fluorescence, which is the catalog file name of collection solar_induced_chlorophyll_fluorescence. The table matches it by that exact file name and gives the published STAC record, https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/solar_induced_chlorophyll_fluorescence/collection.json."
+   },
+   {
+    "level": "info",
+    "field": "collection_ids",
+    "text": "The story names N1_NO2, which is the catalog file name of collection NO2_daily. The table matches it by that exact file name and gives the published STAC record, https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/NO2_daily/collection.json."
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The site did not let the automated check in, but the Internet Archive saved the page with status 200 on 2026-12-21, so it was online then: https://global.jaxa.jp/"
+   },
+   {
+    "level": "info",
+    "field": "components",
+    "text": "Checked on 2026-12-22: 8 interactive components; 5 of 5 data addresses (STAC records, chart files) open."
+   },
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 6 collection IDs (5 in the catalog, 5 of 5 STAC addresses open, 1 catalog records list this story); 6 map steps compared with STAC time ranges and their captions; 13 of 15 outside links open; 1 more is confirmed through doi.org or the Internet Archive; 1 is broken. Page: 0 of 3 map data layers loaded tiles, 4 of 4 images loaded, 8 outside links."
+   }
+  ]
+ },
+ "changes-in-arctic-sea-ice": {
+  "status": "OK",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "info",
+    "field": "collection_ids",
+    "text": "The story names SIC_sea_ice_thickness_cryosat, which is the catalog file name of collection sea_ice_thickness_cryosat. The table matches it by that exact file name and gives the published STAC record, https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/sea_ice_thickness_cryosat/collection.json."
+   },
+   {
+    "level": "info",
+    "field": "collection_ids",
+    "text": "The story names SIE_sea_ice_thickness_envisat, which is the catalog file name of collection sea_ice_thickness_envisat. The table matches it by that exact file name and gives the published STAC record, https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/sea_ice_thickness_envisat/collection.json."
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The site did not let the automated check in, but the Internet Archive saved the page with status 200 on 2026-12-21, so it was online then: https://global.jaxa.jp/"
+   },
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 4 collection IDs (3 in the catalog, 3 of 3 STAC addresses open, 0 catalog records list this story); 0 map steps compared with STAC time ranges and their captions; 3 of 4 outside links open; 1 more is confirmed through doi.org or the Internet Archive. Page: 0 of 0 map data layers loaded tiles, 1 of 1 images loaded, 3 outside links."
+   }
+  ]
+ },
+ "covid-cars": {
+  "status": "OK",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "info",
+    "field": "collection_ids",
+    "text": "The story names E9_car_containers, which is the catalog file name of collection car_containers. The table matches it by that exact file name and gives the published STAC record, https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/car_containers/collection.json."
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The site did not let the automated check in, but the Internet Archive saved the page with status 200 on 2026-12-21, so it was online then: https://global.jaxa.jp/"
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The site did not let the automated check in, but the Internet Archive saved the page with status 200 on 2026-11-24, so it was online then: https://www.porttechnology.org"
+   },
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 1 collection IDs (1 in the catalog, 1 of 1 STAC addresses open, 1 catalog records list this story); 0 map steps compared with STAC time ranges and their captions; 4 of 6 outside links open; 2 more are confirmed through doi.org or the Internet Archive. Page: 0 of 0 map data layers loaded tiles, 15 of 15 images loaded, 4 outside links."
+   }
+  ]
+ },
+ "covid-co2": {
+  "status": "Needs fix",
+  "checked": "2026-12-22",
+  "findings": [
    {
     "level": "source",
-    "field": "papers_in_story",
-    "text": "The only paper, 10.1029/2024GL111964 (Chen et al. 2024, GRL), is about tropical cyclone activity in the North Pacific and Atlantic in 2023. The story cites it for Cyclone Freddy, a South Indian Ocean storm. Check whether it is the right citation."
+    "field": "links",
+    "text": "Link does not open: its web address no longer exists (ERR_NAME_NOT_RESOLVED): https://oco.jpl.nasa.gov/"
    },
    {
-    "level": "fix",
+    "level": "check",
+    "field": "explore_links",
+    "text": "Dashboard link names indicator \"N1_NO2_trilateral\", which matches no collection or indicator in the catalog; the link may open an empty map. Check by hand. https://eodashboard.org/explore?indicator=N1_NO2_trilateral"
+   },
+   {
+    "level": "info",
     "field": "images",
-    "text": "5 of 10 story images did not load in Chrome: Copernicus FloodsKenya (redirects to eu-space.europa.eu), Earth Observatory tcfreddy_vir_2023067 (no connection), Earthdata Flooding_Moz_Malawi (403), JAXA alos2_main_001 (403, may only block hotlinking), Lifegate cyclone photo (no connection). The cover image and the 3 logos load."
+    "text": "global.jaxa.jp blocks requests from our location (403 \"Request blocked\"), but the Internet Archive saved this image with status 200 on 2026-10-23, so it was online then. Image: https://global.jaxa.jp/projects/sat/gosat/images/gosat_main_001.jpg"
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The site did not let the automated check in, but the Internet Archive saved the page with status 200 on 2026-12-21, so it was online then: https://global.jaxa.jp/"
+   },
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 4 collection IDs (2 in the catalog, 2 of 2 STAC addresses open, 0 catalog records list this story); 0 map steps compared with STAC time ranges and their captions; 7 of 9 outside links open; 1 more is confirmed through doi.org or the Internet Archive; 1 is broken. Page: 0 of 0 map data layers loaded tiles, 4 of 5 images loaded, 7 outside links."
+   }
+  ]
+ },
+ "covid-no2": {
+  "status": "Needs fix",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "source",
+    "field": "links",
+    "text": "Link does not open: the site answers 404 Not Found: https://www.nasa.gov/mission_pages/aura/spacecraft/omi.html"
+   },
+   {
+    "level": "source",
+    "field": "links",
+    "text": "Link does not open: the site answers 404 Not Found: https://www.nasa.gov/mission_pages/aura/main/index.html"
+   },
+   {
+    "level": "source",
+    "field": "links",
+    "text": "Link does not open: the site answers 404 Not Found: https://airquality.gsfc.nasa.gov/slider/northeast-2020"
+   },
+   {
+    "level": "info",
+    "field": "collection_ids",
+    "text": "The story names N1_NO2, which is the catalog file name of collection NO2_daily. The table matches it by that exact file name and gives the published STAC record, https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/NO2_daily/collection.json."
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The site did not let the automated check in, but the Internet Archive saved the page with status 200 on 2026-12-21, so it was online then: https://global.jaxa.jp/"
+   },
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 3 collection IDs (1 in the catalog, 1 of 1 STAC addresses open, 0 catalog records list this story); 0 map steps compared with STAC time ranges and their captions; 8 of 12 outside links open; 1 more is confirmed through doi.org or the Internet Archive; 3 are broken. Page: 0 of 0 map data layers loaded tiles, 5 of 5 images loaded, 11 outside links."
+   }
+  ]
+ },
+ "early_rice_planting": {
+  "status": "Needs fix",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "source",
+    "field": "map",
+    "text": "Step 1's map layer never loads: its tile address 8ib71h0627.execute-api.us-east-1.amazonaws.com no longer exists (no such domain). The story needs a new data address for this layer."
+   },
+   {
+    "level": "source",
+    "field": "links",
+    "text": "Link does not open the PDF: the Ministry's site answers with its own \"page not found\" page (ご指定のページは見つかりませんでした, \"the page you asked for was not found\"), status 403. Link: https://www.maff.go.jp/j/zyukyu/jki/j_rep/monthly/attach/pdf/r2index-28.pdf"
+   },
+   {
+    "level": "info",
+    "field": "collection_ids",
+    "text": "The story names E10c_rice_planting, which is the catalog file name of collection rice_planting. The table matches it by that exact file name and gives the published STAC record, https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/rice_planting/collection.json."
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The site did not let the automated check in, but the Internet Archive saved the page with status 200 on 2026-12-21, so it was online then: https://global.jaxa.jp/"
+   },
+   {
+    "level": "info",
+    "field": "components",
+    "text": "Checked on 2026-12-22: 1 interactive components; 0 of 0 data addresses (STAC records, chart files) open."
+   },
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 2 collection IDs (1 in the catalog, 1 of 1 STAC addresses open, 1 catalog records list this story); 1 map steps compared with STAC time ranges and their captions; 6 of 8 outside links open; 1 more is confirmed through doi.org or the Internet Archive; 1 is broken. Page: 0 of 1 map data layers loaded tiles, 15 of 15 images loaded, 7 outside links."
+   }
+  ]
+ },
+ "el_nino_part_3_food_security": {
+  "status": "Needs fix",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "source",
+    "field": "links",
+    "text": "The link points to a temporary file-viewer session in a company browser-isolation service (fire.glass), not to the document; readers cannot open it: https://doc-isolation-prod.prod.fire.glass/api/wopi/downloads/docisolation-viewer/?fileAccessId=70c2193b-c6ae-4013-9551-42698653df26&password=false&statusCode=1000&operationRestriction=3"
+   },
+   {
+    "level": "source",
+    "field": "links",
+    "text": "The link points to a temporary file-viewer session in a company browser-isolation service (fire.glass), not to the document; readers cannot open it: https://doc-isolation-prod.prod.fire.glass/api/wopi/downloads/docisolation-viewer/?fileAccessId=f649d126-919e-4d09-bfb9-c5b9b4fbfa80&password=false&statusCode=1000&operationRestriction=3"
+   },
+   {
+    "level": "source",
+    "field": "links",
+    "text": "Link does not open: the site answers 404 Not Found: https://aptfsis.org/uploads/normal/2022%20News%20and%20Event/Annual%20Report%202023/AFSIS%20Annual%20Report%202023%20and%20work%20plan.pdf"
+   },
+   {
+    "level": "source",
+    "field": "links",
+    "text": "Link does not open: the site answers 404 Not Found: https://aptfsis.org/uploads/normal/RGO2020/2023/Dec%202023/AFSIS%20December%20Rice%20Growing%20Outlook%20Report%202023.pdf?force_isolation=true"
+   },
+   {
+    "level": "check",
+    "field": "links",
+    "text": "The site refused the automated check (answer 403); open it by hand to confirm: https://www.spglobal.com/commodityinsights/en/market-insights/latest-news/agriculture/061523-factbox-mapping-el-ninos-impact-on-crop-yields-global-food-trade-in-2023-24"
+   },
+   {
+    "level": "check",
+    "field": "links",
+    "text": "The site answered with a server error (504) during the check; try again later: https://agrilinks.org/post/el-nino-strengthens-famine-early-warning-systems-network-forecasts-mixed-impacts-food-security"
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The site did not let the automated check in, but the Internet Archive saved the page with status 200 on 2026-12-21, so it was online then: https://global.jaxa.jp/"
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "ScienceDirect did not let the automated check in, but Crossref lists this article (PII S0308521X22002001) as DOI 10.1016/j.agsy.2022.103564, \"Forecasting global crop yields based on El Nino Southern Oscillation early signals\". Link: https://www.sciencedirect.com/science/article/abs/pii/S0308521X22002001"
+   },
+   {
+    "level": "info",
+    "field": "components",
+    "text": "Checked on 2026-12-22: 4 interactive components; 1 of 1 data addresses (STAC records, chart files) open."
+   },
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 1 collection IDs (1 in the catalog, 1 of 1 STAC addresses open, 1 catalog records list this story); 3 map steps compared with STAC time ranges and their captions; 33 of 41 outside links open; 2 more are confirmed through doi.org or the Internet Archive; 4 are broken; 2 need opening by hand. Page: 1 of 1 map data layers loaded tiles, 6 of 6 images loaded, 36 outside links."
+   }
+  ]
+ },
+ "esa-thwaites": {
+  "status": "Needs fix",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "source",
+    "field": "links",
+    "text": "Link does not open: the site answers 404 Not Found: https://sentinels.copernicus.eu/web/sentinel/user-guides/sentinel-1-sar/acquisition-modes/extra-wide-swath"
+   },
+   {
+    "level": "source",
+    "field": "links",
+    "text": "Link does not open: the site answers 404 Not Found: https://www.esa.int/Applications/Observing_the_Earth/FutureEO/CryoSat"
+   },
+   {
+    "level": "source",
+    "field": "links",
+    "text": "Link does not open: the site answers 404 Not Found: https://www.esa.int/ESA_Multimedia/Images/2023/01/Thwaites_and_Pine_Island_Glaciers_in_West_Antarctica#.Y76T-w7JZ_g.link"
+   },
+   {
+    "level": "source",
+    "field": "links",
+    "text": "Link does not open: the site answers 404 Not Found: https://www.esa.int/ESA_Multimedia/Images/2023/01/Thwaites_Ice_Tongue_from_Sentinel-2#.Y76Tz4U1uWY.link"
+   },
+   {
+    "level": "check",
+    "field": "map",
+    "text": "The background layer sx-cat_ortho320500 (in the story's map settings) never loaded: the page asked sxcat-demo.eox.at for it in EPSG:3857 and the server refused (no grid for that projection). Check by eye whether the background shows."
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The site did not let the automated check in, but the Internet Archive saved the page with status 200 on 2026-12-21, so it was online then: https://global.jaxa.jp/"
+   },
+   {
+    "level": "info",
+    "field": "components",
+    "text": "Checked on 2026-12-22: 9 interactive components; 5 of 5 data addresses (STAC records, chart files) open."
+   },
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 5 collection IDs (5 in the catalog, 5 of 5 STAC addresses open, 0 catalog records list this story); 10 map steps compared with STAC time ranges and their captions; 23 of 28 outside links open; 1 more is confirmed through doi.org or the Internet Archive; 4 are broken. Page: 3 of 4 map data layers loaded tiles, 4 of 4 images loaded, 19 outside links."
+   }
+  ]
+ },
+ "european_fires": {
+  "status": "OK",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "info",
+    "field": "collection_ids",
+    "text": "The story names N1_CO, which is the catalog file name of collection CO_3_daily. The table matches it by that exact file name and gives the published STAC record, https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/CO_3_daily/collection.json."
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The site did not let the automated check in, but the Internet Archive saved the page with status 200 on 2026-12-21, so it was online then: https://global.jaxa.jp/"
+   },
+   {
+    "level": "info",
+    "field": "components",
+    "text": "Checked on 2026-12-22: 6 interactive components; 2 of 2 data addresses (STAC records, chart files) open."
+   },
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 3 collection IDs (1 in the catalog, 2 of 2 STAC addresses open, 0 catalog records list this story); 4 map steps compared with STAC time ranges and their captions; 13 of 14 outside links open; 1 more is confirmed through doi.org or the Internet Archive. Page: 3 of 3 map data layers loaded tiles, 5 of 5 images loaded, 8 outside links."
+   }
+  ]
+ },
+ "extreme_air_pollution_india_and_pakistan": {
+  "status": "Needs fix",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "source",
+    "field": "links",
+    "text": "Link does not open: its web address no longer exists (ERR_NAME_NOT_RESOLVED): https://sentinel.esa.int/web/sentinel/copernicus/sentinel-5p"
+   },
+   {
+    "level": "check",
+    "field": "page",
+    "text": "The page logs an error: it asked for data and received a web page (\"Unexpected token <\"). The story still shows; which part fails is not clear."
+   },
+   {
+    "level": "info",
+    "field": "collection_ids",
+    "text": "The story names N1_CO, which is the catalog file name of collection CO_3_daily. The table matches it by that exact file name and gives the published STAC record, https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/CO_3_daily/collection.json."
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "ScienceDirect did not let the automated check in, but Crossref lists this article (PII S1352231019307642) as DOI 10.1016/j.atmosenv.2019.117125, \"What caused severe air pollution episode of November 2016 in New Delhi?\". Link: https://www.sciencedirect.com/science/article/pii/S1352231019307642"
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The publisher did not let the automated check in, but DOI 10.1080/20964471.2018.1548053 is registered (Crossref: \"A geo-spatial database about the eco-environment and its key issues in South Asia\") and doi.org sends readers to https://www.tandfonline.com/doi/full/10.1080/20964471.2018.1548053. Link: https://doi.org/10.1080/20964471.2018.1548053"
+   },
+   {
+    "level": "info",
+    "field": "components",
+    "text": "Checked on 2026-12-22: 6 interactive components; 3 of 3 data addresses (STAC records, chart files) open."
+   },
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 4 collection IDs (2 in the catalog, 3 of 3 STAC addresses open, 1 catalog records list this story); 4 map steps compared with STAC time ranges and their captions; 27 of 30 outside links open; 2 more are confirmed through doi.org or the Internet Archive; 1 is broken. Page: 2 of 2 map data layers loaded tiles, 5 of 5 images loaded, 26 outside links."
+   }
+  ]
+ },
+ "forest_loss_and_degradation": {
+  "status": "Needs fix",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "source",
+    "field": "links",
+    "text": "Link does not open: the site answers 404 Not Found: https://www.fao.org/publications/home/fao-flagship-publications/the-state-of-the-worlds-forests/2022/en"
+   },
+   {
+    "level": "source",
+    "field": "links",
+    "text": "Link does not open: its web address no longer exists (ERR_NAME_NOT_RESOLVED): https://150.parks.ca.gov/?page_id=27588"
+   },
+   {
+    "level": "check",
+    "field": "links",
+    "text": "The site answered with a server error (500) during the check; try again later: https://petpedia.co/deforestation-statistics/"
+   },
+   {
+    "level": "check",
+    "field": "links",
+    "text": "The site refused the automated check (answer 405); open it by hand to confirm: https://webarchive.nationalarchives.gov.uk/ukgwa/20230418175226/https://ukcop26.org/glasgow-leaders-declaration-on-forests-and-land-use/"
+   },
+   {
+    "level": "check",
+    "field": "links",
+    "text": "The site shows a bot check, so the link could not be confirmed: https://www.researchgate.net/publication/257198227_Mega-fires_tipping_points_and_ecosystem_services_Managing_forests_and_woodlands_in_an_uncertain_future"
+   },
+   {
+    "level": "check",
+    "field": "links",
+    "text": "The site shows a bot check, so the link could not be confirmed: https://www.sciencedirect.com/topics/agricultural-and-biological-sciences/temperate-forest"
+   },
+   {
+    "level": "info",
+    "field": "map",
+    "text": "Layer EODASH:NDVI-GCOMC-World-Monthly (steps 2, 3) did not show on 2026-12-22: gpwmap.jaxa.jp answers 503 Service Unavailable. JAXA has suspended several services after unauthorized access (https://earth.jaxa.jp/service-status/); this server is not named there, so check again later."
+   },
+   {
+    "level": "info",
+    "field": "collection_ids",
+    "text": "The story names E10e_ndvi, which is the catalog file name of collection ndvi. The table matches it by that exact file name and gives the published STAC record, https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/ndvi/collection.json."
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The site did not let the automated check in, but the Internet Archive saved the page with status 200 on 2026-12-21, so it was online then: https://global.jaxa.jp/"
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The site did not let the automated check in, but the Internet Archive saved the page with status 200 on 2026-10-24, so it was online then: https://modis.gsfc.nasa.gov/"
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The publisher did not let the automated check in, but DOI 10.1126/science.aal4108 is registered (Crossref: \"A human-driven decline in global burned area\") and doi.org sends readers to https://www.science.org/doi/10.1126/science.aal4108. Link: https://www.science.org/doi/10.1126/science.aal4108"
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The publisher did not let the automated check in, but DOI 10.1111/1365-2745.12337 is registered (Crossref: \"Forest resilience and tipping points at different spatio‐temporal scales: approaches and challenges\") and doi.org sends readers to https://besjournals.onlinelibrary.wiley.com/doi/10.1111/1365-2745.12337. Link: https://besjournals.onlinelibrary.wiley.com/doi/pdf/10.1111/1365-2745.12337"
+   },
+   {
+    "level": "info",
+    "field": "components",
+    "text": "Checked on 2026-12-22: 14 interactive components; 6 of 6 data addresses (STAC records, chart files) open."
+   },
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 7 collection IDs (6 in the catalog, 6 of 6 STAC addresses open, 3 catalog records list this story); 10 map steps compared with STAC time ranges and their captions; 50 of 60 outside links open; 4 more are confirmed through doi.org or the Internet Archive; 2 are broken; 4 need opening by hand. Page: 3 of 4 map data layers loaded tiles, 7 of 7 images loaded, 52 outside links."
+   }
+  ]
+ },
+ "hunga_tonga_aerosol_plumes": {
+  "status": "Needs fix",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "source",
+    "field": "references",
+    "text": "Reference 6's DOI link is cut short on the page, at \".../16:5\", because the DOI contains <487::AID-JOC39>, which the page treats as an HTML tag. The link does not open the paper. The table now keeps the full DOI."
+   },
+   {
+    "level": "info",
+    "field": "collection_ids",
+    "text": "The story names N1_SO2, which is the catalog file name of collection so2_daily. The table matches it by that exact file name and gives the published STAC record, https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/so2_daily/collection.json."
+   },
+   {
+    "level": "info",
+    "field": "collection_ids",
+    "text": "The story names N1_NO2, which is the catalog file name of collection NO2_daily. The table matches it by that exact file name and gives the published STAC record, https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/NO2_daily/collection.json."
+   },
+   {
+    "level": "info",
+    "field": "collection_ids",
+    "text": "The story names S5P-L3GRD-AAI-DAY, which is the catalog file name of collection Absorbing Aerosol Index (AAI) by Sentinel-5P TROPOMI (Daily). The table matches it by that exact file name and gives the published STAC record, https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/Absorbing%20Aerosol%20Index%20%28AAI%29%20by%20Sentinel-5P%20TROPOMI%20%28Daily%29/collection.json."
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "global.jaxa.jp blocks requests from our location (403 \"Request blocked\" from its CloudFront server), but the Internet Archive saved this page (index.html) with status 200 on 2026-12-10, so it was online then. Link: https://global.jaxa.jp/projects/sat/alos2/"
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The site did not let the automated check in, but the Internet Archive saved the page with status 200 on 2026-11-29, so it was online then: https://zenodo.org/records/7102472"
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The publisher did not let the automated check in, but DOI 10.1029/2022GL098131 is registered (Crossref: \"Stereo Plume Height and Motion Retrievals for the Record‐Setting Hunga Tonga‐Hunga Ha'apai Eruption of 15 January 2022\") and doi.org sends readers to https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2022GL098131. Link: https://doi.org/10.1029/2022GL098131"
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The publisher did not let the automated check in, but DOI 10.1029/2022GL099381 is registered (Crossref: \"The Hunga Tonga‐Hunga Ha'apai Hydration of the Stratosphere\") and doi.org sends readers to https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2022GL099381. Link: https://doi.org/10.1029/2022GL099381"
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The publisher did not let the automated check in, but DOI 10.1002/(SICI)1097-0088(199605)16:5<487::AID-JOC39>3.0.CO;2-J is registered (Crossref: \"THE IMPACT OF MOUNT PINATUBO ON WORLD-WIDE TEMPERATURES\") and doi.org sends readers to https://onlinelibrary.wiley.com/doi/10.1002/(SICI)1097-0088(199605)16:5<487::AID-JOC39>3.0.CO;2-J. Link: https://doi.org/10.1002/(SICI)1097-0088(199605)16:5<487::AID-JOC39>3.0.CO;2-J"
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The publisher did not let the automated check in, but DOI 10.1029/2023GL105565 is registered (Crossref: \"Observing the SO2 and Sulfate Aerosol Plumes From the 2022 Hunga Eruption With the Infrared Atmospheric Sounding Interferometer (IASI)\") and doi.org sends readers to https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2023GL105565. Link: https://doi.org/10.1029/2023GL105565"
+   },
+   {
+    "level": "info",
+    "field": "components",
+    "text": "Checked on 2026-12-22: 7 interactive components; 1 of 1 data addresses (STAC records, chart files) open."
+   },
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 4 collection IDs (3 in the catalog, 3 of 3 STAC addresses open, 0 catalog records list this story); 5 map steps compared with STAC time ranges and their captions; 18 of 24 outside links open; 6 more are confirmed through doi.org or the Internet Archive. Page: 2 of 2 map data layers loaded tiles, 6 of 6 images loaded, 23 outside links."
+   }
+  ]
+ },
+ "jaxa-greenland-melting-and-darkening": {
+  "status": "OK",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The site did not let the automated check in, but the Internet Archive saved the page with status 200 on 2026-12-21, so it was online then: https://global.jaxa.jp/"
+   },
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 4 collection IDs (3 in the catalog, 4 of 4 STAC addresses open, 2 catalog records list this story); 0 map steps compared with STAC time ranges and their captions; 4 of 5 outside links open; 1 more is confirmed through doi.org or the Internet Archive. Page: 0 of 0 map data layers loaded tiles, 2 of 2 images loaded, 4 outside links."
+   }
+  ]
+ },
+ "lakes-algae": {
+  "status": "Needs fix",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "source",
+    "field": "collection_ids",
+    "text": "NLK_lake_biwa is in the catalog's source files but not in the published STAC catalog, so it has no STAC record online (its address answers 404)."
+   },
+   {
+    "level": "source",
+    "field": "links",
+    "text": "Link does not open: the site answers 404 Not Found: https://www.mlit.go.jp/crd/daisei/biwako_hozen/pamphlet/pamphlet_en.pdf"
+   },
+   {
+    "level": "source",
+    "field": "links",
+    "text": "The link has its web address written twice in a row, so it does not open the page: https://global.jaxa.jp/projects/sat/gcom_c/https://global.jaxa.jp/projects/sat/gcom_c/"
+   },
+   {
+    "level": "check",
+    "field": "links",
+    "text": "The site shows a bot check, so the link could not be confirmed: https://scholarlypublishingcollective.org/msup/aehm/article-abstract/17/4/341/171417/Increasing-algal-biomass-in-Lake-Vanern-despite?redirectedFrom=fulltext"
+   },
+   {
+    "level": "check",
+    "field": "links",
+    "text": "The site shows a bot check, so the link could not be confirmed: https://www.researchgate.net/publication/11484772_Warmer_Winters_Are_Planktonic_Algal_Populations_in_Sweden's_Largest_Lakes_Affected"
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The site did not let the automated check in, but the Internet Archive saved the page with status 200 on 2026-12-21, so it was online then: https://global.jaxa.jp/"
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The publisher did not let the automated check in, but DOI 10.1021/acs.est.7b05950 is registered (Crossref: \"Mitigating the Expansion of Harmful Algal Blooms Across the Freshwater-to-Marine Continuum\") and doi.org sends readers to https://pubs.acs.org/doi/10.1021/acs.est.7b05950. Link: https://pubs.acs.org/doi/10.1021/acs.est.7b05950"
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The site did not let the automated check in, but the Internet Archive saved the page with status 200 on 2026-09-02, so it was online then: https://www.lakepedia.com/lake/vanern.html"
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The publisher did not let the automated check in, but DOI 10.1080/14634988.2014.976532 is registered (Crossref: \"Increasing algal biomass in Lake Vänern despite decreasing phosphorus concentrations: A lake-specific phenomenon?\") and doi.org sends readers to https://scholarlypublishingcollective.org/aehm/article/17/4/341/171417/Increasing-algal-biomass-in-Lake-Vanern-despite. That is a different site from the one in the story, so the story's link may redirect or stop working. Link: https://www.tandfonline.com/doi/abs/10.1080/14634988.2014.976532"
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "ScienceDirect did not let the automated check in, but Crossref lists this article (PII S0380133023000291) as DOI 10.1016/j.jglr.2023.01.006, \"Temporal changes in the remote sensing reflectance at Lake Vänern\". Link: https://www.sciencedirect.com/science/article/pii/S0380133023000291"
+   },
+   {
+    "level": "info",
+    "field": "components",
+    "text": "Checked on 2026-12-22: 4 interactive components; 2 of 2 data addresses (STAC records, chart files) open."
+   },
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 3 collection IDs (2 in the catalog, 2 of 2 STAC addresses open, 0 catalog records list this story); 3 map steps compared with STAC time ranges and their captions; 14 of 23 outside links open; 5 more are confirmed through doi.org or the Internet Archive; 2 are broken; 2 need opening by hand. Page: 2 of 2 map data layers loaded tiles, 9 of 9 images loaded, 19 outside links."
+   }
+  ]
+ },
+ "lakes-climate": {
+  "status": "Needs a look",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "check",
+    "field": "links",
+    "text": "The site shows a bot check, so the link could not be confirmed: https://www.sciencedirect.com/topics/agricultural-and-biological-sciences/evapotranspiration"
+   },
+   {
+    "level": "check",
+    "field": "links",
+    "text": "The site shows a bot check, so the link could not be confirmed: https://www.thethirdpole.net/en/regional-cooperation/mekong-dams-destroy-tonle-sap-lake/"
+   },
+   {
+    "level": "check",
+    "field": "links",
+    "text": "The site shows a bot check, so the link could not be confirmed: https://www.thethirdpole.net/en/energy/what-are-the-impacts-of-dams-on-the-mekong-river/"
+   },
+   {
+    "level": "check",
+    "field": "links",
+    "text": "Link now goes to the site's home page, so the page it named is gone: https://www.washingtonpost.com/business/energy/2023/05/13/the-flooding-in-california-and-tulare-lake-isn-t-entirely-bad-news/ef8e65ea-f187-11ed-b67d-a219ec5dfd30_story.html"
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The site did not let the automated check in, but the Internet Archive saved the page with status 200 on 2026-12-21, so it was online then: https://global.jaxa.jp/"
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The publisher did not let the automated check in, but DOI 10.1126/science.aay9187 is registered (Crossref: \"Colorado River flow dwindles as warming-driven loss of reflective snow energizes evaporation\") and doi.org sends readers to https://www.science.org/doi/10.1126/science.aay9187. Link: https://www.science.org/doi/10.1126/science.aay9187"
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The site did not let the automated check in, but the Internet Archive saved the page with status 200 on 2026-08-25, so it was online then: https://academic.oup.com/bioscience/article/72/11/1050/6639495"
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The publisher did not let the automated check in, but DOI 10.1029/2020GL091108 is registered (Crossref: \"Forecasting the Permanent Loss of Lake Ice in the Northern Hemisphere Within the 21st Century\") and doi.org sends readers to https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2020GL091108. Link: https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2020GL091108"
+   },
+   {
+    "level": "info",
+    "field": "components",
+    "text": "Checked on 2026-12-22: 10 interactive components; 3 of 3 data addresses (STAC records, chart files) open."
+   },
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 3 collection IDs (2 in the catalog, 3 of 3 STAC addresses open, 2 catalog records list this story); 7 map steps compared with STAC time ranges and their captions; 32 of 40 outside links open; 4 more are confirmed through doi.org or the Internet Archive; 4 need opening by hand. Page: 3 of 3 map data layers loaded tiles, 7 of 7 images loaded, 34 outside links."
+   }
+  ]
+ },
+ "lakes-human-activity": {
+  "status": "Needs fix",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "source",
+    "field": "collection_ids",
+    "text": "NLK_lake_aral is in the catalog's source files but not in the published STAC catalog, so it has no STAC record online (its address answers 404)."
+   },
+   {
+    "level": "source",
+    "field": "links",
+    "text": "Link does not open: the site answers 404 Not Found: https://uz.usembassy.gov/aral-sea-restoration/"
+   },
+   {
+    "level": "check",
+    "field": "links",
+    "text": "The site shows a bot check, so the link could not be confirmed: https://www.ucl.ac.uk/news/2007/apr/aral-sea-shrinkage-caused-humans"
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The site did not let the automated check in, but the Internet Archive saved the page with status 200 on 2026-12-21, so it was online then: https://global.jaxa.jp/"
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "ScienceDirect did not let the automated check in, but Crossref lists this article (PII S0048969722043017) as DOI 10.1016/j.scitotenv.2022.157203, \"Impacts of climate change and evapotranspiration on shrinkage of Aral Sea\". Link: https://www.sciencedirect.com/science/article/abs/pii/S0048969722043017"
+   },
+   {
+    "level": "info",
+    "field": "components",
+    "text": "Checked on 2026-12-22: 3 interactive components; 1 of 1 data addresses (STAC records, chart files) open."
+   },
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 3 collection IDs (3 in the catalog, 2 of 2 STAC addresses open, 2 catalog records list this story); 2 map steps compared with STAC time ranges and their captions; 10 of 14 outside links open; 2 more are confirmed through doi.org or the Internet Archive; 1 is broken; 1 needs opening by hand. Page: 2 of 2 map data layers loaded tiles, 3 of 3 images loaded, 12 outside links."
+   }
+  ]
+ },
+ "lakes-intro": {
+  "status": "Needs fix",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "source",
+    "field": "links",
+    "text": "Link does not open: the site answers 410 Gone: https://www.eea.europa.eu/help/glossary/eea-glossary/inland-surface-water-habitats"
+   },
+   {
+    "level": "source",
+    "field": "links",
+    "text": "Link does not open: its web address no longer exists (ERR_NAME_NOT_RESOLVED): https://sentinel.esa.int/web/success-stories/-/copernicus-sentinels-help-to-create-extended-global-lakes-dataset/1.5"
+   },
+   {
+    "level": "source",
+    "field": "links",
+    "text": "Link does not open: its web address no longer exists (ERR_NAME_NOT_RESOLVED): https://sentinel.esa.int/web/sentinel/user-guides/sentinel-3-slstr/applications/maritime-monitoring/sea-surface-temperature"
+   },
+   {
+    "level": "source",
+    "field": "links",
+    "text": "Link does not open: its web address no longer exists (ERR_NAME_NOT_RESOLVED): https://sentinel.esa.int/web/sentinel/user-guides/sentinel-3-altimetry/applications/inland-waters-and-land"
+   },
+   {
+    "level": "source",
+    "field": "links",
+    "text": "Link does not open: its web address no longer exists (ERR_NAME_NOT_RESOLVED): https://sentinel.esa.int/web/sentinel/technical-guides/sentinel-3-altimetry/instrument/sral"
+   },
+   {
+    "level": "source",
+    "field": "links",
+    "text": "Link does not open: its web address no longer exists (ERR_NAME_NOT_RESOLVED): https://sentinel.esa.int/web/sentinel/missions/sentinel-2/instrument-payload/"
+   },
+   {
+    "level": "source",
+    "field": "links",
+    "text": "Link does not open: the site answers 404 Not Found: https://www.nasa.gov/mission_pages/aquarius/overview/index.html"
+   },
+   {
+    "level": "info",
+    "field": "collection_ids",
+    "text": "The story names LWE_lake_water_extent, which is the catalog file name of collection lake_water_extent. The table matches it by that exact file name and gives the published STAC record, https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/lake_water_extent/collection.json."
+   },
+   {
+    "level": "info",
+    "field": "collection_ids",
+    "text": "The story names LWL_lake_water_level, which is the catalog file name of collection lake_water_level. The table matches it by that exact file name and gives the published STAC record, https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/lake_water_level/collection.json."
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The site did not let the automated check in, but the Internet Archive saved the page with status 200 on 2026-12-21, so it was online then: https://global.jaxa.jp/"
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The publisher did not let the automated check in, but DOI 10.5268/IW-4.1.705 is registered (Crossref: \"Impact of climate warming on European inland waters\") and doi.org sends readers to http://www.tandfonline.com/doi/full/10.5268/IW-4.1.705. Link: https://www.tandfonline.com/doi/epdf/10.5268/IW-4.1.705?needAccess=true&role=button"
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The site did not let the automated check in, but the Internet Archive saved the page with status 200 on 2026-09-23, so it was online then: https://global.jaxa.jp/projects/sat/gcom_w/"
+   },
+   {
+    "level": "info",
+    "field": "components",
+    "text": "Checked on 2026-12-22: 1 interactive components; 0 of 0 data addresses (STAC records, chart files) open."
+   },
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 7 collection IDs (6 in the catalog, 7 of 7 STAC addresses open, 5 catalog records list this story); 0 map steps compared with STAC time ranges and their captions; 18 of 28 outside links open; 3 more are confirmed through doi.org or the Internet Archive; 7 are broken. Page: 0 of 0 map data layers loaded tiles, 2 of 2 images loaded, 24 outside links."
+   }
+  ]
+ },
+ "nasa-thwaites": {
+  "status": "Needs fix",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "source",
+    "field": "collection_ids",
+    "text": "ADD_L2_Thwaites is in the catalog's source files but not in the published STAC catalog, so it has no STAC record online (its address answers 404)."
+   },
+   {
+    "level": "source",
+    "field": "collection_ids",
+    "text": "ADD_L2_Pine_Island is in the catalog's source files but not in the published STAC catalog, so it has no STAC record online (its address answers 404)."
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The site did not let the automated check in, but the Internet Archive saved the page with status 200 on 2026-12-21, so it was online then: https://global.jaxa.jp/"
+   },
+   {
+    "level": "info",
+    "field": "components",
+    "text": "Checked on 2026-12-22: 6 interactive components; 0 of 0 data addresses (STAC records, chart files) open."
+   },
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 2 collection IDs (2 in the catalog, 0 of 0 STAC addresses open, 2 catalog records list this story); 8 map steps compared with STAC time ranges and their captions; 6 of 7 outside links open; 1 more is confirmed through doi.org or the Internet Archive. Page: 4 of 4 map data layers loaded tiles, 4 of 4 images loaded, 7 outside links."
+   }
+  ]
+ },
+ "nightlights": {
+  "status": "OK",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "info",
+    "field": "collection_ids",
+    "text": "The story names N5_nightlights, which is the catalog file name of collection nightlights. The table matches it by that exact file name and gives the published STAC record, https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/nightlights/collection.json."
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The site did not let the automated check in, but the Internet Archive saved the page with status 200 on 2026-12-21, so it was online then: https://global.jaxa.jp/"
+   },
+   {
+    "level": "info",
+    "field": "components",
+    "text": "Checked on 2026-12-22: 6 interactive components; 1 of 1 data addresses (STAC records, chart files) open."
+   },
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 3 collection IDs (1 in the catalog, 1 of 1 STAC addresses open, 0 catalog records list this story); 4 map steps compared with STAC time ranges and their captions; 32 of 33 outside links open; 1 more is confirmed through doi.org or the Internet Archive. Page: 1 of 1 map data layers loaded tiles, 1 of 1 images loaded, 4 outside links."
+   }
+  ]
+ },
+ "nightlights_from_space": {
+  "status": "Needs fix",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "source",
+    "field": "links",
+    "text": "Link does not open: the site answers 404 Not Found: https://www.esa.int/ESA_Multimedia/Search?SearchText=nighttime+lights&result_type=images"
+   },
+   {
+    "level": "info",
+    "field": "collection_ids",
+    "text": "The story names N5_nightlights, which is the catalog file name of collection nightlights. The table matches it by that exact file name and gives the published STAC record, https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/nightlights/collection.json."
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The site did not let the automated check in, but the Internet Archive saved the page with status 200 on 2026-12-21, so it was online then: https://global.jaxa.jp/"
+   },
+   {
+    "level": "info",
+    "field": "components",
+    "text": "Checked on 2026-12-22: 5 interactive components; 3 of 3 data addresses (STAC records, chart files) open."
+   },
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 6 collection IDs (1 in the catalog, 3 of 3 STAC addresses open, 0 catalog records list this story); 3 map steps compared with STAC time ranges and their captions; 15 of 17 outside links open; 1 more is confirmed through doi.org or the Internet Archive; 1 is broken. Page: 2 of 2 map data layers loaded tiles, 5 of 5 images loaded, 13 outside links."
+   }
+  ]
+ },
+ "ocean-colours": {
+  "status": "Needs a look",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "info",
+    "field": "map",
+    "text": "Layer EODASH:ONPP-GCOMC-World-Monthly (steps 1) did not show on 2026-12-22: gpwmap.jaxa.jp answers 503 Service Unavailable. JAXA has suspended several services after unauthorized access (https://earth.jaxa.jp/service-status/); this server is not named there, so check again later."
+   },
+   {
+    "level": "info",
+    "field": "collection_ids",
+    "text": "The story names NPP_ocean_primary_productivity, which is the catalog file name of collection ocean_primary_productivity. The table matches it by that exact file name and gives the published STAC record, https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/ocean_primary_productivity/collection.json."
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The site did not let the automated check in, but the Internet Archive saved the page with status 200 on 2026-12-21, so it was online then: https://global.jaxa.jp/"
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The publisher did not let the automated check in, but DOI 10.1111/j.1365-2486.2009.01890.x is registered (Crossref: \"Geographical shift of zooplankton communities and decadal dynamics of the Kuroshio–Oyashio currents in the western North Pacific\") and doi.org sends readers to https://onlinelibrary.wiley.com/doi/10.1111/j.1365-2486.2009.01890.x. Link: https://onlinelibrary.wiley.com/doi/10.1111/j.1365-2486.2009.01890.x"
+   },
+   {
+    "level": "info",
+    "field": "components",
+    "text": "Checked on 2026-12-22: 1 interactive components; 3 of 3 data addresses (STAC records, chart files) open."
+   },
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 3 collection IDs (2 in the catalog, 2 of 2 STAC addresses open, 0 catalog records list this story); 1 map steps compared with STAC time ranges and their captions; 9 of 11 outside links open; 2 more are confirmed through doi.org or the Internet Archive. Page: 0 of 1 map data layers loaded tiles, 6 of 6 images loaded, 6 outside links."
+   }
+  ]
+ },
+ "ocean_plants": {
+  "status": "Needs a look",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "info",
+    "field": "map",
+    "text": "Layer EODASH:ONPP-GCOMC-World-Monthly (steps 3) did not show on 2026-12-22: gpwmap.jaxa.jp answers 503 Service Unavailable. JAXA has suspended several services after unauthorized access (https://earth.jaxa.jp/service-status/); this server is not named there, so check again later."
+   },
+   {
+    "level": "info",
+    "field": "collection_ids",
+    "text": "The story names NPP_ocean_primary_productivity, which is the catalog file name of collection ocean_primary_productivity. The table matches it by that exact file name and gives the published STAC record, https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/ocean_primary_productivity/collection.json."
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The site did not let the automated check in, but the Internet Archive saved the page with status 200 on 2026-12-21, so it was online then: https://global.jaxa.jp/"
+   },
+   {
+    "level": "info",
+    "field": "components",
+    "text": "Checked on 2026-12-22: 3 interactive components; 5 of 5 data addresses (STAC records, chart files) open."
+   },
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 7 collection IDs (2 in the catalog, 3 of 3 STAC addresses open, 1 catalog records list this story); 3 map steps compared with STAC time ranges and their captions; 8 of 9 outside links open; 1 more is confirmed through doi.org or the Internet Archive. Page: 2 of 3 map data layers loaded tiles, 5 of 5 images loaded, 3 outside links."
+   }
+  ]
+ },
+ "primary-productivity": {
+  "status": "OK",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The site did not let the automated check in, but the Internet Archive saved the page with status 200 on 2026-12-21, so it was online then: https://global.jaxa.jp/"
+   },
+   {
+    "level": "info",
+    "field": "components",
+    "text": "Checked on 2026-12-22: 1 interactive components; 1 of 1 data addresses (STAC records, chart files) open."
+   },
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 2 collection IDs (0 in the catalog, 1 of 1 STAC addresses open, 0 catalog records list this story); 1 map steps compared with STAC time ranges and their captions; 5 of 6 outside links open; 1 more is confirmed through doi.org or the Internet Archive. Page: 1 of 1 map data layers loaded tiles, 5 of 5 images loaded, 5 outside links."
+   }
+  ]
+ },
+ "record_breaking_temperatures": {
+  "status": "Needs fix",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "source",
+    "field": "images",
+    "text": "Image does not load: the server answers 404 Not Found. https://showyourstripes.info/stripes/GLOBE---1850-2023-MO-withlabels.png"
+   },
+   {
+    "level": "source",
+    "field": "images",
+    "text": "Image does not load: the server answers 404 Not Found. https://sentiwiki.copernicus.eu/__attachments/1673132/image-20230731-080646.png?inst-v=2f734acc-f401-4300-bf39-39dad88783e0"
+   },
+   {
+    "level": "source",
+    "field": "links",
+    "text": "Link does not open: the site answers 404 Not Found: https://sentinels.copernicus.eu/web/sentinel/missions/sentinel-3"
+   },
+   {
+    "level": "source",
+    "field": "links",
+    "text": "Link does not open: the site answers 404 Not Found: https://www.esa.int/Applications/Observing_the_Earth/SMOS"
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The site did not let the automated check in, but the Internet Archive saved the page with status 200 on 2026-12-21, so it was online then: https://global.jaxa.jp/"
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The site did not let the automated check in, but the Internet Archive saved the page with status 200 on 2026-09-23, so it was online then: https://global.jaxa.jp/projects/sat/gpm/"
+   },
+   {
+    "level": "info",
+    "field": "components",
+    "text": "Checked on 2026-12-22: 5 interactive components; 2 of 2 data addresses (STAC records, chart files) open."
+   },
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 3 collection IDs (0 in the catalog, 2 of 2 STAC addresses open, 0 catalog records list this story); 3 map steps compared with STAC time ranges and their captions; 31 of 35 outside links open; 2 more are confirmed through doi.org or the Internet Archive; 2 are broken. Page: 2 of 2 map data layers loaded tiles, 7 of 9 images loaded, 32 outside links."
+   }
+  ]
+ },
+ "rising_global_sea_surface_temperatures": {
+  "status": "Needs fix",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "source",
+    "field": "links",
+    "text": "Link does not open: the site answers 404 Not Found: https://www.eumetsat.int/website/home/Data/DataOverview/SeaSurfaceTemperature/index.html"
+   },
+   {
+    "level": "source",
+    "field": "links",
+    "text": "Link does not open: the site answers 404 Not Found: https://climate.esa.int/en/overview/sea-surface-temperature/"
+   },
+   {
+    "level": "source",
+    "field": "links",
+    "text": "Link does not open: the site answers 404 Not Found: https://www.jaxa.jp/projects/sat/gcom_w1"
+   },
+   {
+    "level": "source",
+    "field": "links",
+    "text": "Link does not open: the site answers 404 Not Found: https://sentinels.copernicus.eu/web/sentinel/missions/sentinel-3"
+   },
+   {
+    "level": "check",
+    "field": "images",
+    "text": "Image did not load in Chrome: the site answers with an automated bot check instead of the image. https://marine.copernicus.eu/sites/default/files/media/image/2023-09/Ocean%20heat%20content%20june%202023.png"
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The site did not let the automated check in, but the Internet Archive saved the page with status 200 on 2026-12-21, so it was online then: https://global.jaxa.jp/"
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The site did not let the automated check in, but the Internet Archive saved the page with status 200 on 2026-10-17, so it was online then: https://modis.gsfc.nasa.gov/data/dataprod/mod28.php"
+   },
+   {
+    "level": "info",
+    "field": "components",
+    "text": "Checked on 2026-12-22: 5 interactive components; 2 of 2 data addresses (STAC records, chart files) open."
+   },
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 3 collection IDs (1 in the catalog, 2 of 2 STAC addresses open, 1 catalog records list this story); 3 map steps compared with STAC time ranges and their captions; 17 of 23 outside links open; 2 more are confirmed through doi.org or the Internet Archive; 4 are broken. Page: 2 of 2 map data layers loaded tiles, 5 of 6 images loaded, 20 outside links."
+   }
+  ]
+ },
+ "science-hub-team-1-story": {
+  "status": "Needs fix",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "source",
+    "field": "dois",
+    "text": "The DOI 10.1016/j.atmosres.2023.xxxxx written in the story does not open: doi.org answers not found (404). No registry record matches it; check the DOI with the authors."
+   },
+   {
+    "level": "source",
+    "field": "links",
+    "text": "Link does not open: the site answers 404 Not Found: https://www.esa.int/Applications/Observing_the_Earth/FutureEO/EarthCARE"
+   },
+   {
+    "level": "check",
+    "field": "links",
+    "text": "The site shows a bot check, so the link could not be confirmed: https://www.researchgate.net/publication/377380698_Exploring_impacts_of_aerosol_on_convective_clouds_using_satellite_remote_sensing_and_machine_learning"
+   },
+   {
+    "level": "check",
+    "field": "links",
+    "text": "The site shows a bot check, so the link could not be confirmed: https://www.sciencedirect.com/"
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The site did not let the automated check in, but the Internet Archive saved the page with status 200 on 2026-12-21, so it was online then: https://global.jaxa.jp/"
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The publisher did not let the automated check in, but DOI 10.1029/2020JD033811 is registered (Crossref: \"Summertime Transport Pathways From Different Northern Hemisphere Regions Into the Arctic\") and doi.org sends readers to https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2020JD033811. Link: https://doi.org/10.1029/2020JD033811"
+   },
+   {
+    "level": "info",
+    "field": "components",
+    "text": "Checked on 2026-12-22: 6 interactive components; 0 of 0 data addresses (STAC records, chart files) open."
+   },
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 0 collection IDs (0 in the catalog, 0 of 0 STAC addresses open, 0 catalog records list this story); 5 map steps compared with STAC time ranges and their captions; 12 of 18 outside links open; 2 more are confirmed through doi.org or the Internet Archive; 2 are broken; 2 need opening by hand. Page: 0 of 0 map data layers loaded tiles, 17 of 17 images loaded, 16 outside links."
+   }
+  ]
+ },
+ "science-hub-team-2-story": {
+  "status": "Needs a look",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "check",
+    "field": "links",
+    "text": "The site shows a bot check, so the link could not be confirmed: https://www.ecmwf.int/en/forecasts/datasets/reanalysis-datasets/era5"
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The publisher did not let the automated check in, but DOI 10.1002/lno.12606 is registered (Crossref: \"Holistic optical water type classification for ocean, coastal, and inland waters\") and doi.org sends readers to https://aslopubs.onlinelibrary.wiley.com/doi/10.1002/lno.12606. Link: https://doi.org/10.1002/lno.12606"
+   },
+   {
+    "level": "info",
+    "field": "components",
+    "text": "Checked on 2026-12-22: 3 interactive components; 0 of 0 data addresses (STAC records, chart files) open."
+   },
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 0 collection IDs (0 in the catalog, 0 of 0 STAC addresses open, 0 catalog records list this story); 1 map steps compared with STAC time ranges and their captions; 12 of 14 outside links open; 1 more is confirmed through doi.org or the Internet Archive; 1 needs opening by hand. Page: 0 of 0 map data layers loaded tiles, 9 of 9 images loaded, 13 outside links."
+   }
+  ]
+ },
+ "science-hub-team-4-story": {
+  "status": "Needs fix",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "source",
+    "field": "links",
+    "text": "Link does not open: its web address no longer exists (ERR_NAME_NOT_RESOLVED): https://sentinel.esa.int/web/sentinel/missions/sentinel-1"
+   },
+   {
+    "level": "source",
+    "field": "links",
+    "text": "Link does not open: the site answers 404 Not Found: https://www.esa.int/Applications/Observing_the_Earth/CROMA"
+   },
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 0 collection IDs (0 in the catalog, 0 of 0 STAC addresses open, 0 catalog records list this story); 0 map steps compared with STAC time ranges and their captions; 10 of 12 outside links open; 2 are broken. Page: 0 of 0 map data layers loaded tiles, 8 of 8 images loaded, 10 outside links."
+   }
+  ]
+ },
+ "science-hub-team-5-story": {
+  "status": "Needs fix",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "source",
+    "field": "map",
+    "text": "Step 1's layer MODIS_LST does not show: Sentinel Hub answers \"Layer MODIS_LST not found\". The layer has been removed or renamed in that Sentinel Hub configuration."
+   },
+   {
+    "level": "check",
+    "field": "links",
+    "text": "The site answered with a server error (503) during the check; try again later: https://lpdaac.usgs.gov/products/mod11a1v061/"
+   },
+   {
+    "level": "info",
+    "field": "components",
+    "text": "Checked on 2026-12-22: 2 interactive components; 0 of 0 data addresses (STAC records, chart files) open."
+   },
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 0 collection IDs (0 in the catalog, 0 of 0 STAC addresses open, 0 catalog records list this story); 1 map steps compared with STAC time ranges and their captions; 10 of 11 outside links open; 1 needs opening by hand. Page: 0 of 1 map data layers loaded tiles, 11 of 11 images loaded, 10 outside links."
+   }
+  ]
+ },
+ "scienceHub_timeSeries_vegetation": {
+  "status": "Needs fix",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "source",
+    "field": "images",
+    "text": "Image does not load: Wikimedia answers with error 400. https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Canadian_Rockies_-_Lake_Louise.jpg/1200px-Canadian_Rockies_-_Lake_Louise.jpg?20090831175516"
+   },
+   {
+    "level": "check",
+    "field": "explore_links",
+    "text": "Dashboard link names indicator \"NDVI\", which matches no collection or indicator in the catalog; the link may open an empty map. Check by hand. https://eodashboard.org/explore/?x=0&y=0&z=2.5&datetime=2020-01-01&template=expert&indicator=NDVI"
+   },
+   {
+    "level": "info",
+    "field": "components",
+    "text": "Checked on 2026-12-22: 8 interactive components; 1 of 1 data addresses (STAC records, chart files) open."
+   },
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 2 collection IDs (1 in the catalog, 2 of 2 STAC addresses open, 1 catalog records list this story); 6 map steps compared with STAC time ranges and their captions; 7 of 7 outside links open. Page: 1 of 1 map data layers loaded tiles, 16 of 17 images loaded, 10 outside links."
+   }
+  ]
+ },
+ "sea-ice-extent": {
+  "status": "Needs fix",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "source",
+    "field": "story_url",
+    "text": "The story page does not display (checked in Chrome): both map steps of \"GCOM-W Observations\" have broken layer settings. In the attribution text, the quote after openstreetmap.org/copyright lacks its backslash (\\\"), so the settings cannot be read and the page stops."
+   },
+   {
+    "level": "check",
+    "field": "views step 1",
+    "text": "Step 1 shows 2012-04-07, before the first data in the STAC record (2012-07-04). The two dates look like day and month swapped; check which one the story means."
+   },
+   {
+    "level": "info",
+    "field": "collection_ids",
+    "text": "The story names SIC_sea_ice_thickness_cryosat, which is the catalog file name of collection sea_ice_thickness_cryosat. The table matches it by that exact file name and gives the published STAC record, https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/sea_ice_thickness_cryosat/collection.json."
+   },
+   {
+    "level": "info",
+    "field": "collection_ids",
+    "text": "The story names SIE_sea_ice_thickness_envisat, which is the catalog file name of collection sea_ice_thickness_envisat. The table matches it by that exact file name and gives the published STAC record, https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/sea_ice_thickness_envisat/collection.json."
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The site did not let the automated check in, but the Internet Archive saved the page with status 200 on 2026-12-21, so it was online then: https://global.jaxa.jp/"
+   },
+   {
+    "level": "info",
+    "field": "components",
+    "text": "Checked on 2026-12-22: 3 interactive components; 4 of 4 data addresses (STAC records, chart files) open."
+   },
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 5 collection IDs (4 in the catalog, 4 of 4 STAC addresses open, 0 catalog records list this story); 2 map steps compared with STAC time ranges and their captions; 8 of 9 outside links open; 1 more is confirmed through doi.org or the Internet Archive."
+   }
+  ]
+ },
+ "sea-ice-freeboard-thickness": {
+  "status": "Needs a look",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "check",
+    "field": "explore_links",
+    "text": "Dashboard link names indicator \"World-N12_1_sea_ice_concentration_arctic\", which matches no collection or indicator in the catalog; the link may open an empty map. Check by hand. https://eodashboard.org/explore?indicator=World-N12_1_sea_ice_concentration_arctic"
+   },
+   {
+    "level": "info",
+    "field": "collection_ids",
+    "text": "The story names SIE_sea_ice_thickness_envisat, which is the catalog file name of collection sea_ice_thickness_envisat. The table matches it by that exact file name and gives the published STAC record, https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/sea_ice_thickness_envisat/collection.json."
+   },
+   {
+    "level": "info",
+    "field": "collection_ids",
+    "text": "The story names SIC_sea_ice_thickness_cryosat, which is the catalog file name of collection sea_ice_thickness_cryosat. The table matches it by that exact file name and gives the published STAC record, https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/sea_ice_thickness_cryosat/collection.json."
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The site did not let the automated check in, but the Internet Archive saved the page with status 200 on 2026-12-21, so it was online then: https://global.jaxa.jp/"
+   },
+   {
+    "level": "info",
+    "field": "components",
+    "text": "Checked on 2026-12-22: 5 interactive components; 3 of 3 data addresses (STAC records, chart files) open."
+   },
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 5 collection IDs (3 in the catalog, 3 of 3 STAC addresses open, 3 catalog records list this story); 2 map steps compared with STAC time ranges and their captions; 11 of 12 outside links open; 1 more is confirmed through doi.org or the Internet Archive. Page: 2 of 2 map data layers loaded tiles, 1 of 1 images loaded, 4 outside links."
+   }
+  ]
+ },
+ "shipping": {
+  "status": "Needs fix",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "source",
+    "field": "links",
+    "text": "Link does not open: its web address no longer exists (ERR_NAME_NOT_RESOLVED): https://sentinel.esa.int/web/sentinel/missions/sentinel-2"
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The site did not let the automated check in, but the Internet Archive saved the page with status 200 on 2026-12-21, so it was online then: https://global.jaxa.jp/"
+   },
+   {
+    "level": "info",
+    "field": "components",
+    "text": "Checked on 2026-12-22: 4 interactive components; 1 of 1 data addresses (STAC records, chart files) open."
+   },
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 2 collection IDs (1 in the catalog, 1 of 1 STAC addresses open, 1 catalog records list this story); 3 map steps compared with STAC time ranges and their captions; 6 of 8 outside links open; 1 more is confirmed through doi.org or the Internet Archive; 1 is broken. Page: 1 of 1 map data layers loaded tiles, 1 of 1 images loaded, 7 outside links."
+   }
+  ]
+ },
+ "thwaites-intro": {
+  "status": "Needs fix",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "source",
+    "field": "collection_ids",
+    "text": "ADD_L2_Thwaites is in the catalog's source files but not in the published STAC catalog, so it has no STAC record online (its address answers 404)."
+   },
+   {
+    "level": "source",
+    "field": "collection_ids",
+    "text": "ADD_L2_Pine_Island is in the catalog's source files but not in the published STAC catalog, so it has no STAC record online (its address answers 404)."
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The site did not let the automated check in, but the Internet Archive saved the page with status 200 on 2026-12-21, so it was online then: https://global.jaxa.jp/"
+   },
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 11 collection IDs (10 in the catalog, 9 of 9 STAC addresses open, 9 catalog records list this story); 0 map steps compared with STAC time ranges and their captions; 9 of 10 outside links open; 1 more is confirmed through doi.org or the Internet Archive. Page: 0 of 0 map data layers loaded tiles, 1 of 1 images loaded, 6 outside links."
+   }
+  ]
+ },
+ "urban-health-final": {
+  "status": "Needs fix",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "source",
+    "field": "links",
+    "text": "Link does not open: the site answers 404 Not Found: https://earth.gov/data-catalog/grdi-v1"
+   },
+   {
+    "level": "info",
+    "field": "views step 8",
+    "text": "The map shows 2024-11-20, outside the STAC time range of Lakes_S2L2A (2016-11-29 to 2023-06-08). The map calls the data service directly, so this is not a fault by itself."
+   },
+   {
+    "level": "info",
+    "field": "collection_ids",
+    "text": "The story names N1_NO2, which is the catalog file name of collection NO2_daily. The table matches it by that exact file name and gives the published STAC record, https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/NO2_daily/collection.json."
+   },
+   {
+    "level": "info",
+    "field": "collection_ids",
+    "text": "The story names NASAPopulation, which is the catalog file name of collection population_density. The table matches it by that exact file name and gives the published STAC record, https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/population_density/collection.json."
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The site did not let the automated check in, but the Internet Archive saved the page with status 200 on 2026-12-21, so it was online then: https://global.jaxa.jp/"
+   },
+   {
+    "level": "info",
+    "field": "components",
+    "text": "Checked on 2026-12-22: 18 interactive components; 6 of 6 data addresses (STAC records, chart files) open."
+   },
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 12 collection IDs (6 in the catalog, 7 of 7 STAC addresses open, 3 catalog records list this story); 12 map steps compared with STAC time ranges and their captions; 16 of 18 outside links open; 1 more is confirmed through doi.org or the Internet Archive; 1 is broken. Page: 6 of 6 map data layers loaded tiles, 11 of 11 images loaded, 10 outside links."
+   }
+  ]
+ },
+ "world_crop_supply_and_demand": {
+  "status": "Needs fix",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "source",
+    "field": "links",
+    "text": "Link does not open: the site answers 404 Not Found: https://cropmonitor.org/index.php/about/amis-partners-cm/"
+   },
+   {
+    "level": "source",
+    "field": "links",
+    "text": "Link does not open: the site answers 404 Not Found: https://cropmonitor.org/tools/agmet/"
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The site did not let the automated check in, but the Internet Archive saved the page with status 200 on 2026-12-21, so it was online then: https://global.jaxa.jp/"
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "The site did not let the automated check in, but the Internet Archive saved the page with status 200 on 2026-09-23, so it was online then: https://global.jaxa.jp/projects/sat/gcom_w/"
+   },
+   {
+    "level": "info",
+    "field": "components",
+    "text": "Checked on 2026-12-22: 1 interactive components; 1 of 1 data addresses (STAC records, chart files) open."
+   },
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 1 collection IDs (1 in the catalog, 1 of 1 STAC addresses open, 1 catalog records list this story); 2 map steps compared with STAC time ranges and their captions; 10 of 14 outside links open; 2 more are confirmed through doi.org or the Internet Archive; 2 are broken. Page: 1 of 1 map data layers loaded tiles, 22 of 22 images loaded, 10 outside links."
+   }
+  ]
+ },
+ "Tornadoes_2011_Vegetation": {
+  "status": "OK",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 13 interactive components; 6 of 6 data addresses (STAC records, chart files) open. The story page and its outside links were not opened."
+   }
+  ]
+ },
+ "air-quality-and-covid-19": {
+  "status": "OK",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 22 interactive components; 3 of 3 data addresses (STAC records, chart files) open. The story page and its outside links were not opened."
+   }
+  ]
+ },
+ "so2-volcanoes": {
+  "status": "OK",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 6 interactive components; 2 of 2 data addresses (STAC records, chart files) open. The story page and its outside links were not opened."
+   }
+  ]
+ },
+ "blizzards": {
+  "status": "OK",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 30 interactive components; 18 of 18 data addresses (STAC records, chart files) open. The story page and its outside links were not opened."
+   }
+  ]
+ },
+ "burn-scar": {
+  "status": "OK",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 10 interactive components; 9 of 9 data addresses (STAC records, chart files) open. The story page and its outside links were not opened."
+   }
+  ]
+ },
+ "changing-landscapes": {
+  "status": "OK",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 2 interactive components; 1 of 1 data addresses (STAC records, chart files) open. The story page and its outside links were not opened."
+   }
+  ]
+ },
+ "eis-coastal-risks": {
+  "status": "Needs a look",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "check",
+    "field": "notebooks",
+    "text": "The notebook link did not open on 2026-12-22: nasa-veda.2i2c.cloud has an address, but the secure connection failed. Open it by hand: https://nasa-veda.2i2c.cloud/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2FEarth-Information-System%2Fveda-data-processing&urlpath=lab%2Ftree%2Fveda-data-processing%2FECCO_NetCDF_to_COG%2Fcreate_ECCO_SSH_timeseries.ipynb&branch=main"
+   },
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 8 interactive components; 8 of 8 data addresses (STAC records, chart files) open. The story page and its outside links were not opened."
+   }
+  ]
+ },
+ "crystal-lake-mercury": {
+  "status": "OK",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 2 interactive components; 2 of 2 data addresses (STAC records, chart files) open. The story page and its outside links were not opened."
+   }
+  ]
+ },
+ "cyclones-beryl": {
+  "status": "OK",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 3 interactive components; 3 of 3 data addresses (STAC records, chart files) open. The story page and its outside links were not opened."
+   }
+  ]
+ },
+ "darnah-flood": {
+  "status": "OK",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 13 interactive components; 2 of 2 data addresses (STAC records, chart files) open. The story page and its outside links were not opened."
+   }
+  ]
+ },
+ "delta-disasters": {
+  "status": "Needs a look",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "check",
+    "field": "components",
+    "text": "delta-disasters-comp-7 (Map) names datasetId \"planetscope\" and layerId \"delta-disasters-hd-blackmarble-nightlights\", but no VEDA dataset file has that dataset with that layer, so no data address is given. Check whether this map shows on the live page."
+   },
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 7 interactive components; 5 of 5 data addresses (STAC records, chart files) open. The story page and its outside links were not opened."
+   }
+  ]
+ },
+ "derecho-impacts": {
+  "status": "OK",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 19 interactive components; 9 of 9 data addresses (STAC records, chart files) open. The story page and its outside links were not opened."
+   }
+  ]
+ },
+ "dust-deposition": {
+  "status": "Needs a look",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "check",
+    "field": "components",
+    "text": "dust-deposition-comp-2 (Map) names datasetId \" OCI_PACE_Chlorophyll_a\" and layerId \"OCI_PACE_Chlorophyll_a\", but no VEDA dataset file has that dataset with that layer, so no data address is given. The datasetId starts with a space. Check whether this map shows on the live page."
+   },
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 8 interactive components; 7 of 7 data addresses (STAC records, chart files) open. The story page and its outside links were not opened."
+   }
+  ]
+ },
+ "ercot-sustainability": {
+  "status": "OK",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 5 interactive components; 5 of 5 data addresses (STAC records, chart files) open. The story page and its outside links were not opened."
+   }
+  ]
+ },
+ "fire-life-cycle": {
+  "status": "Needs a look",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "check",
+    "field": "components",
+    "text": "fire-life-cycle-comp-13 (Map) names datasetId \"lis-tvegsuppression\" and layerId \"lis-tvegsuppression\", but no VEDA dataset file has that dataset with that layer, so no data address is given. Check whether this map shows on the live page."
+   },
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 14 interactive components; 8 of 8 data addresses (STAC records, chart files) open. The story page and its outside links were not opened."
+   }
+  ]
+ },
+ "heat_cattle": {
+  "status": "OK",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 9 interactive components; 6 of 6 data addresses (STAC records, chart files) open. The story page and its outside links were not opened."
+   }
+  ]
+ },
+ "houston-aod": {
+  "status": "OK",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 9 interactive components; 5 of 5 data addresses (STAC records, chart files) open. The story page and its outside links were not opened."
+   }
+  ]
+ },
+ "hurricane-ian": {
+  "status": "OK",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 8 interactive components; 4 of 4 data addresses (STAC records, chart files) open. The story page and its outside links were not opened."
+   }
+  ]
+ },
+ "la-fires": {
+  "status": "OK",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 15 interactive components; 8 of 8 data addresses (STAC records, chart files) open. The story page and its outside links were not opened."
+   }
+  ]
+ },
+ "lahaina-fire": {
+  "status": "OK",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 2 interactive components; 2 of 2 data addresses (STAC records, chart files) open. The story page and its outside links were not opened."
+   }
+  ]
+ },
+ "landslides-helene": {
+  "status": "OK",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 29 interactive components; 16 of 16 data addresses (STAC records, chart files) open. The story page and its outside links were not opened."
+   }
+  ]
+ },
+ "nldas": {
+  "status": "OK",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 1 interactive components; 1 of 1 data addresses (STAC records, chart files) open. The story page and its outside links were not opened."
+   }
+  ]
+ },
+ "no2-and-so2": {
+  "status": "OK",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 5 interactive components; 2 of 2 data addresses (STAC records, chart files) open. The story page and its outside links were not opened."
+   }
+  ]
+ },
+ "phytoplankton-algal-blooms": {
+  "status": "OK",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 1 interactive components; 0 of 0 data addresses (STAC records, chart files) open. The story page and its outside links were not opened."
+   }
+  ]
+ },
+ "eis-snow-projections": {
+  "status": "Needs a look",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "check",
+    "field": "components",
+    "text": "eis-snow-projections-comp-1 (Map) names datasetId \"CMIP-winter-median-ta\" and layerId \"CMIP245-winter-median-ta\", but no VEDA dataset file has that dataset with that layer, so no data address is given. Check whether this map shows on the live page."
+   },
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 6 interactive components; 2 of 2 data addresses (STAC records, chart files) open. The story page and its outside links were not opened."
+   }
+  ]
+ },
+ "sat-data-agriculture": {
+  "status": "OK",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: no interactive components. The story page and its outside links were not opened."
+   }
+  ]
+ },
+ "sea-ice-thickness": {
+  "status": "OK",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 1 interactive components; 0 of 0 data addresses (STAC records, chart files) open. The story page and its outside links were not opened."
+   }
+  ]
+ },
+ "2024-tornadoes": {
+  "status": "Needs a look",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "check",
+    "field": "components",
+    "text": "2024-tornadoes-comp-2 (Map) names datasetId \"tornadoes-2024-paths\" and layerId \"tornadoes-2024-paths\", but no VEDA dataset file has that dataset with that layer, so no data address is given. Check whether this map shows on the live page."
+   },
+   {
+    "level": "check",
+    "field": "components",
+    "text": "2024-tornadoes-comp-21 (Map) names datasetId \"ps-barnsdall-tornadoes-2024\" and layerId \"ps-barnsdall-tornadoes-2024\", but no VEDA dataset file has that dataset with that layer, so no data address is given. Check whether this map shows on the live page."
+   },
+   {
+    "level": "check",
+    "field": "components",
+    "text": "2024-tornadoes-comp-22 (Map) names datasetId \"ps-portage-tornadoes-2024\" and layerId \"ps-portage-tornadoes-2024\", but no VEDA dataset file has that dataset with that layer, so no data address is given. Check whether this map shows on the live page."
+   },
+   {
+    "level": "check",
+    "field": "components",
+    "text": "2024-tornadoes-comp-24 (Map) names datasetId \"ps-greenfield-pre-tornadoes-2024\" and layerId \"ps-greenfield-pre-tornadoes-2024\", but no VEDA dataset file has that dataset with that layer, so no data address is given. Check whether this map shows on the live page."
+   },
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 27 interactive components; 9 of 9 data addresses (STAC records, chart files) open. The story page and its outside links were not opened."
+   }
+  ]
+ },
+ "tws-trends": {
+  "status": "Needs a look",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "check",
+    "field": "notebooks",
+    "text": "The notebook link did not open on 2026-12-22: nasa-veda.2i2c.cloud has an address, but the secure connection failed. Open it by hand: https://nasa-veda.2i2c.cloud/hub/user-redirect/lab/tree/veda-eis-global-reanalysis/analysing_trend_from_global_DA.ipynb"
+   },
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 9 interactive components; 5 of 5 data addresses (STAC records, chart files) open. The story page and its outside links were not opened."
+   }
+  ]
+ },
+ "tx-flood": {
+  "status": "OK",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 18 interactive components; 9 of 9 data addresses (STAC records, chart files) open. The story page and its outside links were not opened."
+   }
+  ]
+ },
+ "urban-effects": {
+  "status": "Needs a look",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "check",
+    "field": "components",
+    "text": "urban-effects-comp-2 (Map) names datasetId \"HLSL30_2.0_true_color\" and layerId \"HLSL30_2.0_true_color\", but no VEDA dataset file has that dataset with that layer, so no data address is given. Check whether this map shows on the live page."
+   },
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 7 interactive components; 6 of 6 data addresses (STAC records, chart files) open. The story page and its outside links were not opened."
+   }
+  ]
+ },
+ "urban-heating": {
+  "status": "OK",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 3 interactive components; 3 of 3 data addresses (STAC records, chart files) open. The story page and its outside links were not opened."
+   }
+  ]
+ },
+ "wetland-impacts": {
+  "status": "OK",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 2 interactive components; 2 of 2 data addresses (STAC records, chart files) open. The story page and its outside links were not opened."
+   }
+  ]
+ },
+ "wq-models": {
+  "status": "OK",
+  "checked": "2026-12-22",
+  "findings": [
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked on 2026-12-22: 7 interactive components; 1 of 1 data addresses (STAC records, chart files) open. The story page and its outside links were not opened."
    }
   ]
  }

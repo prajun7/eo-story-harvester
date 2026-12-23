@@ -10,7 +10,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 WEB = HERE / "web" if (HERE / "web" / "index.html").exists() else HERE   # the page and previews: web/ or next to this file
-EDITS, LOCK, TABS = HERE / "data" / "edits.json", threading.Lock(), ("stories", "views", "images")
+EDITS, LOCK, TABS = HERE / "data" / "edits.json", threading.Lock(), ("stories", "views", "images", "references", "components", "data_access")
 FILES = {f"/{t}.json": (HERE / "data" / f"{t}.json", "application/json") for t in TABS}
 FILES |= {"/verification.json": (HERE / "verification.json", "application/json"),
           "/thumbs.json": (WEB / "thumbs.json", "application/json"), "/thumbs.jpg": (WEB / "thumbs.jpg", "image/jpeg")}

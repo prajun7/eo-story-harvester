@@ -1,0 +1,385 @@
+{
+ "IND-MangroveMonitoring-ref-1": {
+  "as_written": "Pham, T. D., Bui, D. T., Yoshino, K., & Le, N. N. (2018). Optimized rule-based logistic model tree algorithm for mapping mangrove species using ALOS PALSAR imagery and GIS in the tropical region. Environmental Earth Sciences, 77(5), 159.",
+  "match": "Exact match",
+  "doi": "10.1007/s12665-018-7373-y",
+  "registry": "Crossref",
+  "checked": "2026-12-22",
+  "evidence": "Title, year and first author agree with the Crossref record: Optimized rule-based logistic model tree algorithm for mapping mangrove species using ALOS PALSAR imagery and GIS in the tropical region (2018), Environmental Earth Sciences 77(5) 159."
+ },
+ "IND-MangroveMonitoring-ref-10": {
+  "as_written": "Rosenqvist, A., Shimada, M., Suzuki, S., Ohgushi, F., Tadono, T., Watanabe, M., ... & Aoki, E. (2014). Operational performance of the ALOS global systematic acquisition strategy and observation plans for ALOS-2 PALSAR-2. Remote Sensing of Environment, 155, 3–12.",
+  "match": "Exact match",
+  "doi": "10.1016/j.rse.2014.04.011",
+  "registry": "Crossref",
+  "checked": "2026-12-22",
+  "evidence": "Title, year and first author agree with the Crossref record: Operational performance of the ALOS global systematic acquisition strategy and observation plans for ALOS-2 PALSAR-2 (2014), Remote Sensing of Environment 155 3-12."
+ },
+ "IND-MangroveMonitoring-ref-12": {
+  "as_written": "Government of Indonesia. (2019). Law Number 27 of 2025 concerning the protection and management of mangrove ecosystems. State Gazette of the Republic of Indonesia, 2025 Number 27.",
+  "match": "Not a paper",
+  "doi": "",
+  "registry": "",
+  "checked": "2026-12-22",
+  "evidence": "An Indonesian law.",
+  "note": "The story says (2019) but names Law Number 27 of 2025."
+ },
+ "IND-MangroveMonitoring-ref-14": {
+  "as_written": "Raharja, A. B., Widigdo, B., & Sutrisno, D. (2014). Kajian potensi kawasan mangrove di kawasan pesisir Teluk Pangpang, Banyuwangi. Depik, 3(1).",
+  "match": "Confirmed after check",
+  "doi": "10.13170/depik.3.1.1281",
+  "registry": "Crossref",
+  "checked": "2026-12-22",
+  "evidence": "Title, year 2014 and journal Depik 3(1) agree. The record splits the first author as given name Apriadi, surname Budi Raharja; the story writes Raharja, A. B., the same person."
+ },
+ "IND-MangroveMonitoring-ref-15": {
+  "as_written": "Sulastini, D., Dyah, S. M. W., Ssusilo, U., & Widiastuti, R. R. W. (2011). Seri Buku Informasi dan Potensi Mangrove Taman Nasional Alas Purwo. Balai Taman Nas. Alas Purwo. Bayuwangi.",
+  "match": "Not found",
+  "doi": "",
+  "registry": "Crossref",
+  "checked": "2026-12-22",
+  "evidence": "A book from the Alas Purwo National Park office; no DOI record found."
+ },
+ "IND-MangroveMonitoring-ref-16": {
+  "as_written": "Luthfiana, N., & Zamaya, Y. (2025, June). Alternative livelihoods for communities affected by coastal abrasion disasters case study on Kuala Selat village, Kateman district, Indragiri hilir regency, Piau province. In IOP Conference Series: Earth and Environmental Science (Vol. 1518, No. 1, p. 012020). IOP Publishing.",
+  "match": "Confirmed after check",
+  "doi": "10.1088/1755-1315/1518/1/012020",
+  "registry": "Crossref",
+  "checked": "2026-12-22",
+  "evidence": "Title, year 2025 and IOP Conf. Ser.: Earth Environ. Sci. 1518(1) 012020 agree.",
+  "note": "The paper has a first author, Arifudin, whom the story leaves out."
+ },
+ "IND-MangroveMonitoring-ref-17": {
+  "as_written": "Lekatompessy, R. L., & Maturbongs, E. E. (2021). Faktor-Faktor Dalam Upaya Mengatasi Abrasi Di Pesisir Pantai Di Wilayah Kabupaten Merauke. Dialogue: Jurnal Ilmu Administrasi Publik, 3(1), 1–13.",
+  "match": "Exact match",
+  "doi": "10.14710/dialogue.v3i1.10994",
+  "registry": "Crossref",
+  "checked": "2026-12-22",
+  "evidence": "Title, year and first author agree with the Crossref record: FAKTOR-FAKTOR  DALAM UPAYA MENGATASI ABRASI  DI PESISIR PANTAI DI WILAYAH KABUPATEN MERAUKE (2021), Dialogue : Jurnal Ilmu Administrasi Publik 3(1) 1-13."
+ },
+ "IND-MangroveMonitoring-ref-18": {
+  "as_written": "Adhitama, S. Y., Puspitasari, D., Budiman, L. S., & Musthofa, A. (2025). Exploring Dynamics and Effective Strategies for Tidal Flood Risk Reduction in Indonesia's Coastal Cities. ASEAN Journal on Science and Technology for Development, 42(2), 6.",
+  "match": "Exact match",
+  "doi": "10.61931/2224-9028.1628",
+  "registry": "Crossref",
+  "checked": "2026-12-22",
+  "evidence": "Title, year and first author agree with the Crossref record: Exploring Dynamics and Effective Strategies for Tidal Flood Risk Reduction in Indonesia's Coastal Cities (2025), ASEAN Journal on Science and Technology for Development 42(2)."
+ },
+ "IND-MangroveMonitoring-ref-19": {
+  "as_written": "Arifanti, V. B., Kauffman, J. B., Subarno, Ilman, M., Tosiani, A., & Novita, N. (2022). Contributions of mangrove conservation and restoration to climate change mitigation in Indonesia. Global Change Biology, 28(15), 4523–4538.",
+  "match": "Exact match",
+  "doi": "10.1111/gcb.16216",
+  "registry": "Crossref",
+  "checked": "2026-12-22",
+  "evidence": "Title, year and first author agree with the Crossref record: Contributions of mangrove conservation and restoration to climate change mitigation in Indonesia (2022), Global Change Biology 28(15) 4523-4538."
+ },
+ "IND-MangroveMonitoring-ref-2": {
+  "as_written": "Baloloy, A. B., Blanco, A. C., Ana, R. R. C. S., & Nadaoka, K. (2020). Development and application of a new mangrove vegetation index (MVI) for rapid and accurate mangrove mapping. ISPRS Journal of Photogrammetry and Remote Sensing, 166, 95–117.",
+  "match": "Exact match",
+  "doi": "10.1016/j.isprsjprs.2020.06.001",
+  "registry": "Crossref",
+  "checked": "2026-12-22",
+  "evidence": "Title, year and first author agree with the Crossref record: Development and application of a new mangrove vegetation index (MVI) for rapid and accurate mangrove mapping (2020), ISPRS Journal of Photogrammetry and Remote Sensing 166 95-117."
+ },
+ "IND-MangroveMonitoring-ref-3": {
+  "as_written": "Pham, T. D., & Yoshino, K. (2012, November). Mangrove analysis using ALOS imagery in Hai Phong City, Vietnam. In Remote Sensing of the Marine Environment II (Vol. 8525, pp. 161–168). SPIE.",
+  "match": "Exact match",
+  "doi": "10.1117/12.977261",
+  "registry": "Crossref",
+  "checked": "2026-12-22",
+  "evidence": "Title, year and first author agree with the Crossref record: Mangrove analysis using ALOS imagery in Hai Phong City, Vietnam (2012), SPIE Proceedings 8525 85250U."
+ },
+ "IND-MangroveMonitoring-ref-4": {
+  "as_written": "Pham, T. D., & Yoshino, K. (2016, June). Characterization of mangrove species using ALOS-2 PALSAR in Hai Phong city, Vietnam. In IOP Conference Series: Earth and Environmental Science (Vol. 37, No. 1, p. 012036). IOP Publishing.",
+  "match": "Exact match",
+  "doi": "10.1088/1755-1315/37/1/012036",
+  "registry": "Crossref",
+  "checked": "2026-12-22",
+  "evidence": "Title, year and first author agree with the Crossref record: Characterization of mangrove species using ALOS-2 PALSAR in Hai Phong city, Vietnam (2016), IOP Conference Series: Earth and Environmental Science 37 012036."
+ },
+ "IND-MangroveMonitoring-ref-5": {
+  "as_written": "Sari, S. P., & Rosalina, D. (2016). Mapping and monitoring of mangrove density changes on tin mining area. Procedia Environmental Sciences, 33, 436–442.",
+  "match": "Exact match",
+  "doi": "10.1016/j.proenv.2016.03.094",
+  "registry": "Crossref",
+  "checked": "2026-12-22",
+  "evidence": "Title, year and first author agree with the Crossref record: Mapping and Monitoring of Mangrove Density Changes on tin Mining Area (2016), Procedia Environmental Sciences 33 436-442."
+ },
+ "IND-MangroveMonitoring-ref-6": {
+  "as_written": "Tien Bui, D., Tuan, T. A., Klempe, H., Pradhan, B., & Revhaug, I. (2016). Spatial prediction models for shallow landslide hazards: a comparative assessment of the efficacy of support vector machines, artificial neural networks, kernel logistic regression, and logistic model tree. Landslides, 13(2), 361–378.",
+  "match": "Exact match",
+  "doi": "10.1007/s10346-015-0557-6",
+  "registry": "Crossref",
+  "checked": "2026-12-22",
+  "evidence": "Title, year and first author agree with the Crossref record: Spatial prediction models for shallow landslide hazards: a comparative assessment of the efficacy of support vector machines, artificial neural networks, kernel logistic regression, and logistic model tree (2015), Landslides 13(2) 361-378."
+ },
+ "IND-MangroveMonitoring-ref-7": {
+  "as_written": "Pham, T. D., & Yoshino, K. (2017). Aboveground biomass estimation of mangrove species using ALOS-2 PALSAR imagery in Hai Phong City, Vietnam. Journal of Applied Remote Sensing, 11(2), 026010-026010.",
+  "match": "Exact match",
+  "doi": "10.1117/1.jrs.11.026010",
+  "registry": "Crossref",
+  "checked": "2026-12-22",
+  "evidence": "Title, year and first author agree with the Crossref record: Aboveground biomass estimation of mangrove species using ALOS-2 PALSAR imagery in Hai Phong City, Vietnam (2017), Journal of Applied Remote Sensing 11(02) 1-17."
+ },
+ "IND-MangroveMonitoring-ref-8": {
+  "as_written": "Darmawan, S., Takeuchi, W., Vetrita, Y., Wikantika, K., & Sari, D. K. (2015). Impact of topography and tidal height on ALOS PALSAR polarimetric measurements to estimate aboveground biomass of mangrove forest in Indonesia. Journal of Sensors, 2015(1), 641798.",
+  "match": "Exact match",
+  "doi": "10.1155/2015/641798",
+  "registry": "Crossref",
+  "checked": "2026-12-22",
+  "evidence": "Title, year and first author agree with the Crossref record: Impact of Topography and Tidal Height on ALOS PALSAR Polarimetric Measurements to Estimate Aboveground Biomass of Mangrove Forest in Indonesia (2015), Journal of Sensors 2015 1-13."
+ },
+ "IND-MangroveMonitoring-ref-9": {
+  "as_written": "Darmawan, S., Takeuchi, W., Vetrita, Y., Winarso, G., Wikantika, K., & Sari, D. K. (2014, June). Characterization of mangrove forest types based on ALOS-PALSAR in overall Indonesian archipelago. In IOP Conference Series: Earth and Environmental Science (Vol. 20, No. 1, p. 012051). IOP Publishing.",
+  "match": "Exact match",
+  "doi": "10.1088/1755-1315/20/1/012051",
+  "registry": "Crossref",
+  "checked": "2026-12-22",
+  "evidence": "Title, year and first author agree with the Crossref record: Characterization of mangrove forest types based on ALOS-PALSAR in overall Indonesian archipelago (2014), IOP Conference Series: Earth and Environmental Science 20 012051."
+ },
+ "Phil-ForestMonitoringLband-ref-15": {
+  "as_written": "Reiche, J., Mullissa, A., Slagter, B., Gou, Y., Tsendbazar, N.-E., Odongo-Braun, C., Vollrath, A., Weisse, M. J., Stolle, F., Pickens, A., Donchyts, G., Clinton, N., Gorelick, N., & Herold, M. (2021). Forest disturbance alerts for the Congo Basin using Sentinel-1. Environmental Research Letters, 16(2), 024005.",
+  "match": "Exact match",
+  "doi": "10.1088/1748-9326/abd0a8",
+  "registry": "Crossref",
+  "checked": "2026-12-22",
+  "evidence": "Title, year and first author agree with the Crossref record: Forest disturbance alerts for the Congo Basin using Sentinel-1 (2021), Environmental Research Letters 16(2) 024005."
+ },
+ "Phil-ForestMonitoringLband-ref-16": {
+  "as_written": "United Nations Framework Convention on Climate Change. (2022). Philippine forest reference level.",
+  "match": "Not found",
+  "doi": "",
+  "registry": "Crossref",
+  "checked": "2026-12-22",
+  "evidence": "A UNFCCC report; no DOI record found."
+ },
+ "Phil-ForestMonitoringLband-ref-9": {
+  "as_written": "Japan Aerospace Exploration Agency. (n.d.). ALOS World 3D – 30 m (AW3D30) version 3.2 [Data set]. Earth Observation Research Center.",
+  "match": "Not a paper",
+  "doi": "",
+  "registry": "",
+  "checked": "2026-12-22",
+  "evidence": "A JAXA data set (AW3D30 version 3.2); Crossref returned only an unrelated book chapter."
+ },
+ "Thai-RiceYeildModeling-ref-2": {
+  "as_written": "Jordan, C. F. (1969). Derivation of leaf‐area index from quality of light on the forest floor. Ecology, 50(4), 663-666.",
+  "match": "Exact match",
+  "doi": "10.2307/1936256",
+  "registry": "Crossref",
+  "checked": "2026-12-22",
+  "evidence": "Title, year and first author agree with the Crossref record: Derivation of Leaf‐Area Index from Quality of Light on the Forest Floor (1969), Ecology 50(4) 663-666."
+ },
+ "Thai-RiceYeildModeling-ref-3": {
+  "as_written": "Liang, S., Li, X., & Wang, J. (2012). Fraction of absorbed photosynthetically active radiation by green vegetation. Advanced Remote Sensing: Terrestrial Information Extraction and Applications; Elsevier Inc.: Oxford, UK, 383-414.",
+  "match": "Confirmed after check",
+  "doi": "10.1016/b978-0-12-385954-9.00012-5",
+  "registry": "Crossref",
+  "checked": "2026-12-22",
+  "evidence": "Chapter title, year 2012, book Advanced Remote Sensing and pages 383-414 agree. The chapter record has no authors; the book (ISBN 9780123859549) is by Shunlin Liang, Xiaowen Li and Jindi Wang, as the story says."
+ },
+ "Thai-RiceYeildModeling-ref-4": {
+  "as_written": "Lu, J., Li, J., Fu, H., Zou, W., Kang, J., Yu, H., & Lin, X. (2025). Estimation of rice yield using multi-source remote sensing data combined with crop growth model and deep learning algorithm. Agricultural and Forest Meteorology, 370, 110600.",
+  "match": "Exact match",
+  "doi": "10.1016/j.agrformet.2025.110600",
+  "registry": "Crossref",
+  "checked": "2026-12-22",
+  "evidence": "Title, year and first author agree with the Crossref record: Estimation of rice yield using multi-source remote sensing data combined with crop growth model and deep learning algorithm (2025), Agricultural and Forest Meteorology 370 110600."
+ },
+ "Thai-RiceYeildModeling-ref-5": {
+  "as_written": "Mishra, B., Busetto, L., Boschetti, M., Laborte, A., & Nelson, A. (2021). RICA: A rice crop calendar for Asia based on MODIS multi year data. International Journal of Applied Earth Observation and Geoinformation, 103, 102471.",
+  "match": "Exact match",
+  "doi": "10.1016/j.jag.2021.102471",
+  "registry": "Crossref",
+  "checked": "2026-12-22",
+  "evidence": "Title, year and first author agree with the Crossref record: RICA: A rice crop calendar for Asia based on MODIS multi year data (2021), International Journal of Applied Earth Observation and Geoinformation 103 102471."
+ },
+ "Thai-RiceYeildModeling-ref-6": {
+  "as_written": "Rouse Jr, J. W., Haas, R. H., Schell, J. A., & Deering, D. W. (1973). Monitoring the vernal advancement and retrogradation (green wave effect) of natural vegetation (No. NASA-CR-132982).",
+  "match": "Not found",
+  "doi": "",
+  "registry": "Crossref",
+  "checked": "2026-12-22",
+  "evidence": "A 1973 NASA report (NASA-CR-132982); NASA reports of that time have no DOI."
+ },
+ "Thai-RiceYeildModeling-ref-7": {
+  "as_written": "Sah, S., Haldar, D., Singh, R. N., Das, B., & Nain, A. S. (2024). Rice yield prediction through integration of biophysical parameters with SAR and optical remote sensing data using machine learning models. Scientific reports, 14(1), 21674.",
+  "match": "Exact match",
+  "doi": "10.1038/s41598-024-72624-4",
+  "registry": "Crossref",
+  "checked": "2026-12-22",
+  "evidence": "Title, year and first author agree with the Crossref record: Rice yield prediction through integration of biophysical parameters with SAR and optical remote sensing data using machine learning models (2024), Scientific Reports 14(1) 21674."
+ },
+ "Thai-RiceYeildModeling-ref-8": {
+  "as_written": "Tiwari, S. K., Prasada Rao, G., & Sundar, B. (2023). Assessment of Vegetation Dynamics of Paddy Crop Using “TIMESAT” and Remote Sensing and GIS Techniques in Command Areas. In Advances in Water Resource Planning and Sustainability (pp. 23-37). Singapore: Springer Nature Singapore.",
+  "match": "Exact match",
+  "doi": "10.1007/978-981-99-3660-1_2",
+  "registry": "Crossref",
+  "checked": "2026-12-22",
+  "evidence": "Title, year and first author agree with the Crossref record: Assessment of Vegetation Dynamics of Paddy Crop Using “TIMESAT” and Remote Sensing and GIS Techniques in Command Areas (2023), Advances in Geographical and Environmental Sciences 23-37."
+ },
+ "Thai-RiceYeildModeling-ref-9": {
+  "as_written": "Tucker, Compton, J. (1979) Red and photographic infrared linear combinations for monitoring vegetation, Remote Sensing of Environment, 8, 127-150.",
+  "match": "Exact match",
+  "doi": "10.1016/0034-4257(79)90013-0",
+  "registry": "Crossref",
+  "checked": "2026-12-22",
+  "evidence": "Title, year and first author agree with the Crossref record: Red and photographic infrared linear combinations for monitoring vegetation (1979), Remote Sensing of Environment 8(2) 127-150.",
+  "note": "The story writes the author as \"Tucker, Compton, J.\"; the record has Compton J. Tucker."
+ },
+ "VTN-UrbanExpansion-ref-12": {
+  "as_written": "Talukdar, S., Singha, P., Mahato, S., Shahfahad, Pal, S., Liou, Y.-A., & Rahman, A. (2020). Land-Use Land-Cover Classification by Machine Learning Classifiers for Satellite Observations—A Review. Remote Sensing, 12(7), 1135.",
+  "match": "Exact match",
+  "doi": "10.3390/rs12071135",
+  "registry": "Crossref",
+  "checked": "2026-12-22",
+  "evidence": "Title, year and first author agree with the Crossref record: Land-Use Land-Cover Classification by Machine Learning Classifiers for Satellite Observations—A Review (2020), Remote Sensing 12(7) 1135."
+ },
+ "antarctic_sea_ice_lows-ref-11": {
+  "as_written": "Wang, Z., Turner, J., Wu, Y., et al. Antarctic sea ice loss driven by natural variability and anthropogenic forcing.\" Science Advances, 9(45)",
+  "match": "Not found",
+  "doi": "",
+  "registry": "Crossref",
+  "checked": "2026-12-22",
+  "evidence": "No paper with this title in Science Advances, nor elsewhere in Crossref.",
+  "note": "The story gives no year or article number."
+ },
+ "cairo-farmlands-ref-6": {
+  "as_written": "The windrose was produced by using wind data from Wundergroud.com.",
+  "match": "Not a paper",
+  "doi": "",
+  "registry": "",
+  "checked": "2026-12-22",
+  "evidence": "A data credit naming a website. The story file writes <Wundergroud.com>, which the page does not show."
+ },
+ "el_nino_part_3_food_security-ref-25": {
+  "as_written": "Peng, Shaobing, Jianliang Huang, John E. Sheehy, Rebecca C. Laza, Romeo M. Visperas, Xuhua Zhong, Grace S. Centeno, Gurdev S. Khush, and Kenneth G. Cassman. \"Rice yields decline with higher night temperature from global warming.\" Proceedings of the National Academy of Sciences 101, no. 27 (2004): 9971-9975.",
+  "match": "Exact match",
+  "doi": "10.1073/pnas.0403720101",
+  "registry": "Crossref",
+  "checked": "2026-12-22",
+  "evidence": "Title, year and first author agree with the Crossref record: Rice yields decline with higher night temperature from global warming (2004), Proceedings of the National Academy of Sciences 101(27) 9971-9975."
+ },
+ "extreme_air_pollution_india_and_pakistan-ref-12": {
+  "as_written": "MODIS Fire Detections",
+  "match": "Not a paper",
+  "doi": "",
+  "registry": "",
+  "checked": "2026-12-22",
+  "evidence": "A data set name."
+ },
+ "extreme_air_pollution_india_and_pakistan-ref-13": {
+  "as_written": "Hersbach, H., Bell, B., Berrisford, P., Biavati, G., Horányi, A., Muñoz Sabater, J., Nicolas, J., Peubey, C., Radu, R., Rozum, I., Schepers, D., Simmons, A., Soci, C., Dee, D., Thépaut, J-N. (2023): ERA5 hourly data on single levels from 1940 to present. Copernicus Climate Change Service (C3S) Climate Data Store (CDS) (Accessed on 02-M07-2024)",
+  "match": "Confirmed after check",
+  "doi": "10.24381/cds.adbb2d47",
+  "registry": "DataCite",
+  "checked": "2026-12-22",
+  "evidence": "A data set, not a paper. Title and publisher, Copernicus Climate Change Service (C3S) Climate Data Store (CDS), agree with the DataCite record, and the Climate Data Store catalogue gives this DOI for the data set.",
+  "note": "The registry lists C3S as creator and 2018 as year; the story cites Hersbach et al. (2023)."
+ },
+ "primary-productivity-ref-3": {
+  "as_written": "Leonelli F. E., M. Bellacicco M., Pitarch Portero J., Organelli, E.Buongiorno Nardelli B., V. de Toma V., C. Cammarota C., S. Marullo S., R. Santoleri R. , Ultra-oligotrophic waters expansion in the North Atlantic Subtropical Gyre revealed by 21 years of satellite observations. Submitted to GRL, 2022.",
+  "match": "Exact match",
+  "doi": "10.1029/2021gl096965",
+  "registry": "Crossref",
+  "checked": "2026-12-22",
+  "evidence": "Title, year and first author agree with the Crossref record: Ultra‐Oligotrophic Waters Expansion in the North Atlantic Subtropical Gyre Revealed by 21 Years of Satellite Observations (2022), Geophysical Research Letters 49(21) e2021GL096965.",
+  "note": "The story says \"Submitted to GRL, 2022\"; this is the published GRL paper with the same title and authors."
+ },
+ "primary-productivity-ref-4": {
+  "as_written": "Behrenfeld, M.J., Falkowski P.G.. Photosynthetic rates derived from satellite-based chlorophyll concentration. Limnology and Oceanography, 1997 Volume 42: 1-20",
+  "match": "Exact match",
+  "doi": "10.4319/lo.1997.42.1.0001",
+  "registry": "Crossref",
+  "checked": "2026-12-22",
+  "evidence": "Title, year and first author agree with the Crossref record: Photosynthetic rates derived from satellite‐based chlorophyll concentration (1997), Limnology and Oceanography 42(1) 1-20."
+ },
+ "science-hub-team-2-story-ref-1": {
+  "as_written": "Berthon, J.-F., and Zibordi, G. (2004). Bio-optical relationships for the northern Adriatic Sea. *International Journal of Remote Sensing*, 25, 1527-1532.",
+  "match": "Exact match",
+  "doi": "10.1080/01431160310001592544",
+  "registry": "Crossref",
+  "checked": "2026-12-22",
+  "evidence": "Title, year and first author agree with the Crossref record: Bio-optical relationships for the northern Adriatic Sea (2004), International Journal of Remote Sensing 25(7-8) 1527-1532."
+ },
+ "science-hub-team-2-story-ref-2": {
+  "as_written": "Buongiorno Nardelli, B., Droghei, R., and Santoleri, R. (2016). Multi-dimensional interpolation of SMOS sea surface salinity with surface temperature and in situ salinity data. *Remote Sensing of Environment*, 180, 392-402.",
+  "match": "Exact match",
+  "doi": "10.1016/j.rse.2015.12.052",
+  "registry": "Crossref",
+  "checked": "2026-12-22",
+  "evidence": "Title, year and first author agree with the Crossref record: Multi-dimensional interpolation of SMOS sea surface salinity with surface temperature and in situ salinity data (2016), Remote Sensing of Environment 180 392-402."
+ },
+ "science-hub-team-2-story-ref-3": {
+  "as_written": "Droghei, R., Buongiorno Nardelli, B., and Santoleri, R. (2016). Combining in-situ and satellite observations to retrieve salinity and density at the ocean surface. *Journal of Atmospheric and Oceanic Technology*, 33, 1211-1223.",
+  "match": "Exact match",
+  "doi": "10.1175/jtech-d-15-0194.1",
+  "registry": "Crossref",
+  "checked": "2026-12-22",
+  "evidence": "Title, year and first author agree with the Crossref record: Combining In Situ and Satellite Observations to Retrieve Salinity and Density at the Ocean Surface (2016), Journal of Atmospheric and Oceanic Technology 33(6) 1211-1223."
+ },
+ "science-hub-team-2-story-ref-4": {
+  "as_written": "Embury, O., Merchant, C.J., Good, S.A., et al. (2024). Satellite-based time-series of sea-surface temperature since 1980 for climate applications. *Scientific Data*, 11, 326.",
+  "match": "Exact match",
+  "doi": "10.1038/s41597-024-03147-w",
+  "registry": "Crossref",
+  "checked": "2026-12-22",
+  "evidence": "Title, year and first author agree with the Crossref record: Satellite-based time-series of sea-surface temperature since 1980 for climate applications (2024), Scientific Data 11(1) 326."
+ },
+ "science-hub-team-2-story-ref-5": {
+  "as_written": "Pisano, A., Nardelli, B.B., Tronconi, C., and Santoleri, R. (2016). The new Mediterranean optimally interpolated pathfinder AVHRR SST Dataset (1982–2012). *Remote Sensing of Environment*, 176, 107-116.",
+  "match": "Exact match",
+  "doi": "10.1016/j.rse.2016.01.019",
+  "registry": "Crossref",
+  "checked": "2026-12-22",
+  "evidence": "Title, year and first author agree with the Crossref record: The new Mediterranean optimally interpolated pathfinder AVHRR SST Dataset (1982–2012) (2016), Remote Sensing of Environment 176 107-116."
+ },
+ "science-hub-team-2-story-ref-6": {
+  "as_written": "Sammartino, M., Aronica, S., Santoleri, R., and Buongiorno Nardelli, B. (2022). Retrieving Mediterranean Sea Surface Salinity Distribution and Interannual Trends from Multi-Sensor Satellite and In Situ Data. *Remote Sensing*, 14, 250.",
+  "match": "Exact match",
+  "doi": "10.3390/rs14102502",
+  "registry": "Crossref",
+  "checked": "2026-12-22",
+  "evidence": "Title, year and first author agree with the Crossref record: Retrieving Mediterranean Sea Surface Salinity Distribution and Interannual Trends from Multi-Sensor Satellite and In Situ Data (2022), Remote Sensing 14(10) 2502.",
+  "note": "The story gives the article number as 250; the record says 2502. Title, authors and year agree."
+ },
+ "science-hub-team-2-story-ref-7": {
+  "as_written": "Volpe, G., Buongiorno Nardelli, B., Colella, S., et al. (2018). An Operational Interpolated Ocean Colour Product in the Mediterranean Sea. In *New Frontiers in Operational Oceanography*, edited by E.P. Chassignet et al., pp. 227–244.",
+  "match": "Exact match",
+  "doi": "10.17125/gov2018.ch09",
+  "registry": "Crossref",
+  "checked": "2026-12-22",
+  "evidence": "Title, year and first author agree with the Crossref record: An Operational Interpolated Ocean Colour Product in the Mediterranean Sea (2018), New Frontiers in Operational Oceanography."
+ },
+ "science-hub-team-2-story-ref-8": {
+  "as_written": "Volpe, G., Colella, S., Brando, V.E., et al. (2019). Mediterranean ocean colour Level 3 operational multi-sensor processing. *Ocean Science*, 15(1), 127-146.",
+  "match": "Exact match",
+  "doi": "10.5194/os-15-127-2019",
+  "registry": "Crossref",
+  "checked": "2026-12-22",
+  "evidence": "Title, year and first author agree with the Crossref record: Mediterranean ocean colour Level 3 operational  multi-sensor processing (2019), Ocean Science 15(1) 127-146."
+ },
+ "science-hub-team-5-story-ref-1": {
+  "as_written": "Shean, D. E., Bhushan, S., Montesano, P., Rounce, D. R., Arendt, A., & Osmanoglu, B. (2020). A systematic, regional assessment of high mountain Asia glacier mass balance. *Frontiers in Earth Science*, 7, 363.",
+  "match": "Exact match",
+  "doi": "10.3389/feart.2019.00363",
+  "registry": "Crossref",
+  "checked": "2026-12-22",
+  "evidence": "Title, year and first author agree with the Crossref record: A Systematic, Regional Assessment of High Mountain Asia Glacier Mass Balance (2020), Frontiers in Earth Science 7 363."
+ },
+ "science-hub-team-5-story-ref-4": {
+  "as_written": "Wangchuk, S., and Bolch, T. (2020). Mapping of glacial lakes using Sentinel-1 and Sentinel-2 data and a random forest classifier: Strengths and challenges. *Science of Remote Sensing*, 2, 100008.",
+  "match": "Exact match",
+  "doi": "10.1016/j.srs.2020.100008",
+  "registry": "Crossref",
+  "checked": "2026-12-22",
+  "evidence": "Title, year and first author agree with the Crossref record: Mapping of glacial lakes using Sentinel-1 and Sentinel-2 data and a random forest classifier: Strengths and challenges (2020), Science of Remote Sensing 2 100008."
+ },
+ "scienceHub_timeSeries_vegetation-ref-2": {
+  "as_written": "Julien, Y. and Sobrino, J.A. (2019). Optimizing and comparing gap-filling techniques using simulated NDVI time series from remotely sensed global data. International Journal of Applied Earth Observation and Geoinformation, 76, pp.93-111",
+  "match": "Exact match",
+  "doi": "10.1016/j.jag.2018.11.008",
+  "registry": "Crossref",
+  "checked": "2026-12-22",
+  "evidence": "Title, year and first author agree with the Crossref record: Optimizing and comparing gap-filling techniques using simulated NDVI time series from remotely sensed global data (2019), International Journal of Applied Earth Observation and Geoinformation 76 93-111."
+ }
+}

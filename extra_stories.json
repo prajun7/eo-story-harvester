@@ -31,7 +31,7 @@
   "papers_in_story": "https://ntrs.nasa.gov/citations/20180003019",
   "collection_ids": "VIIRS_SNPP_DayNightBand_At_Sensor_Radiance",
   "stac_url": "https://earth.gov/ghgcenter/api/stac",
-  "raster_url": "https://earth.gov/ghgcenter/api/raster",
+  "raster_url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/wmts.cgi",
   "licenses": "CC0-1.0",
   "notes": "Collection: 2020-11-18 to 2025-08-18, daily."
  },
@@ -43,7 +43,9 @@
   "papers_in_story": "https://doi.org/10.5194/amt-14-455-2021",
   "collection_ids": "OMI_tropospheric_no2-eie",
   "stac_url": "https://earth.gov/ghgcenter/api/stac",
-  "raster_url": "https://earth.gov/ghgcenter/api/raster",
+  "veda_collection_ids": "OMI_trno2-COG",
+  "veda_stac_url": "https://openveda.cloud/api/stac",
+  "raster_url": "https://openveda.cloud/api/raster",
   "licenses": "MIT",
   "notes": "Collection: 2005 to 2022."
  }
