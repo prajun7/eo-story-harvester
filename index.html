@@ -30,6 +30,9 @@ h1{font:600 30px/1.05 "Source Serif 4",Georgia,serif;margin:0}
 .tools input{flex:1 1 200px;max-width:380px;font-size:16px}
 .tools span{color:var(--soft);font-size:14px}
 body.editing .tools{background:var(--edit)}
+.seg{display:flex}.seg button{border-radius:0;margin-left:-1px}.seg button:first-child{border-radius:4px 0 0 4px;margin-left:0}.seg button:last-child{border-radius:0 4px 4px 0}
+.seg [aria-pressed=true]{background:var(--slate);border-color:var(--slate);color:var(--on);position:relative}
+.none{color:var(--soft);font-style:italic}
 </style>
 <header><div class="top"><h1>EO story inputs</h1>
 <div class="acts"><span id="status" role="status">Loading rows…</span>
@@ -38,6 +41,7 @@ body.editing .tools{background:var(--edit)}
 <div class="tabs" role="tablist"><button role="tab" id="t-stories">Stories</button><button role="tab" id="t-views">Map views</button><button role="tab" id="t-images">Images</button></div></header>
 <div class="tools"><input id="q" type="search" placeholder="Search this table" aria-label="Search this table">
 <select id="src" aria-label="Source"></select>
+<div class="seg" id="refs" role="group" aria-label="Show stories by references"><button data-r="" aria-pressed="true">All</button><button data-r="with" aria-pressed="false">With references</button><button data-r="without" aria-pressed="false">Without references</button></div>
 <select id="cols" aria-label="Columns"><option value="all">All columns</option><option value="main">Main columns only</option></select>
 <select id="high" aria-label="Row height"><option value="">Short rows</option><option value="full">Full rows</option></select>
 <button id="chip" hidden></button><button id="csv" hidden>Download CSV</button><button id="json" hidden>Download nested JSON</button><span id="count"></span></div>
@@ -59,17 +63,17 @@ td textarea{width:100%;min-height:120px;resize:vertical;border:2px solid var(--s
 .empty{padding:32px 16px;color:var(--soft)}
 @media(max-width:640px){.pin{position:static}th.pin{position:sticky;left:auto}h1{font-size:26px}header{padding-top:10px}}
 </style>
-<div id="wrap" tabindex="0" aria-label="Table, scrolls both ways"><table id="tb"><colgroup></colgroup><thead></thead><tbody></tbody></table><p class="empty" id="empty" hidden>No rows match. Clear the search or change the source.</p></div>
+<div id="wrap" tabindex="0" aria-label="Table, scrolls both ways"><table id="tb"><colgroup></colgroup><thead></thead><tbody></tbody></table><p class="empty" id="empty" hidden>No rows match. Clear the search or change the filters.</p></div>
 <script>{
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 // [field, label, width px, hint, main column?]
-const COLS={stories:[['sn','SN',56,'',1],['title','Title',250,'',1],['source','Source',156,'',1],['papers_in_story','Ground papers (DOI or link)',280,'Linked in the story, or given by you',1],['suggested_papers','Suggested papers',320,'From paper_suggestions.json; approve before use',1],['stac_url','STAC URL',280,'One per collection where they differ',1],['raster_url','Raster URL',240,'NASA VEDA or GHG Center tile service',1],['collection_ids','Collection IDs',250,'Named by the story or used in its maps',1],['images','Images',260,'',1],['narration','Story narration',300,'Opening text; fill in as needed',1],['story_type','Story type',90,'Earth, Moon, Mars…',1],
-['map_views','Map views',100,'Opens the nested rows',1],['image_count','Image count',90,''],['story_id','Story ID',190,'',1],['veda_collection_ids','VEDA collection IDs',230,'Same data in NASA VEDA'],['veda_stac_url','VEDA STAC URL',220,''],['ids_not_in_catalog','IDs not in catalog',220,'Named by the story, no exact match'],['related_collection_ids','Related collection IDs',250,'Linked by the catalog, not named in the story'],['dataset_papers','Dataset papers',240,'From the dataset catalog'],['subtitle','Subtitle',240,''],['authors','Authors',220,''],['theme','Theme',110,''],['tags','Tags',150,''],['satellites','Satellites',160,''],['agencies','Agencies',110,''],['licenses','Data licenses',130,''],['map_services','Map services',210,''],['cover_image','Cover image',200,''],['videos','Videos',220,''],['notebooks','Notebooks',240,''],['explore_links','Dashboard map links',240,''],['sections','Section headings',280,''],['story_url','Story page',230,''],['story_text_url','Story text file',230,''],['story_date','Date in file',110,'As written in the file'],['official','Official',80,''],['word_count','Word count',80,''],['review_status','Review status',130,'',1],['notes','Notes',260,'',1],['checks','Checks',360,'From verification.json; read-only',1]],
-views:[['view_id','View ID',210,'',1],['story_id','Story ID',190,'',1],['step','Step',60,'Order in the story',1],['section','Section',230,'Nearest ## heading above the map',1],['caption','Caption',260,'Heading of this step',1],['dataset_in_map','Dataset in map',240,'As named in the map settings',1],['collection_id','Collection ID',240,'Filled when it matches the catalog',1],['date','Date shown',190,'',1],['item_id','Item or place ID',200,'',1],['stac_url','STAC URL',280,'',1],['raster_url','Raster URL',220,'',1],['veda_collection_id','VEDA collection ID',220,'',1],['veda_stac_url','VEDA STAC URL',220,''],['lon','Center x',120,'Longitude, or meters if a projection is set',1],['lat','Center y',120,'Latitude, or meters',1],['zoom','Zoom',90,'',1],['projection','Projection',110,'Empty means longitude and latitude'],['service_type','Service type',110,''],['wms_layer','Service layer',210,''],['source_file','Source file',280,''],['tile_url','Tile address',300,''],['layer_id','Full layer ID',280,''],['layer_title','Layer title',180,'']],
+const COLS={stories:[['sn','SN',56,'',1],['title','Title',250,'',1],['source','Source',156,'',1],['papers_in_story','Ground papers (DOI or link)',280,'Linked in the story, or given by you',1],['reference_count','References',100,'Items in the story',1],['stac_url','STAC URL',280,'One per collection where they differ',1],['raster_url','Raster URL',240,'NASA VEDA or GHG Center tile service',1],['collection_ids','Collection IDs',250,'Named by the story or used in its maps',1],['images','Images',260,'Opens the image rows',1],['narration','Story narration',300,'Opening text; fill in as needed',1],['story_type','Story type',90,'Earth, Moon, Mars…',1],
+['map_views','Map views',100,'Opens the nested rows',1],['story_id','Story ID',190,'',1],['veda_collection_ids','VEDA collection IDs',230,'Same data in NASA VEDA'],['veda_stac_url','VEDA STAC URL',220,''],['ids_not_in_catalog','IDs not in catalog',220,'Named by the story, no exact match'],['related_collection_ids','Related collection IDs',250,'Linked by the catalog, not named in the story'],['dataset_papers','Dataset papers',240,'From the dataset catalog'],['subtitle','Subtitle',240,''],['authors','Authors',220,''],['theme','Theme',110,''],['tags','Tags',150,''],['satellites','Satellites',160,''],['agencies','Agencies',110,''],['licenses','Data licenses',130,''],['videos','Videos',220,''],['notebooks','Notebooks',240,''],['explore_links','Dashboard map links',240,''],['sections','Section headings',280,''],['story_url','Story page',230,''],['story_date','Date in file',110,'As written in the file'],['official','Official',80,''],['word_count','Word count',80,''],['notes','Notes',260,'',1],['checks','Checks',360,'From verification.json; read-only',1]],
+views:[['view_id','View ID',210,'',1],['story_id','Story ID',190,'',1],['step','Step',60,'Order in the story',1],['section','Section',230,'Nearest ## heading above the map',1],['caption','Caption',260,'Heading of this step',1],['dataset_in_map','Dataset in map',240,'As named in the map settings',1],['date','Date shown',190,'',1],['item_id','Item or place ID',200,'',1],['stac_url','STAC URL',280,'',1],['raster_url','Raster URL',220,'',1],['veda_collection_id','VEDA collection ID',220,'',1],['veda_stac_url','VEDA STAC URL',220,''],['lon','Center x',120,'Longitude, or meters if a projection is set',1],['lat','Center y',120,'Latitude, or meters',1],['zoom','Zoom',90,'',1],['projection','Projection',110,'Empty means longitude and latitude'],['service_type','Service type',110,''],['wms_layer','Service layer',210,''],['source_file','Source file',280,''],['tile_url','Tile address',300,''],['layer_id','Full layer ID',280,''],['layer_title','Layer title',180,'']],
 images:[['image_id','Image ID',220,'',1],['thumb','Preview',100,'',1],['story_id','Story ID',190,'',1],['role','Role',90,'Cover, In story or Logo',1],['image_url','Image URL',380,'',1],['alt_text','Alt text',220,'',1],['caption','Caption',300,'',1],['section','Section',240,'',1]]};
-const KEY={stories:'story_id',views:'view_id',images:'image_id'},TABS=Object.keys(KEY),LOCK=new Set(['sn','map_views','image_count','thumb','checks','suggested_papers']);
+const KEY={stories:'story_id',views:'view_id',images:'image_id'},TABS=Object.keys(KEY),LOCK=new Set(['sn','map_views','thumb','checks','reference_count']);
 const base={stories:[],views:[],images:[]},saved={stories:{},views:{},images:{}},blank=()=>({stories:{},views:{},images:{}});
-let draft=blank(),editing=false,tab='stories',only='',db=null,dl=null,thumbs={},sprite=false,ver={},sug={},ready=false,busy=false;
+let draft=blank(),editing=false,tab='stories',only='',db=null,dl=null,thumbs={},sprite=false,ver={},ready=false,busy=false;
 const LS='eo-story-inputs-draft';
 const keep=()=>{try{editing&&size()?localStorage.setItem(LS,JSON.stringify(draft)):localStorage.removeItem(LS)}catch{}};
 const size=()=>TABS.reduce((n,t)=>n+Object.keys(draft[t]).length,0);
@@ -78,27 +82,30 @@ const say=(m,bad)=>{$('status').textContent=m;$('status').className=bad?'bad':''
 function rows(t){const out=[],seen=new Set;
  for(const b of base[t]){const k=b[KEY[t]],s=saved[t][k],d=draft[t][k];seen.add(k);if(s?.deleted)continue;out.push({k,r:{...b,...s?.fields,...d?.fields},d})}
  for(const k of new Set([...Object.keys(saved[t]),...Object.keys(draft[t])])){if(seen.has(k))continue;const s=saved[t][k],d=draft[t][k];if(s?.deleted)continue;if(!(s?.added||d?.added))continue;out.push({k,added:1,r:{...s?.fields,...d?.fields},d})}
- if(t==='stories')out.forEach((x,i)=>{x.r.sn=String(i+1);x.r.checks=checks(x.r.story_id);x.r.suggested_papers=suggested(x.r.story_id)});return out}
+ if(t==='stories')out.forEach((x,i)=>{x.r.sn=String(i+1);x.r.checks=checks(x.r.story_id)});return out}
 // Verification results: a status line, then one finding per line
 const LV={ok:'OK',fix:'FIX',source:'IN STORY',info:'NOTE'};
-// Paper suggestions: tier and status with title, then the link; or what was searched when none were found
-const suggested=id=>{const v=sug[id];if(!v)return'';return v.papers?.length?v.papers.map(p=>`${p.tier} · ${p.status}: ${p.title} (${p.year})\n${p.paper}`).join('\n'):`None found. Searched: ${v.searched}`};
 const checks=id=>{const v=ver[id];return v?[`${v.status} (checked ${v.checked})`,...(v.findings||[]).map(f=>`${LV[f.level]||f.level} ${f.field}: ${f.text}`)].join('\n'):''};
 const pic=u=>!/^https?:\/\//.test(u)?'':!(sprite&&u in thumbs)?`<img class="th" loading="lazy" referrerpolicy="no-referrer" alt="" src="${E(u)}" onerror="this.remove()">`:`<span class="th" role="img" aria-label="Preview" style="background-size:1440px auto;background-position:${-(thumbs[u]%20)*72}px ${-Math.floor(thumbs[u]/20)*48}px"></span>`;
 function cell(t,f,r,k){const v=String(r[f]??'');
  if(f==='thumb')return pic(r.image_url);
- if(t==='stories'&&(f==='map_views'||f==='image_count')){const to=f==='map_views'?'views':'images',n=cnt[to][r.story_id]||0;return n?`<button class="more" data-to="${to}" data-s="${E(r.story_id)}">${n} ${to==='views'?'map layer':'image'}${n>1?'s':''}</button>`:'0'}
- const ls=v.split('\n');let h=(f==='images'||f==='cover_image')?ls.map(pic).join(''):'';
+ if(f==='papers_in_story'&&!v.trim()){const n=+r.reference_count||0;
+  if(r.reference_count==='0')return '<span class="none">No reference given in the story</span>';
+  if(n)return `<span class="none">No publisher link; the story has ${n} reference${n>1?'s':''}</span>`}
+ if(t==='stories'&&f==='map_views'){const n=cnt.views[r.story_id]||0;return n?`<button class="more" data-to="views" data-s="${E(r.story_id)}">${n} map layer${n>1?'s':''}</button>`:'0'}
+ const ls=v.split('\n');let h=f==='images'?ls.map(pic).join(''):'';
+ if(t==='stories'&&f==='images'){const n=cnt.images[r.story_id]||0;if(n)h=`<button class="more" data-to="images" data-s="${E(r.story_id)}">${n} image${n>1?'s':''}</button>\n`+h}
  return h+ls.map(x=>/^https?:\/\/\S+$/.test(x)?`<a href="${E(x)}" target="_blank" rel="noopener" title="${E(x)}">${E(x.replace(/^https?:\/\/(www\.)?/,''))}</a>`:E(x)).join('\n').replace(/<\/a>\n/g,'</a>')}
-let cnt={views:{},images:{}},shown=[];
+let cnt={views:{},images:{}},shown=[],refs='';
+const fits=n=>!refs||(refs==='with'?+n>0:n==='0');
 const cols=()=>COLS[tab].filter(c=>$('cols').value==='all'||c[4]);
 function td(x,c,i){const[f]=c,ok=!LOCK.has(f)&&(f!==KEY[tab]||(x.added&&!saved[tab][x.k])),ch=x.d?.fields&&f in x.d.fields;
  return `<td data-f="${f}" class="${i===PIN()?'pin ':''}${ok?'ok':'no'}${ch?' ch':''}"${editing&&ok?' tabindex="0"':''}><div class="c">${cell(tab,f,x.r,x.k)}</div>${editing&&i===PIN()?`<button class="more" data-del>${x.d?.deleted?'Keep row':'Delete row'}</button>`:''}</td>`}
 const PIN=()=>tab==='stories'?1:0;
 function draw(){
  cnt={views:{},images:{}};for(const t of['views','images'])for(const x of rows(t))if(t==='views'||x.r.role!=='Logo')cnt[t][x.r.story_id]=(cnt[t][x.r.story_id]||0)+1;
- const q=$('q').value.trim().toLowerCase(),src=$('src').value,C=cols(),all=rows(tab),S=Object.fromEntries(rows('stories').map(x=>[x.r.story_id,x.r.source]));
- shown=all.filter(x=>(!only||x.r.story_id===only||x.d?.added)&&(!src||(tab==='stories'?x.r.source:S[x.r.story_id])===src||x.d?.added)&&(!q||Object.values(x.r).join('\n').toLowerCase().includes(q)));
+ const q=$('q').value.trim().toLowerCase(),src=$('src').value,C=cols(),all=rows(tab),SR=rows('stories'),S=Object.fromEntries(SR.map(x=>[x.r.story_id,x.r.source])),ST=Object.fromEntries(SR.map(x=>[x.r.story_id,x.r.reference_count]));
+ shown=all.filter(x=>(!only||x.r.story_id===only||x.d?.added)&&(!src||(tab==='stories'?x.r.source:S[x.r.story_id])===src||x.d?.added)&&(fits(ST[x.r.story_id])||x.d?.added)&&(!q||Object.values(x.r).join('\n').toLowerCase().includes(q)));
  $('tb').querySelector('colgroup').innerHTML=C.map(c=>`<col style="width:${c[2]}px">`).join('');
  $('tb').style.width=C.reduce((n,c)=>n+c[2],0)+'px';
  $('tb').tHead.innerHTML='<tr>'+C.map((c,i)=>`<th scope="col" class="${i===PIN()?'pin':''}">${c[1]}${c[3]?`<small>${c[3]}</small>`:''}</th>`).join('')+'</tr>';
@@ -106,6 +113,8 @@ function draw(){
  $('tb').className=$('high').value;$('empty').hidden=!!shown.length||!ready;
  $('count').textContent=ready?`${shown.length} of ${all.length} rows, ${C.length} columns`:'';
  for(const t of TABS)$('t-'+t).setAttribute('aria-selected',t===tab);
+ const N={'':SR.length,with:SR.filter(x=>+x.r.reference_count>0).length,without:SR.filter(x=>x.r.reference_count==='0').length};
+ for(const b of $('refs').children){b.setAttribute('aria-pressed',b.dataset.r===refs);b.textContent=`${{'':'All',with:'With references',without:'Without references'}[b.dataset.r]} (${N[b.dataset.r]})`}
  $('chip').hidden=!only;$('chip').textContent=`Only ${only} ✕`;$('chip').setAttribute('aria-label',`Stop showing only ${only}`)}
 function mode(on){editing=on;document.body.classList.toggle('editing',on);$('edit').hidden=on;$('cancel').hidden=$('save').hidden=$('add').hidden=!on;tell();draw()}
 function tell(){const n=size();$('save').disabled=!n||busy;$('cancel').disabled=busy;say(editing?(n?`${n} row${n>1?'s':''} changed, not saved`:'Editing: click a cell to change it'):db?'Read-only until you press Edit':'')}
@@ -127,7 +136,8 @@ for(const t of TABS)$('t-'+t).onclick=()=>go(t);
 $('chip').onclick=()=>{only='';draw()};$('q').oninput=$('src').onchange=$('cols').onchange=$('high').onchange=draw;
 $('edit').onclick=()=>mode(true);
 $('cancel').onclick=()=>{const n=size();if(n&&$('cancel').dataset.sure!=='1'){$('cancel').dataset.sure='1';$('cancel').textContent='Discard changes?';setTimeout(()=>{$('cancel').dataset.sure='';$('cancel').textContent='Cancel'},4000);return}$('cancel').dataset.sure='';$('cancel').textContent='Cancel';draft=blank();mode(false);keep()};
-$('add').onclick=()=>{const k='new-'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),f={[KEY[tab]]:k};if(tab==='stories')Object.assign(f,{source:'Added by hand',story_type:'Earth',review_status:'Not checked'});else if(only)f.story_id=only;
+$('refs').onclick=e=>{const b=e.target.closest('button');if(b){refs=b.dataset.r;draw()}};
+$('add').onclick=()=>{const k='new-'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),f={[KEY[tab]]:k};if(tab==='stories')Object.assign(f,{source:'Added by hand',story_type:'Earth'});else if(only)f.story_id=only;
  $('q').value='';draft[tab][k]={added:true,fields:f};keep();tell();draw();const r=$('tb').tBodies[0].lastElementChild;r?.scrollIntoView({block:'center'});r?.querySelector('td.ok')?.focus()};
 $('save').onclick=async()=>{if(!db||busy)return;busy=true;$('save').disabled=$('cancel').disabled=$('add').disabled=true;let n=0,fail='';
  for(const t of TABS)for(const[k,d]of Object.entries(draft[t])){const s=saved[t][k],doc={fields:{...s?.fields,...d.fields},added:!!(s?.added||d.added),deleted:!!d.deleted,savedAt:new Date().toISOString()};
@@ -136,17 +146,16 @@ $('save').onclick=async()=>{if(!db||busy)return;busy=true;$('save').disabled=$('
  if(fail){tell();draw();say(`${size()} row${size()>1?'s':''} not saved (${fail}). Press Save to try again.`,1)}else{mode(false);say(`Saved ${n} row${n>1?'s':''} at ${new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}`)}};
 addEventListener('beforeunload',e=>{if(editing&&size())e.preventDefault()});
 function options(){const v=$('src').value,S=[...new Set(rows('stories').map(x=>x.r.source).filter(Boolean))].sort();$('src').innerHTML='<option value="">All sources</option>'+S.map(s=>`<option>${E(s)}</option>`).join('');$('src').value=S.includes(v)?v:''}
-const plain=t=>rows(t).map(x=>Object.fromEntries(COLS[t].filter(c=>c[0]!=='thumb').map(c=>[c[0],c[0]==='map_views'?String(cnt.views[x.r.story_id]||0):c[0]==='image_count'?String(cnt.images[x.r.story_id]||0):x.r[c[0]]??''])));
+const plain=t=>rows(t).map(x=>Object.fromEntries(COLS[t].filter(c=>c[0]!=='thumb').map(c=>[c[0],c[0]==='map_views'?String(cnt.views[x.r.story_id]||0):x.r[c[0]]??''])));
 async function give(filename,data){try{await dl.save({filename,data})}catch{say('Download was not completed',1)}}
 $('csv').onclick=()=>{const R=plain(tab),H=COLS[tab].filter(c=>c[0]!=='thumb'),q=s=>'"'+String(s).replace(/"/g,'""')+'"';give(`eo-story-${tab}.csv`,'\ufeff'+[H.map(c=>q(c[1])),...R.map(r=>H.map(c=>q(r[c[0]])))].map(r=>r.join(',')).join('\r\n'))};
-$('json').onclick=()=>{const V=plain('views'),I=plain('images'),many=new Set(['papers_in_story','dataset_papers','collection_ids','related_collection_ids','ids_not_in_catalog','stac_url','veda_collection_ids','raster_url','satellites','agencies','licenses','tags','map_services','videos','notebooks','explore_links','sections','images']);
+$('json').onclick=()=>{const V=plain('views'),I=plain('images'),many=new Set(['papers_in_story','dataset_papers','collection_ids','related_collection_ids','ids_not_in_catalog','stac_url','veda_collection_ids','raster_url','satellites','agencies','licenses','tags','videos','notebooks','explore_links','sections','images']);
  give('eo-story-inputs.json',JSON.stringify(plain('stories').map(s=>({...Object.fromEntries(Object.entries(s).map(([k,v])=>[k,many.has(k)?v.split('\n').filter(Boolean):v])),views:V.filter(v=>v.story_id===s.story_id),image_details:I.filter(i=>i.story_id===s.story_id)})),null,2))};
 addEventListener('claude:export',e=>e.detail.setRows('#tb',plain(tab).map(r=>Object.fromEntries(COLS[tab].filter(c=>c[0]!=='thumb').map(c=>[c[1],r[c[0]]])))));
 async function start(){
  if(location.protocol==='file:'){say('This page needs its server. In the project folder run: python serve.py   then open http://localhost:8000',1);return}
  try{const L=await Promise.all([...TABS,'thumbs'].map(f=>fetch(f+'.json').then(r=>{if(!r.ok)throw 0;return r.json()})));TABS.forEach((t,i)=>base[t]=L[i]);thumbs=L[3]}catch{say('The rows could not be loaded. Reload the page.',1);return}
  ver=await fetch('verification.json').then(r=>r.ok?r.json():{}).catch(()=>({}));
- sug=await fetch('paper_suggestions.json').then(r=>r.ok?r.json():{}).then(d=>d.stories||{}).catch(()=>({}));
  sprite=await new Promise(ok=>{const i=new Image();i.onload=()=>ok(true);i.onerror=()=>ok(false);i.src='thumbs.jpg'});
  ready=true;options();draw();say('Connecting to saved edits…');
  window.claude?.use?.('downloads').then(d=>{dl=d;$('csv').hidden=$('json').hidden=!d});

@@ -18,7 +18,6 @@ from urllib.parse import unquote, urlparse, parse_qs
 HERE = Path(__file__).resolve().parent
 ORG = "https://github.com/ESA-eodashboards/"
 STORY_URL = "https://eodashboard.org/story/?id={}"
-MD_URL = "https://raw.githubusercontent.com/ESA-eodashboards/eodashboard-narratives/main/{}.md"
 EODASH_STAC = "https://esa-eodashboards.github.io/eodashboard-catalog/trilateral/{0}/collection.json"
 VEDA_STAC, VEDA_RASTER = "https://openveda.cloud/api/stac", "https://openveda.cloud/api/raster"
 PAPER_HOSTS = ("doi.org", "nature.com", "sciencedirect.com", "agupubs.onlinelibrary.wiley.com", "onlinelibrary.wiley.com",
@@ -144,6 +143,79 @@ def attr(d, key):
     return m.group(1).strip("\"'") if m else ""
 
 
+REF_HEAD = re.compile(r"^#{1,6}[ \t]*(References?|Bibliography|Literature cited|Further reading)\b([^\n]*)$", re.M | re.I)
+ANY_HEAD = re.compile(r"^#{1,6}[ \t]", re.M)
+MARKER = re.compile(r"^[ \t]*(?:[-*+][ \t]+)?(?:\\?\[(\d+)\\?\][ \t]*|(\d+)\.[ \t]*)?(.*)$")
+URL = re.compile(r"https?://[^\s\"<>\]\)]+")
+DOI = re.compile(r"10\.\d{4,9}/[^\s\"<>\]\)]+")
+
+
+def tidy(t):
+    t = re.sub(r"<(https?://[^>]+)>", r"\1", t)          # <https://...> autolinks keep their address
+    t = re.sub(r"<[^>]+>", "", t).replace("\\[", "[").replace("\\]", "]")
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def links_of(t):
+    urls = [u.rstrip(".,;:'") for u in URL.findall(t)]
+    dois = [d.rstrip(".,;:'") for d in DOI.findall(t)]
+    return lines(urls), lines(dois)
+
+
+def references(sid, body):
+    """One row per reference: each item of the story's References section, then citation links in the text
+    that the list does not already hold. Each is kept as written; nothing is looked up here."""
+    prose = re.sub(r"<!--.*?-->", "", body, flags=re.S)
+    rows, in_list, spans = [], set(), []
+    for h in REF_HEAD.finditer(prose):
+        end = next((m.start() for m in ANY_HEAD.finditer(prose, h.end())), len(prose))
+        spans.append((h.start(), end))
+        items, group = [], ""
+        raw = [l for l in prose[h.end():end].split("\n")]
+        for i, line in enumerate(raw):
+            if not line.strip(): continue
+            m = MARKER.match(line)
+            starts = bool(re.match(r"^[ \t]*([-*+][ \t]+|\\?\[\d+\\?\]|\d+\.)", line))
+            text = tidy(m[3] if starts else line)
+            if not text: continue
+            nxt = next((l for l in raw[i + 1:] if l.strip()), "")
+            label = not starts and (re.fullmatch(r"\*\*[^*]+\*\*", line.strip()) or (
+                len(text.split()) <= 10 and not re.search(r"[.;]|https?://|(19|20)\d\d", text)
+                and re.match(r"^[ \t]*([-*+][ \t]+|\\?\[\d+\\?\]|\d+\.)", nxt)))
+            if label:
+                group = text.strip("* ")
+            elif starts or not items:
+                items.append({"number_in_story": m[1] or m[2] or "" if starts else "", "group": group, "text": text})
+            else:                                          # a wrapped line belongs to the reference above it
+                items[-1]["text"] += " " + text
+        heading = tidy(h[1] + h[2]).strip(" #")
+        for it in items:
+            urls, dois = links_of(it["text"])
+            in_list.update(urls.split("\n"))
+            rows.append({"story_id": sid, "kind": "Reference list", "number_in_story": it["number_in_story"],
+                         "group": it["group"], "section": heading, "as_written": it["text"],
+                         "links_in_story": urls, "doi_in_story": dois})
+    # Citation links in the text: numbered citations such as [[13]](url), and links to publisher sites
+    heads = [(m.start(), tidy(re.sub(r"[#*_`]", "", m[1]))) for m in re.finditer(r"^#{1,6}[ \t]*([^\n]*)", prose, re.M)]
+    seen = set()
+    for m in re.finditer(r"(?<!!)\[(\[?\d+\]?|[^\]]*)\]\(\s*(https?://[^)\s]+)\s*\)|(?<![(\[])(https?://[^\s\"<>\])]+)", prose):
+        if any(a <= m.start() < b for a, b in spans): continue
+        url = (m[2] or m[3] or "").rstrip(".,;:'")
+        numbered = bool(m[2] and re.fullmatch(r"[\[(]?\d+[\])]?", m[1] or ""))      # [[13]] or [(12)]
+        if not (numbered or host_is(url, PAPER_HOSTS)) or url in in_list or url in seen: continue
+        seen.add(url)
+        near = [t for p, t in heads if p <= m.start() and t]
+        urls, dois = links_of(url)
+        rows.append({"story_id": sid, "kind": "Citation in text", "number_in_story": (m[1] or "").strip("[]()") if numbered else "",
+                     "group": "", "section": near[-1] if near else "", "as_written": tidy(m[0]),
+                     "links_in_story": urls, "doi_in_story": dois})
+    n = {"Reference list": 0, "Citation in text": 0}
+    for r in rows:
+        n[r["kind"]] += 1
+        r["reference_id"] = f"{sid}-{'ref' if r['kind'] == 'Reference list' else 'cite'}-{n[r['kind']]}"
+    return rows
+
+
 def parse(path, cat, with_text):
     t, sid = path.read_text(encoding="utf-8"), path.stem
     fm_text, body = (t.split("---", 2)[1:] if t.lstrip().startswith("---") else ("", t))
@@ -228,24 +300,26 @@ def parse(path, cat, with_text):
     authors = ""
     if re.match(r"authors?\s*:", sub, re.I): authors, sub = re.sub(r"^authors?\s*:\s*", "", sub, flags=re.I), ""
     veda = [x for c in known for x in veda_ids(c, cat)]
+    refs = references(sid, body)
     row = {"source": "eodashboard.org", "story_id": sid, "title": title, "subtitle": sub, "authors": authors, "story_type": "Earth",
         "theme": fm.get("theme", ""), "tags": lines(fm.get("tags", "").split(",")), "official": {"true": "Yes", "false": "No"}.get(fm.get("official", ""), ""),
-        "story_date": fm.get("date", ""), "story_url": STORY_URL.format(sid), "story_text_url": MD_URL.format(sid),
+        "story_date": fm.get("date", ""), "story_url": STORY_URL.format(sid),
         "papers_in_story": lines(u for u in urls if host_is(u, PAPER_HOSTS)), "dataset_papers": lines(dataset_papers),
+        "reference_count": str(len(refs)),
         "collection_ids": lines(colls), "stac_url": lines(stac_for(c, cat) for c in colls if c in cat),
         "ids_not_in_catalog": lines(c for c in colls if c not in cat), "related_collection_ids": lines(related), "veda_collection_ids": lines(veda), "veda_stac_url": VEDA_STAC if veda else "",
         "raster_url": lines([VEDA_RASTER] if veda or any(v.get("raster_url") for v in views) else []),
-        "map_services": lines(urlparse(v.get("tile_url", "")).netloc.split("@")[-1] for v in views),
         "satellites": lines(sat), "agencies": lines(a for r in recs for a in (r.get("Agency") or [])),
         "licenses": lines(str(r.get("License", "")) for r in recs if isinstance(r.get("License"), str)),
-        "cover_image": fm.get("cover-image", ""), "images": lines(i["image_url"] for i in imgs if i["role"] == "In story"),
+        "images": lines(i["image_url"] for i in imgs if i["role"] == "In story"),
         "videos": lines(u for u in urls if re.search(r"youtube|youtu\.be|vimeo|\.mp4|\.webm", u)),
         "notebooks": lines(u for u in urls if re.search(r"/notebooks?/|\.ipynb|colab", u)),
         "explore_links": lines(u for u in urls if "eodashboard.org/explore" in u),
         "sections": lines(h for _, n, h in heads[ti + 1:] if h and h != sub),
-        "narration": para, "map_views": str(len({v["step"] for v in views})), "image_count": str(sum(i["role"] == "In story" for i in imgs)),
-        "word_count": str(len(clean(prose).split())), "review_status": "Not checked", "notes": ""}
-    return row, views, imgs
+        "narration": para, "map_views": str(len({v["step"] for v in views})),
+        "word_count": str(len(clean(prose).split())), "notes": ""}
+    views = [{k: x for k, x in v.items() if k != "collection_id"} for v in views]
+    return row, views, imgs, refs
 
 
 def main():
@@ -256,17 +330,17 @@ def main():
     a = ap.parse_args()
     cat = load_catalog(clone(a.cache, "eodashboard-catalog"))
     files = sorted(p for p in clone(a.cache, "eodashboard-narratives").glob("*.md") if p.stem != "README")
-    stories, views, images = [], [], []
+    stories, views, images, refs = [], [], [], []
     for p in files:
-        r, v, i = parse(p, cat, a.with_text)
-        stories.append(r); views += v; images += i
+        r, v, i, f = parse(p, cat, a.with_text)
+        stories.append(r); views += v; images += i; refs += f
     extra = HERE / "extra_stories.json"          # rows added by hand (GHG Center)
     if extra.exists():
         stories = [{k: x.get(k, "") for k in stories[0]} for x in json.loads(extra.read_text(encoding="utf-8"))] + stories
     for n, s in enumerate(stories, 1): s["sn"] = str(n)
     a.out.mkdir(parents=True, exist_ok=True)
-    order = {"stories": ["sn"], "views": ["view_id"], "images": ["image_id"]}
-    for name, rows in (("stories", stories), ("views", views), ("images", images)):
+    order = {"stories": ["sn"], "views": ["view_id"], "images": ["image_id"], "references": ["reference_id"]}
+    for name, rows in (("stories", stories), ("views", views), ("images", images), ("references", refs)):
         cols = list(dict.fromkeys(order[name] + [k for r in rows for k in r]))
         rows = [{k: str(r.get(k, "")) for k in cols} for r in rows]
         (a.out / f"{name}.json").write_text("[\n" + ",\n".join(json.dumps(r, ensure_ascii=False) for r in rows) + "\n]\n", encoding="utf-8")

@@ -13,7 +13,6 @@ WEB = HERE / "web" if (HERE / "web" / "index.html").exists() else HERE   # the p
 EDITS, LOCK, TABS = HERE / "data" / "edits.json", threading.Lock(), ("stories", "views", "images")
 FILES = {f"/{t}.json": (HERE / "data" / f"{t}.json", "application/json") for t in TABS}
 FILES |= {"/verification.json": (HERE / "verification.json", "application/json"),
-          "/paper_suggestions.json": (HERE / "paper_suggestions.json", "application/json"),
           "/thumbs.json": (WEB / "thumbs.json", "application/json"), "/thumbs.jpg": (WEB / "thumbs.jpg", "image/jpeg")}
 # Gives the page the same save and download functions that it has on claude.ai
 SHIM = """<script>{const L=[],api=(o)=>fetch('/api/edits',o).then(async r=>{if(!r.ok)throw Error(await r.text());return r.json()});
