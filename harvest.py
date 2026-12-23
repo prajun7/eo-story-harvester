@@ -376,29 +376,21 @@ def parse(path, cat, cache=None, nb_repo=None, known_ids=frozenset()):
     used = [v["collection_id"] for v in views if v.get("collection_id")]
     colls = list(dict.fromkeys(declared + used))
     names = [record_of(c, cat) for c in colls]
-    known = []
-    for c in filter(None, names):
-        known += [c] + [x for x in cat[c].get("Collections", []) if x in cat]
-    known = list(dict.fromkeys(known))
-    recs = [cat[c] for c in known]
-    sat = [x for r in recs for ds in (r.get("DataSource") or {}).values() if isinstance(ds, dict) for x in ds.get("Satellite", []) or []]
     if re.match(r"authors?\s*:", sub, re.I): sub = ""   # an author line, not a subtitle
     su, si = pair_cols(p for n in names for p in stac_pairs(n, cat))
     refs = references(sid, body)
     row = {"source": "eodashboard.org", "story_id": sid, "title": title, "subtitle": sub,
-        "theme": fm.get("theme", ""), "tags": lines(fm.get("tags", "").split(",")),
+        "theme": fm.get("theme", ""),
         "story_url": STORY_URL.format(sid),
         "papers_in_story": lines(u for u in urls if host_is(u, PAPER_HOSTS)),
         "reference_count": str(len(refs)),
         "collection_ids": si, "stac_url": su,
         "raster_url": lines([VEDA_RASTER] if VEDA_STAC in su.split("\n") or any(v.get("raster_url") for v in views) else []),
-        "satellites": lines(sat),
-        "licenses": lines(str(r.get("License", "")) for r in recs if isinstance(r.get("License"), str)),
         "images": lines(i["image_url"] for i in imgs if i["role"] == "In story"),
         "videos": lines(u for u in urls if re.search(r"youtube|youtu\.be|vimeo|\.mp4|\.webm", u)),
         "notebooks": lines(u for u in urls if re.search(r"/notebooks?/|\.ipynb|colab", u)),
         "explore_links": lines(u for u in urls if "eodashboard.org/explore" in u),
-        "sections": lines(h for _, n, h in heads[ti + 1:] if h and h != sub),
+        "story_outline": lines(h for _, n, h in heads[ti + 1:] if h and h != sub),   # the section headings, in order
         "map_views": str(len({v["step"] for v in views})),
         "word_count": str(len(clean(prose).split())), "notes": ""}
     comps = eodash_components(sid, body, heads, steps)
@@ -913,18 +905,17 @@ def veda_story(path, root, ds, cache=None, nb_repo=None, known_ids=frozenset()):
     for a in access: a["used_by"] = lines(a.get("used_by") or [])
     tax = fm.get("taxonomy") or []
     topics = [v for t in tax if isinstance(t, dict) and t.get("name") == "Topics" for v in t.get("values") or []]
-    other = [v for t in tax if isinstance(t, dict) and t.get("name") != "Topics" for v in t.get("values") or []]
     used = list(dict.fromkeys(v["dataset_in_map"] for v in views if v["dataset_in_map"]))
     refs = references(sid, md)
     row = {"source": "VEDA Dashboard", "story_id": sid, "title": str(fm.get("name", "")), "subtitle": str(fm.get("description", "")),
-           "theme": lines(topics), "tags": lines(other),
+           "theme": lines(topics),
            "story_url": f"{VEDA_SITE}/stories/{sid}", "papers_in_story": lines(u for u in urls if host_is(u, PAPER_HOSTS)),
            "reference_count": str(len(refs)),
            **dict(zip(("stac_url", "collection_ids"), pair_cols(pairs_of(views)))), "raster_url": lines(v["raster_url"] for v in views),
            "images": lines(i["image_url"] for i in imgs if i["role"] == "In story"),
            "videos": lines(u.replace("&amp;", "&") for u in urls if re.search(r"youtube|youtu\.be|vimeo|\.mp4|\.webm", u)),
            "notebooks": lines(u for u in urls if re.search(r"/notebooks?/|\.ipynb|colab", u)),
-           "sections": lines(h for _, _, h in heads if h), "map_views": str(len(views)),
+           "story_outline": lines(h for _, _, h in heads if h), "map_views": str(len(views)),
            "word_count": str(len(clean(re.sub(r"<[^>]+>", " ", re.sub(r"\{[^{}]*\}", " ", md))).split())), "notes": ""}
     return row, views, imgs, refs, out, access
 
