@@ -41,12 +41,10 @@
   "title": "OMI/Aura Tropospheric Nitrogen Dioxide",
   "story_type": "Earth",
   "papers_in_story": "https://doi.org/10.5194/amt-14-455-2021",
-  "collection_ids": "OMI_tropospheric_no2-eie",
-  "stac_url": "https://earth.gov/ghgcenter/api/stac",
-  "veda_collection_ids": "OMI_trno2-COG",
-  "veda_stac_url": "https://openveda.cloud/api/stac",
+  "collection_ids": "OMI_trno2-COG",
+  "stac_url": "https://openveda.cloud/api/stac",
   "raster_url": "https://openveda.cloud/api/raster",
   "licenses": "MIT",
-  "notes": "Collection: 2005 to 2022."
+  "notes": "Collection: 2005 to 2022. The GHG Center record OMI_tropospheric_no2-eie has no files of its own and points to this VEDA collection."
  }
 ]

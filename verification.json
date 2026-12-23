@@ -35,7 +35,7 @@
    },
    {
     "level": "ok",
-    "field": "papers_in_story",
+    "field": "papers",
     "text": "DOI 10.1029/2020JD032974 is Gurney et al. 2020, JGR Atmospheres. It is the paper the GHG Center lists as the key publication for this dataset. No v4.0 paper exists yet; the GHG Center says an ORNL DAAC data citation is coming."
    },
    {
@@ -51,7 +51,7 @@
   "findings": [
    {
     "level": "info",
-    "field": "papers_in_story",
+    "field": "papers",
     "text": "The other key publication is Oda & Maksyutov 2011, https://doi.org/10.5194/acp-11-543-2011. The data citation is DOI 10.17595/20170411.001 (ODIAC2025)."
    },
    {
@@ -66,7 +66,7 @@
    },
    {
     "level": "ok",
-    "field": "papers_in_story",
+    "field": "papers",
     "text": "essd-10-87-2018 is Oda, Maksyutov & Andres 2018 (ODIAC2016), one of the two key publications the GHG Center lists."
    },
    {
@@ -92,7 +92,7 @@
    },
    {
     "level": "ok",
-    "field": "papers_in_story",
+    "field": "papers",
     "text": "NTRS 20180003019 is Román et al., \"NASA's Black Marble Nighttime Lights Product Suite\", which describes this product family. The source data DOI 10.5067/VIIRS/VNP46A1_NRT.002 resolves."
    },
    {
@@ -118,18 +118,13 @@
    },
    {
     "level": "ok",
-    "field": "collection_ids",
-    "text": "OMI_tropospheric_no2-eie exists; title, MIT license and 2005-2022 range match."
-   },
-   {
-    "level": "ok",
-    "field": "papers_in_story",
+    "field": "papers",
     "text": "DOI 10.5194/amt-14-455-2021 is Lamsal et al. 2021, the OMI NO₂ standard product v4.0 paper."
    },
    {
     "level": "ok",
-    "field": "veda_collection_ids",
-    "text": "Corrected on 2026-12-22 in extra_stories.json: the GHG Center record has no items of its own and points to VEDA collection OMI_trno2-COG (18 yearly items, 2005-2022, MIT). veda_stac_url is now https://openveda.cloud/api/stac and raster_url https://openveda.cloud/api/raster: the VEDA raster API draws a tile of item OMI_trno2_0.10x0.10_2022_Col3_V4, while the GHG raster API answers 404 for it."
+    "field": "collection_ids",
+    "text": "Corrected on 2026-12-22 in extra_stories.json: the GHG Center record OMI_tropospheric_no2-eie has no items of its own and points to VEDA collection OMI_trno2-COG (18 yearly items, 2005-2022, MIT), so the row now gives OMI_trno2-COG on https://openveda.cloud/api/stac, with raster_url https://openveda.cloud/api/raster: the VEDA raster API draws a tile of item OMI_trno2_0.10x0.10_2022_Col3_V4, while the GHG raster API answers 404 for it."
    },
    {
     "level": "ok",
@@ -164,7 +159,7 @@
    },
    {
     "level": "check",
-    "field": "papers_in_story",
+    "field": "papers",
     "text": "The only paper, 10.1029/2024GL111964 (Chen et al. 2024, GRL), is about tropical cyclone activity in the North Pacific and Atlantic in 2023. The story cites it for Cyclone Freddy, a South Indian Ocean storm. Check whether it is the right citation."
    },
    {
@@ -363,7 +358,7 @@
   "findings": [
    {
     "level": "source",
-    "field": "dois",
+    "field": "papers",
     "text": "The DOI 10.15625/vap.2025.0196 written in the story does not open: doi.org answers not found (404). No registry record matches it; check the DOI with the authors."
    },
    {
@@ -394,7 +389,7 @@
   "findings": [
    {
     "level": "source",
-    "field": "notebooks",
+    "field": "data_access",
     "text": "The notebook https://github.com/ESA-eodashboards/eodashboard-notebooks/blob/main/notebooks/veda_api_bids_2023.ipynb uses staging-raster.delta-backend.com, staging-stac.delta-backend.com, which no longer exist (no such domain on 2026-12-22), so its code fails as written. The collections it names (OMI_trno2-COG, OMSO2PCA-COG, no2-monthly) are on VEDA's current servers, https://openveda.cloud/api/stac and https://openveda.cloud/api/raster; statistics and a map tile were fetched from there on 2026-12-22."
    },
    {
@@ -455,6 +450,11 @@
     "text": "The site did not let the automated check in, but the Internet Archive saved the page with status 200 on 2026-12-21, so it was online then: https://global.jaxa.jp/"
    },
    {
+    "level": "info",
+    "field": "collections list",
+    "text": "The list of data at the top of the story file names N3a2_chl_concentration, but no catalog record has that name or file name, so it gives no data. The story's maps do not use it. Catalog records with a similar name (not matched): N3a2_chl_concentration_tri_esa, N3a2_chl_concentration_tri_jaxa, N3a2_chl_concentration_tri_nasa. Worth reporting to ESA."
+   },
+   {
     "level": "ok",
     "field": "checked",
     "text": "Checked on 2026-12-22: 2 collection IDs (1 in the catalog, 1 of 1 STAC addresses open, 0 catalog records list this story); 0 map steps compared with STAC time ranges and their captions; 3 of 4 outside links open; 1 more is confirmed through doi.org or the Internet Archive. Page: 0 of 0 map data layers loaded tiles, 3 of 3 images loaded, 3 outside links."
@@ -499,6 +499,11 @@
     "level": "info",
     "field": "links",
     "text": "The publisher did not let the automated check in, but DOI 10.1029/2022GL098904 is registered (Crossref: \"Record Low Antarctic Sea Ice Cover in February 2022\") and doi.org sends readers to https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2022GL098904. Link: https://doi.org/10.1029/2022GL098904"
+   },
+   {
+    "level": "info",
+    "field": "collections list",
+    "text": "The list of data at the top of the story file names N12_sea_ice_concentration, but no catalog record has that name or file name, so it gives no data. The story's maps use N12_sea_ice_concentration_antarctic instead, which is in Collection IDs. Worth reporting to ESA."
    },
    {
     "level": "info",
@@ -691,6 +696,11 @@
     "text": "The site did not let the automated check in, but the Internet Archive saved the page with status 200 on 2026-12-21, so it was online then: https://global.jaxa.jp/"
    },
    {
+    "level": "info",
+    "field": "collections list",
+    "text": "The list of data at the top of the story file names N12_sea_ice_concentration, but no catalog record has that name or file name, so it gives no data. The story's maps do not use it. Catalog records with a similar name (not matched): N12_sea_ice_concentration_antarctic. Worth reporting to ESA."
+   },
+   {
     "level": "ok",
     "field": "checked",
     "text": "Checked on 2026-12-22: 4 collection IDs (3 in the catalog, 3 of 3 STAC addresses open, 0 catalog records list this story); 0 map steps compared with STAC time ranges and their captions; 3 of 4 outside links open; 1 more is confirmed through doi.org or the Internet Archive. Page: 0 of 0 map data layers loaded tiles, 1 of 1 images loaded, 3 outside links."
@@ -734,7 +744,7 @@
    },
    {
     "level": "check",
-    "field": "explore_links",
+    "field": "data_access",
     "text": "Dashboard link names indicator \"N1_NO2_trilateral\", which matches no collection or indicator in the catalog; the link may open an empty map. Check by hand. https://eodashboard.org/explore?indicator=N1_NO2_trilateral"
    },
    {
@@ -746,6 +756,11 @@
     "level": "info",
     "field": "links",
     "text": "The site did not let the automated check in, but the Internet Archive saved the page with status 200 on 2026-12-21, so it was online then: https://global.jaxa.jp/"
+   },
+   {
+    "level": "info",
+    "field": "collections list",
+    "text": "The list of data at the top of the story file names CV_Covid_19_cases, but no catalog record has that name or file name, so it gives no data. The story's maps do not use it. Catalog records with a similar name (not matched): CV_Covid_19_cases_trilateral. Worth reporting to ESA."
    },
    {
     "level": "ok",
@@ -784,6 +799,16 @@
     "text": "The site did not let the automated check in, but the Internet Archive saved the page with status 200 on 2026-12-21, so it was online then: https://global.jaxa.jp/"
    },
    {
+    "level": "info",
+    "field": "collections list",
+    "text": "The list of data at the top of the story file names N1_NO2_trilateral, but no catalog record has that name or file name, so it gives no data. The story's maps do not use it. Worth reporting to ESA."
+   },
+   {
+    "level": "info",
+    "field": "collections list",
+    "text": "The list of data at the top of the story file names CV_Covid_19_cases, but no catalog record has that name or file name, so it gives no data. The story's maps do not use it. Catalog records with a similar name (not matched): CV_Covid_19_cases_trilateral. Worth reporting to ESA."
+   },
+   {
     "level": "ok",
     "field": "checked",
     "text": "Checked on 2026-12-22: 3 collection IDs (1 in the catalog, 1 of 1 STAC addresses open, 0 catalog records list this story); 0 map steps compared with STAC time ranges and their captions; 8 of 12 outside links open; 1 more is confirmed through doi.org or the Internet Archive; 3 are broken. Page: 0 of 0 map data layers loaded tiles, 5 of 5 images loaded, 11 outside links."
@@ -813,6 +838,11 @@
     "level": "info",
     "field": "links",
     "text": "The site did not let the automated check in, but the Internet Archive saved the page with status 200 on 2026-12-21, so it was online then: https://global.jaxa.jp/"
+   },
+   {
+    "level": "info",
+    "field": "collections list",
+    "text": "The list of data at the top of the story file names CV_Covid_19_cases, but no catalog record has that name or file name, so it gives no data. The story's maps do not use it. Catalog records with a similar name (not matched): CV_Covid_19_cases_trilateral. Worth reporting to ESA."
    },
    {
     "level": "info",
@@ -1210,7 +1240,7 @@
    {
     "level": "info",
     "field": "components",
-    "text": "Checked on 2026-12-22: 4 interactive components; 2 of 2 data addresses (STAC records, chart files) open."
+    "text": "Checked on 2026-12-22: 4 interactive components; 3 of 3 data addresses (STAC records, chart files) open."
    },
    {
     "level": "ok",
@@ -1307,7 +1337,7 @@
    {
     "level": "info",
     "field": "components",
-    "text": "Checked on 2026-12-22: 3 interactive components; 1 of 1 data addresses (STAC records, chart files) open."
+    "text": "Checked on 2026-12-22: 3 interactive components; 2 of 2 data addresses (STAC records, chart files) open."
    },
    {
     "level": "ok",
@@ -1414,7 +1444,7 @@
    {
     "level": "info",
     "field": "components",
-    "text": "Checked on 2026-12-22: 6 interactive components; 0 of 0 data addresses (STAC records, chart files) open."
+    "text": "Checked on 2026-12-22: 6 interactive components; 2 of 2 data addresses (STAC records, chart files) open."
    },
    {
     "level": "ok",
@@ -1436,6 +1466,11 @@
     "level": "info",
     "field": "links",
     "text": "The site did not let the automated check in, but the Internet Archive saved the page with status 200 on 2026-12-21, so it was online then: https://global.jaxa.jp/"
+   },
+   {
+    "level": "info",
+    "field": "collections list",
+    "text": "The list of data at the top of the story file names CV_Covid_19_cases, but no catalog record has that name or file name, so it gives no data. The story's maps do not use it. Catalog records with a similar name (not matched): CV_Covid_19_cases_trilateral. Worth reporting to ESA."
    },
    {
     "level": "info",
@@ -1467,6 +1502,21 @@
     "level": "info",
     "field": "links",
     "text": "The site did not let the automated check in, but the Internet Archive saved the page with status 200 on 2026-12-21, so it was online then: https://global.jaxa.jp/"
+   },
+   {
+    "level": "info",
+    "field": "collections list",
+    "text": "The list of data at the top of the story file names NTLU_nightlights_urban, but no catalog record has that name or file name, so it gives no data. The story's maps do not use it. Worth reporting to ESA."
+   },
+   {
+    "level": "info",
+    "field": "collections list",
+    "text": "The list of data at the top of the story file names NTLR_nightlights_rural, but no catalog record has that name or file name, so it gives no data. The story's maps do not use it. Worth reporting to ESA."
+   },
+   {
+    "level": "info",
+    "field": "collections list",
+    "text": "The list of data at the top of the story file names CV_Covid_19_cases, but no catalog record has that name or file name, so it gives no data. The story's maps do not use it. Catalog records with a similar name (not matched): CV_Covid_19_cases_trilateral. Worth reporting to ESA."
    },
    {
     "level": "info",
@@ -1506,6 +1556,11 @@
    },
    {
     "level": "info",
+    "field": "collections list",
+    "text": "The list of data at the top of the story file names NPPN_ocean_primary_productivity, but no catalog record has that name or file name, so it gives no data. The story's maps do not use it. Worth reporting to ESA."
+   },
+   {
+    "level": "info",
     "field": "components",
     "text": "Checked on 2026-12-22: 1 interactive components; 3 of 3 data addresses (STAC records, chart files) open."
    },
@@ -1537,6 +1592,21 @@
    },
    {
     "level": "info",
+    "field": "collections list",
+    "text": "The list of data at the top of the story file names NPPN_ocean_primary_productivity, but no catalog record has that name or file name, so it gives no data. The story's maps do not use it. Worth reporting to ESA."
+   },
+   {
+    "level": "info",
+    "field": "collections list",
+    "text": "The list of data at the top of the story file names N3a2_chl_concentration, but no catalog record has that name or file name, so it gives no data. The story's maps do not use it. Catalog records with a similar name (not matched): N3a2_chl_concentration_tri_esa, N3a2_chl_concentration_tri_jaxa, N3a2_chl_concentration_tri_nasa. Worth reporting to ESA."
+   },
+   {
+    "level": "info",
+    "field": "collections list",
+    "text": "The list of data at the top of the story file names N3b_chl, but no catalog record has that name or file name, so it gives no data. The story's maps do not use it. Worth reporting to ESA."
+   },
+   {
+    "level": "info",
     "field": "components",
     "text": "Checked on 2026-12-22: 3 interactive components; 5 of 5 data addresses (STAC records, chart files) open."
    },
@@ -1555,6 +1625,11 @@
     "level": "info",
     "field": "links",
     "text": "The site did not let the automated check in, but the Internet Archive saved the page with status 200 on 2026-12-21, so it was online then: https://global.jaxa.jp/"
+   },
+   {
+    "level": "info",
+    "field": "collections list",
+    "text": "The list of data at the top of the story file names NPPN_ocean_primary_productivity, but no catalog record has that name or file name, so it gives no data. The story's maps do not use it. Worth reporting to ESA."
    },
    {
     "level": "info",
@@ -1601,6 +1676,11 @@
     "level": "info",
     "field": "links",
     "text": "The site did not let the automated check in, but the Internet Archive saved the page with status 200 on 2026-09-23, so it was online then: https://global.jaxa.jp/projects/sat/gpm/"
+   },
+   {
+    "level": "info",
+    "field": "collections list",
+    "text": "The list of data at the top of the story file names SLSTR1_LST, but no catalog record has that name or file name, so it gives no data. The story's maps do not use it. Worth reporting to ESA."
    },
    {
     "level": "info",
@@ -1655,6 +1735,11 @@
    },
    {
     "level": "info",
+    "field": "collections list",
+    "text": "The list of data at the top of the story file names OHC300_ocean_heat_content, but no catalog record has that name or file name, so it gives no data. The story's maps do not use it. Worth reporting to ESA."
+   },
+   {
+    "level": "info",
     "field": "components",
     "text": "Checked on 2026-12-22: 5 interactive components; 2 of 2 data addresses (STAC records, chart files) open."
    },
@@ -1671,7 +1756,7 @@
   "findings": [
    {
     "level": "source",
-    "field": "dois",
+    "field": "papers",
     "text": "The DOI 10.1016/j.atmosres.2023.xxxxx written in the story does not open: doi.org answers not found (404). No registry record matches it; check the DOI with the authors."
    },
    {
@@ -1795,7 +1880,7 @@
    },
    {
     "level": "check",
-    "field": "explore_links",
+    "field": "data_access",
     "text": "Dashboard link names indicator \"NDVI\", which matches no collection or indicator in the catalog; the link may open an empty map. Check by hand. https://eodashboard.org/explore/?x=0&y=0&z=2.5&datetime=2020-01-01&template=expert&indicator=NDVI"
    },
    {
@@ -1841,6 +1926,11 @@
    },
    {
     "level": "info",
+    "field": "collections list",
+    "text": "The list of data at the top of the story file names N12_sea_ice_concentration, but no catalog record has that name or file name, so it gives no data. The story's maps do not use it. Catalog records with a similar name (not matched): N12_sea_ice_concentration_antarctic. Worth reporting to ESA."
+   },
+   {
+    "level": "info",
     "field": "components",
     "text": "Checked on 2026-12-22: 3 interactive components; 4 of 4 data addresses (STAC records, chart files) open."
    },
@@ -1857,7 +1947,7 @@
   "findings": [
    {
     "level": "check",
-    "field": "explore_links",
+    "field": "data_access",
     "text": "Dashboard link names indicator \"World-N12_1_sea_ice_concentration_arctic\", which matches no collection or indicator in the catalog; the link may open an empty map. Check by hand. https://eodashboard.org/explore?indicator=World-N12_1_sea_ice_concentration_arctic"
    },
    {
@@ -1874,6 +1964,11 @@
     "level": "info",
     "field": "links",
     "text": "The site did not let the automated check in, but the Internet Archive saved the page with status 200 on 2026-12-21, so it was online then: https://global.jaxa.jp/"
+   },
+   {
+    "level": "info",
+    "field": "collections list",
+    "text": "The list of data at the top of the story file names N12_sea_ice_concentration, but no catalog record has that name or file name, so it gives no data. The story's maps do not use it. Catalog records with a similar name (not matched): N12_sea_ice_concentration_antarctic. Worth reporting to ESA."
    },
    {
     "level": "info",
@@ -1900,6 +1995,11 @@
     "level": "info",
     "field": "links",
     "text": "The site did not let the automated check in, but the Internet Archive saved the page with status 200 on 2026-12-21, so it was online then: https://global.jaxa.jp/"
+   },
+   {
+    "level": "info",
+    "field": "collections list",
+    "text": "The list of data at the top of the story file names CV_Covid_19_cases, but no catalog record has that name or file name, so it gives no data. The story's maps do not use it. Catalog records with a similar name (not matched): CV_Covid_19_cases_trilateral. Worth reporting to ESA."
    },
    {
     "level": "info",
@@ -1967,6 +2067,21 @@
     "level": "info",
     "field": "links",
     "text": "The site did not let the automated check in, but the Internet Archive saved the page with status 200 on 2026-12-21, so it was online then: https://global.jaxa.jp/"
+   },
+   {
+    "level": "info",
+    "field": "collections list",
+    "text": "The list of data at the top of the story file names GCOM_LST, but no catalog record has that name or file name, so it gives no data. The story's maps do not use it. Worth reporting to ESA."
+   },
+   {
+    "level": "info",
+    "field": "collections list",
+    "text": "The list of data at the top of the story file names NTLU_nightlights_urban, but no catalog record has that name or file name, so it gives no data. The story's maps do not use it. Worth reporting to ESA."
+   },
+   {
+    "level": "info",
+    "field": "collections list",
+    "text": "The list of data at the top of the story file names CV_Covid_19_cases, but no catalog record has that name or file name, so it gives no data. The story's maps do not use it. Catalog records with a similar name (not matched): CV_Covid_19_cases_trilateral. Worth reporting to ESA."
    },
    {
     "level": "info",
@@ -2088,7 +2203,7 @@
   "findings": [
    {
     "level": "check",
-    "field": "notebooks",
+    "field": "data_access",
     "text": "The notebook link did not open on 2026-12-22: nasa-veda.2i2c.cloud has an address, but the secure connection failed. Open it by hand: https://nasa-veda.2i2c.cloud/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2FEarth-Information-System%2Fveda-data-processing&urlpath=lab%2Ftree%2Fveda-data-processing%2FECCO_NetCDF_to_COG%2Fcreate_ECCO_SSH_timeseries.ipynb&branch=main"
    },
    {
@@ -2375,7 +2490,7 @@
   "findings": [
    {
     "level": "check",
-    "field": "notebooks",
+    "field": "data_access",
     "text": "The notebook link did not open on 2026-12-22: nasa-veda.2i2c.cloud has an address, but the secure connection failed. Open it by hand: https://nasa-veda.2i2c.cloud/hub/user-redirect/lab/tree/veda-eis-global-reanalysis/analysing_trend_from_global_DA.ipynb"
    },
    {
@@ -2397,9 +2512,14 @@
   ]
  },
  "urban-effects": {
-  "status": "Needs a look",
+  "status": "Needs fix",
   "checked": "2026-12-22",
   "findings": [
+   {
+    "level": "source",
+    "field": "papers",
+    "text": "The DOI 10.1016/j.uclim.2023.101401 written in the story (reference 6, Nair et al. 2023, Urban Climate 48, 101401) does not open: doi.org answers not found (404), checked 2026-12-23. Crossref has a paper with exactly this title, 10.1016/j.uclim.2023.101525 (Urban Climate 49, 101525, 2023), but its volume, article number and authors (Nair, Phillips, Dasgupta, Mitra) differ from the story's, so it is not matched. Check the DOI with the authors."
+   },
    {
     "level": "check",
     "field": "components",

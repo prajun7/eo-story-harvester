@@ -11,14 +11,13 @@ Writes data/stories, views, images, references, components and data_access, as J
 Standard library only. Nothing is guessed: a value that is not in the sources is left empty.
 
 Each story gets a complexity level, from the interactive blocks in its components table:
-  1 Simple              text, images and video only (a YouTube or Vimeo embed counts as video)
-  2 Interactive maps    map tours or maps, and nothing else interactive
-  3 Maps + other tools  also charts, before/after image sliders, a data panel or an embedded page
+  Simple                text, images and video only (a YouTube or Vimeo embed counts as video)
+  Interactive maps      map tours or maps, and nothing else interactive
+  Maps + other tools    also charts, before/after image sliders, a data panel or an embedded page
                         (a notebook shown inside the story counts as an embedded page)
 Rows added by hand in extra_stories.json have no story file, so their level is left empty.
 
-  python harvest.py               # tables without the story text
-  python harvest.py --with-text   # also fill the opening paragraph of each story
+  python harvest.py               # story text itself is not copied (the stories repo states no license)
 """
 import argparse, csv, json, re, subprocess, urllib.request
 from pathlib import Path
@@ -129,6 +128,33 @@ def stac_for(name, cat):
 def veda_ids(name, cat):
     return [r["CollectionId"] for r in cat.get(name, {}).get("Resources", [])
             if "openveda.cloud" in str(r.get("EndPoint")) and r.get("CollectionId")]
+
+
+def split_stac(url):
+    """(STAC URL, collection ID) of a collection's address. Search servers (VEDA, GHG Center, CMR) put a collection at
+    {STAC URL}/collections/{ID}; the fixed-file eodashboard catalogs at {STAC URL}/{ID}/collection.json."""
+    m = re.match(r"(.+?)/collections/([^/]+)/?$", url) or re.match(r"(.+)/([^/]+)/collection\.json$", url)
+    return (m[1], unquote(m[2])) if m else ("", "")
+
+
+def stac_pairs(rec, cat):
+    """(STAC URL, collection ID) for an eodashboard catalog record, on the server that holds its files: VEDA when the
+    record (or a dataset in its group) points to VEDA, else the eodashboard catalog itself."""
+    if not rec: return []
+    vv = veda_ids(rec, cat) + [x for c in cat.get(rec, {}).get("Collections") or [] if c in cat for x in veda_ids(c, cat)]
+    if vv: return [(VEDA_STAC, x) for x in dict.fromkeys(vv)]
+    url = stac_for(rec, cat)
+    return [split_stac(url)] if url else []
+
+
+def pair_cols(pairs):
+    """Two columns that pair line by line: line n of stac_url goes with line n of the collection IDs."""
+    pairs = list(dict.fromkeys((a, b) for a, b in pairs if a and b))
+    return "\n".join(a for a, _ in pairs), "\n".join(b for _, b in pairs)
+
+
+def pairs_of(rows, idkey="collection_id"):
+    return [p for r in rows for p in zip(r.get("stac_url", "").split("\n"), r.get(idkey, "").split("\n"))]
 
 
 def view_layer(layer, cat):
@@ -268,7 +294,7 @@ def references(sid, body):
             urls, dois = links_of(it["text"])
             in_list.update(urls.split("\n"))
             rows.append({"story_id": sid, "kind": "Reference list", "number_in_story": it["number_in_story"],
-                         "group": it["group"], "section": heading, "as_written": it["text"],
+                         "as_written": it["text"],
                          "links_in_story": urls, "doi_in_story": dois})
     # Citation links in the text: numbered citations such as [[13]](url), and links to publisher sites
     heads = [(m.start(), tidy(re.sub(r"[#*_`]", "", m[1]))) for m in re.finditer(r"^#{1,6}[ \t]*([^\n]*)", prose, re.M)]
@@ -282,7 +308,7 @@ def references(sid, body):
         near = [t for p, t in heads if p <= m.start() and t]
         urls, dois = links_of(url)
         rows.append({"story_id": sid, "kind": "Citation in text", "number_in_story": (m[1] or "").strip("[]()") if numbered else "",
-                     "group": "", "section": near[-1] if near else "", "as_written": tidy(m[0]),
+                     "as_written": tidy(m[0]),
                      "links_in_story": urls, "doi_in_story": dois})
     n = {"Reference list": 0, "Citation in text": 0}
     for r in rows:
@@ -291,7 +317,7 @@ def references(sid, body):
     return rows
 
 
-def parse(path, cat, with_text, cache=None, nb_repo=None, known_ids=frozenset()):
+def parse(path, cat, cache=None, nb_repo=None, known_ids=frozenset()):
     t, sid = path.read_text(encoding="utf-8"), path.stem
     fm_text, body = (t.split("---", 2)[1:] if t.lstrip().startswith("---") else ("", t))
     fm = {k.strip().replace("offifial", "official"): v.strip().strip("\"'") for k, v in (l.split(":", 1) for l in fm_text.splitlines() if ":" in l)}
@@ -321,10 +347,9 @@ def parse(path, cat, with_text, cache=None, nb_repo=None, known_ids=frozenset())
         if not found:
             found = [{"layer_id": "" if parsed is not None else "", "layer_title": "Background map only" if parsed is not None else "Map settings could not be read"}]
         for n, v in enumerate(found, 1):
-            vv = veda_ids(v.get("collection_id", ""), cat)
+            su, si = pair_cols(stac_pairs(record_of(v["collection_id"], cat), cat) if v.get("collection_id") else [])
             views.append({"view_id": f"{sid}-{step}" + (f"-{n}" if len(found) > 1 else ""), **common, **v,
-                          "stac_url": stac_for(record_of(v["collection_id"], cat), cat) if v.get("collection_id") else "",
-                          "veda_collection_id": lines(vv), "veda_stac_url": VEDA_STAC if vv else ""})
+                          "server_id": si, "stac_url": su})
             steps.setdefault(m.start(), []).append(views[-1])
     imgs = []
     def add(url, alt, role, pos):
@@ -349,55 +374,37 @@ def parse(path, cat, with_text, cache=None, nb_repo=None, known_ids=frozenset())
     declared = [c.strip() for c in fm.get("collections", "").split(",") if c.strip()]
     declared = [c for c in declared if not re.fullmatch(r"collectionIdentifier\d+", c)]   # unfilled template text
     used = [v["collection_id"] for v in views if v.get("collection_id")]
-    linked = [k for k, d in cat.items() if any(isinstance(s, dict) and s.get("Id") == sid for s in d.get("Stories", []) or [])]
     colls = list(dict.fromkeys(declared + used))
     names = [record_of(c, cat) for c in colls]
-    related = [c for c in linked if c not in colls and c not in names]
     known = []
     for c in filter(None, names):
         known += [c] + [x for x in cat[c].get("Collections", []) if x in cat]
     known = list(dict.fromkeys(known))
     recs = [cat[c] for c in known]
     sat = [x for r in recs for ds in (r.get("DataSource") or {}).values() if isinstance(ds, dict) for x in ds.get("Satellite", []) or []]
-    dataset_papers = []
-    for r in recs:                                # DOIs sit in Citation, or in each entry of Citation.Publication
-        c = r.get("Citation")
-        if not isinstance(c, dict): continue
-        for e in [c] + [p for p in c.get("Publication") or [] if isinstance(p, dict)]:
-            raw = str(e.get("DOI") or "").strip()
-            doi = re.search(r"10\.\d{4,9}/[^\s,;]+", raw)     # the DOI itself, without text after it such as ", 2016"
-            if raw:
-                dataset_papers.append("https://doi.org/" + doi[0] if doi else raw)
-    para = ""
-    if with_text:
-        for block in re.split(r"\n\s*\n", body[heads[ti][0]:] if heads else body):
-            c = clean(block)
-            if len(c) > 120 and not block.lstrip().startswith(("#", ">", "|", "<")) and "trilateral story" not in c and "This story is" not in c:
-                para = c; break
-    authors = ""
-    if re.match(r"authors?\s*:", sub, re.I): authors, sub = re.sub(r"^authors?\s*:\s*", "", sub, flags=re.I), ""
-    veda = [x for c in known for x in veda_ids(c, cat)]
+    if re.match(r"authors?\s*:", sub, re.I): sub = ""   # an author line, not a subtitle
+    su, si = pair_cols(p for n in names for p in stac_pairs(n, cat))
     refs = references(sid, body)
-    row = {"source": "eodashboard.org", "story_id": sid, "title": title, "subtitle": sub, "authors": authors, "story_type": "Earth",
-        "theme": fm.get("theme", ""), "tags": lines(fm.get("tags", "").split(",")), "official": {"true": "Yes", "false": "No"}.get(fm.get("official", ""), ""),
-        "story_date": fm.get("date", ""), "story_url": STORY_URL.format(sid),
-        "papers_in_story": lines(u for u in urls if host_is(u, PAPER_HOSTS)), "dataset_papers": lines(dataset_papers),
-        "dois": "", "reference_count": str(len(refs)),
-        "collection_ids": lines(colls), "stac_url": lines(stac_for(n, cat) for n in names if n),
-        "ids_not_in_catalog": lines(c for c, n in zip(colls, names) if not n), "related_collection_ids": lines(related), "veda_collection_ids": lines(veda), "veda_stac_url": VEDA_STAC if veda else "",
-        "raster_url": lines([VEDA_RASTER] if veda or any(v.get("raster_url") for v in views) else []),
-        "satellites": lines(sat), "agencies": lines(a for r in recs for a in (r.get("Agency") or [])),
+    row = {"source": "eodashboard.org", "story_id": sid, "title": title, "subtitle": sub,
+        "theme": fm.get("theme", ""), "tags": lines(fm.get("tags", "").split(",")),
+        "story_url": STORY_URL.format(sid),
+        "papers_in_story": lines(u for u in urls if host_is(u, PAPER_HOSTS)),
+        "reference_count": str(len(refs)),
+        "collection_ids": si, "stac_url": su,
+        "raster_url": lines([VEDA_RASTER] if VEDA_STAC in su.split("\n") or any(v.get("raster_url") for v in views) else []),
+        "satellites": lines(sat),
         "licenses": lines(str(r.get("License", "")) for r in recs if isinstance(r.get("License"), str)),
         "images": lines(i["image_url"] for i in imgs if i["role"] == "In story"),
         "videos": lines(u for u in urls if re.search(r"youtube|youtu\.be|vimeo|\.mp4|\.webm", u)),
         "notebooks": lines(u for u in urls if re.search(r"/notebooks?/|\.ipynb|colab", u)),
         "explore_links": lines(u for u in urls if "eodashboard.org/explore" in u),
         "sections": lines(h for _, n, h in heads[ti + 1:] if h and h != sub),
-        "narration": para, "map_views": str(len({v["step"] for v in views})),
+        "map_views": str(len({v["step"] for v in views})),
         "word_count": str(len(clean(prose).split())), "notes": ""}
     comps = eodash_components(sid, body, heads, steps)
     access = eodash_access(sid, row, views, comps, prose, cat, cache, nb_repo, known_ids)
-    views = [{k: x for k, x in v.items() if k != "collection_id"} for v in views]
+    # collection_id was the catalog name, used above; in the table it is the ID on the STAC server
+    views = [{**{k: x for k, x in v.items() if k not in ("collection_id", "server_id", "stac_url")}, "collection_id": v["server_id"], "stac_url": v["stac_url"]} for v in views]
     return row, views, imgs, refs, comps, access
 
 
@@ -669,7 +676,7 @@ def notebook_rows(sid, source, urls, prose, cache, nb_repo, known_ids, start):
         found = lines(balanced(u) for c in code for u in re.findall(r"https?://[^\s\"'`)<>]+", c))
         strings = {x for c in code for x in re.findall(r"""["']([^"'\n]{2,120})["']""", c)}
         rows.append({"story_id": sid, "source": source, "kind": "Notebook", "as_written": link_text(prose, url), "url": url,
-                     "notebook_title": info.get("title", ""), "notebook_file": src,
+                     "notebook_file": src,
                      "servers_in_notebook": found, "collections_in_notebook": lines(sorted(strings & known_ids))})
     return rows
 
@@ -750,13 +757,12 @@ def eodash_components(sid, body, heads, steps):
         st = dict(r["settings"])
         c = re.findall(r"-?\d+(?:\.\d+)?", st.get("center", ""))
         out.append({"component_id": r["component_id"], "story_id": sid, "source": "eodashboard.org", "order": "",
-                    "section": near[-1] if near else "", "role": r["role"], "component": r["component"], "mode": st.get("mode", ""),
+                    "section": near[-1] if near else "", "role": r["role"], "component": r["component"],
                     "parent_id": rows[r["parent"]]["component_id"] if r.get("parent") is not None else "",
                     "view_id": lines(v["view_id"] for v in vs), "dataset_id": lines(v.get("dataset_in_map", "") for v in vs),
                     "layer_id": lines(v.get("layer_id", "") for v in vs), "date": lines(v.get("date", "") for v in vs), "compare_date": "",
                     "lon": c[0] if len(c) > 1 else "", "lat": c[1] if len(c) > 1 else "", "zoom": st.get("zoom", ""),
-                    "data_url": r.get("data_url", ""), "stac_url": lines(v.get("stac_url", "") for v in vs),
-                    "veda_collection_id": lines(v.get("veda_collection_id", "") for v in vs),
+                    "data_url": r.get("data_url", ""), **dict(zip(("stac_url", "collection_id"), pair_cols(pairs_of(vs, "server_id")))),
                     "raster_url": lines(v.get("raster_url", "") for v in vs), "layer_settings": "",
                     "settings": json.dumps(st, ensure_ascii=False)})
     for n, r in enumerate(out, 1): r["order"] = str(n)
@@ -774,10 +780,9 @@ def eodash_access(sid, row, views, comps, prose, cat, cache, nb_repo, known_ids)
         if not url: continue
         ind = parse_qs(urlparse(url).query).get("indicator", [""])[0]
         rec = record_of(ind, cat) or (next(iter(eid[ind])) if len(eid.get(ind, ())) == 1 else "")
-        vv = veda_ids(rec, cat) if rec else []
+        su, si = pair_cols(stac_pairs(rec, cat))
         rows.append({"kind": "Dashboard link", "as_written": link_text(prose, url), "url": url, "dataset_id": ind,
-                     "collection_id": rec, "stac_url": stac_for(rec, cat) if rec else "", "veda_collection_id": lines(vv),
-                     "veda_stac_url": VEDA_STAC if vv else "", "raster_url": VEDA_RASTER if vv else ""})
+                     "collection_id": si, "stac_url": su, "raster_url": VEDA_RASTER if VEDA_STAC in su.split("\n") else ""})
     by = {}
     for c in comps:
         for vid in c["view_id"].split("\n"):
@@ -789,17 +794,16 @@ def eodash_access(sid, row, views, comps, prose, cat, cache, nb_repo, known_ids)
         if key[1] == "": continue
         r = seen.get(key)
         if not r:
-            vv = veda_ids(coll, cat) if coll else []
             r = seen[key] = {"kind": "Map data" if coll else "Map service", "as_written": v.get("layer_title", "") or v.get("layer_id", ""),
                              "url": "" if coll else key[1], "dataset_id": coll or v.get("wms_layer", "") or v.get("dataset_in_map", ""),
-                             "collection_id": record_of(coll, cat) if coll else "", "stac_url": v.get("stac_url", ""),
-                             "veda_collection_id": lines(vv), "veda_stac_url": VEDA_STAC if vv else "",
-                             "raster_url": v.get("raster_url", "") or (VEDA_RASTER if vv else ""), "used_by": []}
+                             "collection_id": v.get("server_id", ""), "stac_url": v.get("stac_url", ""),
+                             "raster_url": v.get("raster_url", "") or (VEDA_RASTER if VEDA_STAC in v.get("stac_url", "").split("\n") else ""), "used_by": []}
             rows.append(r)
         r["used_by"] += by.get(v["view_id"], [])
     for c in comps:
         if c["role"] == "Data panel":
-            rows.append({"kind": "Data panel", "as_written": "", "url": c["data_url"], "stac_url": c["data_url"], "used_by": [c["component_id"]]})
+            su, si = split_stac(c["data_url"])
+            rows.append({"kind": "Data panel", "as_written": "", "url": c["data_url"], "stac_url": su, "collection_id": si, "used_by": [c["component_id"]]})
     nbs = [u for u in row["notebooks"].split("\n") if u]
     rows += notebook_rows(sid, "eodashboard.org", nbs, prose, cache, nb_repo, known_ids, len(rows))
     for r in rows:
@@ -808,7 +812,7 @@ def eodash_access(sid, row, views, comps, prose, cat, cache, nb_repo, known_ids)
     return rows
 
 
-def veda_story(path, root, ds, with_text, cache=None, nb_repo=None, known_ids=frozenset()):
+def veda_story(path, root, ds, cache=None, nb_repo=None, known_ids=frozenset()):
     """One VEDA Dashboard story: (story row, map views, images, references, components, data access)."""
     fm, body = front_matter(path.read_text(encoding="utf-8"))
     sid = str(fm.get("id") or path.name.split(".")[0])
@@ -846,7 +850,7 @@ def veda_story(path, root, ds, with_text, cache=None, nb_repo=None, known_ids=fr
                     "layer_title": str(ds.get(p.get("datasetId", ""), {}).get("layers", {}).get(p.get("layerId", ""), {}).get("name", "")),
                     "date": p.get("dateTime", "") or p.get("datetime", ""), "compare_date": p.get("compareDateTime", ""),
                     "item_id": "", "service_type": kind, "tile_url": "", "raster_url": tiles, "wms_layer": "", "source_file": "",
-                    "stac_url": stac, "veda_collection_id": col, "veda_stac_url": stac.rsplit("/collections/", 1)[0] if stac else ""}
+                    "collection_id": col if stac else "", "stac_url": split_stac(stac)[0] if stac else ""}
             views.append(view)
             row.update(role="Tour step" if name == "Chapter" else "Map", view=view, params=params,
                        parent=tour[0] if tour and name == "Chapter" else None)
@@ -873,12 +877,12 @@ def veda_story(path, root, ds, with_text, cache=None, nb_repo=None, known_ids=fr
     for n, c in enumerate(comps, 1):
         v = c.get("view") or {}
         out.append({"component_id": c["component_id"], "story_id": sid, "source": "VEDA Dashboard", "order": str(n), "section": section(c["pos"]),
-                    "role": c["role"], "component": c["component"], "mode": "",
+                    "role": c["role"], "component": c["component"],
                     "parent_id": comps[c["parent"]]["component_id"] if c.get("parent") is not None else "",
                     "view_id": v.get("view_id", ""), "dataset_id": v.get("dataset_in_map", ""), "layer_id": v.get("layer_id", ""),
                     "date": v.get("date", ""), "compare_date": v.get("compare_date", ""), "lon": v.get("lon", ""), "lat": v.get("lat", ""),
                     "zoom": v.get("zoom", ""), "data_url": c.get("data_url", ""), "stac_url": v.get("stac_url", ""),
-                    "veda_collection_id": v.get("veda_collection_id", ""), "raster_url": v.get("raster_url", ""),
+                    "collection_id": v.get("collection_id", ""), "raster_url": v.get("raster_url", ""),
                     "layer_settings": c.get("params", ""), "settings": json.dumps(c["pr"], ensure_ascii=False)})
     prose = re.sub(r"<[^>]*>", " ", md)
     urls = [balanced(u) for u in re.findall(r"https?://[^\s\"'<>\]`]+", body)]
@@ -889,8 +893,7 @@ def veda_story(path, root, ds, with_text, cache=None, nb_repo=None, known_ids=fr
             if key not in seen:
                 seen[key] = {"story_id": sid, "source": "VEDA Dashboard", "kind": "Map data", "url": "",
                              "as_written": f"datasetId={c['dataset_id']} layerId={c['layer_id']}",
-                             "dataset_id": c["dataset_id"], "stac_url": c["stac_url"],
-                             "veda_collection_id": c["veda_collection_id"], "veda_stac_url": c["stac_url"].rsplit("/collections/", 1)[0] if c["stac_url"] else "",
+                             "dataset_id": c["dataset_id"], "stac_url": c["stac_url"], "collection_id": c["collection_id"],
                              "raster_url": c["raster_url"], "used_by": []}
                 access.append(seen[key])
             seen[key]["used_by"].append(c["component_id"])
@@ -913,26 +916,20 @@ def veda_story(path, root, ds, with_text, cache=None, nb_repo=None, known_ids=fr
     other = [v for t in tax if isinstance(t, dict) and t.get("name") != "Topics" for v in t.get("values") or []]
     used = list(dict.fromkeys(v["dataset_in_map"] for v in views if v["dataset_in_map"]))
     refs = references(sid, md)
-    para = ""
-    if with_text:
-        for block in re.split(r"\n\s*\n", md):
-            c = clean(block)
-            if len(c) > 120 and not block.lstrip().startswith(("#", "<", "|")): para = c; break
     row = {"source": "VEDA Dashboard", "story_id": sid, "title": str(fm.get("name", "")), "subtitle": str(fm.get("description", "")),
-           "story_type": "Earth", "theme": lines(topics), "tags": lines(other), "story_date": str(fm.get("pubDate", "")),
+           "theme": lines(topics), "tags": lines(other),
            "story_url": f"{VEDA_SITE}/stories/{sid}", "papers_in_story": lines(u for u in urls if host_is(u, PAPER_HOSTS)),
-           "reference_count": str(len(refs)), "collection_ids": lines(used), "ids_not_in_catalog": lines(d for d in used if d not in ds),
-           "stac_url": lines(v["stac_url"] for v in views), "veda_collection_ids": lines(v["veda_collection_id"] for v in views),
-           "veda_stac_url": lines(v["veda_stac_url"] for v in views), "raster_url": lines(v["raster_url"] for v in views),
+           "reference_count": str(len(refs)),
+           **dict(zip(("stac_url", "collection_ids"), pair_cols(pairs_of(views)))), "raster_url": lines(v["raster_url"] for v in views),
            "images": lines(i["image_url"] for i in imgs if i["role"] == "In story"),
            "videos": lines(u.replace("&amp;", "&") for u in urls if re.search(r"youtube|youtu\.be|vimeo|\.mp4|\.webm", u)),
            "notebooks": lines(u for u in urls if re.search(r"/notebooks?/|\.ipynb|colab", u)),
-           "sections": lines(h for _, _, h in heads if h), "narration": para, "map_views": str(len(views)),
+           "sections": lines(h for _, _, h in heads if h), "map_views": str(len(views)),
            "word_count": str(len(clean(re.sub(r"<[^>]+>", " ", re.sub(r"\{[^{}]*\}", " ", md))).split())), "notes": ""}
     return row, views, imgs, refs, out, access
 
 
-LEVELS = {1: "1 Simple", 2: "2 Interactive maps", 3: "3 Maps + other tools"}   # defined in the docstring above
+LEVELS = {1: "Simple", 2: "Interactive maps", 3: "Maps + other tools"}   # defined in the docstring above
 VIDEO = re.compile(r"youtube\.com|youtu\.be|vimeo\.com", re.I)
 
 
@@ -949,7 +946,6 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--cache", type=Path, default=HERE / ".cache")
     ap.add_argument("--out", type=Path, default=HERE / "data")
-    ap.add_argument("--with-text", action="store_true", help="fill `narration` with each story's opening paragraph")
     a = ap.parse_args()
     cat = load_catalog(clone(a.cache, "eodashboard-catalog")); load_published(a.cache)
     nb_repo = clone(a.cache, "eodashboard-notebooks"); load_notebook_pages(a.cache)
@@ -959,10 +955,10 @@ def main():
     files = sorted(p for p in clone(a.cache, "eodashboard-narratives").glob("*.md") if p.stem != "README")
     stories, views, images, refs, comps, access = [], [], [], [], [], []
     for p in files:
-        r, v, i, f, c, d = parse(p, cat, a.with_text, a.cache, nb_repo, known_ids)
+        r, v, i, f, c, d = parse(p, cat, a.cache, nb_repo, known_ids)
         stories.append(r); views += v; images += i; refs += f; comps += c; access += d
     for p in sorted((veda_root / "stories").glob("*.mdx")):
-        r, v, i, f, c, d = veda_story(p, veda_root, ds, a.with_text, a.cache, nb_repo, known_ids)
+        r, v, i, f, c, d = veda_story(p, veda_root, ds, a.cache, nb_repo, known_ids)
         stories.append({k: r.get(k, "") for k in stories[0]}); views += v; images += i; refs += f; comps += c; access += d
     ids = [s["story_id"] for s in stories]
     clash = sorted({x for x in ids if ids.count(x) > 1})
@@ -973,10 +969,12 @@ def main():
     for n, s in enumerate(stories, 1): s["sn"] = str(n)
     by_comp = {}
     for c in comps: by_comp.setdefault(c["story_id"], []).append(c)
-    for i, s in enumerate(stories):              # the level goes right after story_type
+    # notebooks and explore_links were needed only to build data_access, which holds them in full
+    INTERNAL = {"complexity", "notebooks", "explore_links"}
+    for i, s in enumerate(stories):              # the level goes right after subtitle
         level = complexity(by_comp.get(s["story_id"], [])) if s["story_id"] in ids else ""
-        keys = [k for k in s if k != "complexity"]
-        at = keys.index("story_type") + 1
+        keys = [k for k in s if k not in INTERNAL]
+        at = keys.index("subtitle") + 1
         stories[i] = {k: (level if k == "complexity" else s[k]) for k in keys[:at] + ["complexity"] + keys[at:]}
     # DOIs for plain-text references, checked one by one and saved in doi_matches.json. A saved result is used
     # only while the reference still reads exactly the same, so a changed story never keeps an old match.
@@ -987,24 +985,44 @@ def main():
         ok = m and m.get("as_written") == r["as_written"]
         r["matched_doi"] = m["doi"] if ok else ""
         r["match"] = m["match"] if ok else ""
-        r["match_note"] = " ".join(x for x in (m.get("evidence", ""), m.get("note", "")) if x) if ok else ""
-    # Each story's DOIs: those the story writes, then checked matches for its plain-text references, marked (matched)
+        r["match_note"] = " ".join(x for x in (m.get("evidence", ""), m.get("note", ""), m.get("rechecked", "")) if x) if ok else ""
+    # Each story's DOIs: those the story writes, then checked matches for its plain-text references (which ones were
+    # matched, and how, stays in the References tab: matched_doi, match, match_note)
     by_story = {}
     for r in refs:
         got = by_story.setdefault(r["story_id"], {})
         for d in r["doi_in_story"].split("\n"):
             if d: got.setdefault(d.lower(), d)
-        if r["matched_doi"]: got.setdefault(r["matched_doi"].lower(), r["matched_doi"] + " (matched)")
-    for s in stories:
-        if s["source"] != "U.S. GHG Center": s["dois"] = lines(by_story.get(s["story_id"], {}).values())
+        if r["matched_doi"]: got.setdefault(r["matched_doi"].lower(), r["matched_doi"])
+    # One papers column: each paper once, as a doi.org link when its DOI is known, else the story's own link.
+    # First the paper links in the story text, then the DOIs of its references.
+    for i, s in enumerate(stories):
+        known = by_story.get(s["story_id"], {})
+        seen, out = set(), []
+        for u in (x for x in s.get("papers_in_story", "").split("\n") if x):
+            m = DOI.search(u)
+            if m:   # a link cut short at "<" in an old-style DOI is the same paper as the full DOI the references give
+                d = next((k for k in known if k.startswith(m[0].lower())), m[0].lower())
+                if d not in seen: seen.add(d); out.append("https://doi.org/" + known.get(d, m[0]))
+            elif u not in seen: seen.add(u); out.append(u)
+        for d, shown in known.items():
+            if d not in seen: seen.add(d); out.append("https://doi.org/" + shown)
+        stories[i] = {("papers" if k == "papers_in_story" else k): ("\n".join(out) if k == "papers_in_story" else v)
+                      for k, v in s.items() if k != "dois"}
     a.out.mkdir(parents=True, exist_ok=True)
     n = {}
     for d in access:                               # numbered within each story, in the order found
         n[d["story_id"]] = n.get(d["story_id"], 0) + 1
         d["access_id"] = f"{d['story_id']}-data-{n[d['story_id']]}"
-    acols = ["access_id", "story_id", "source", "kind", "as_written", "url", "dataset_id", "collection_id", "veda_collection_id",
-             "stac_url", "veda_stac_url", "raster_url", "notebook_title", "notebook_file", "servers_in_notebook", "collections_in_notebook", "used_by"]
+    acols = ["access_id", "story_id", "kind", "as_written", "url", "dataset_id", "stac_url", "collection_id", "raster_url", "notebook_file", "servers_in_notebook", "collections_in_notebook", "used_by"]
     access = [{k: d.get(k, "") for k in acols} for d in access]
+    # Used above to build the tables, but copies in them: a component's map settings are its Map views rows
+    # (joined by view_id), its order and a view's step are the numbers in their IDs, and source is the story's.
+    # Logos (the same agency logos on many stories) are left out; the other images keep their IDs.
+    comps = [{k: v for k, v in c.items() if k not in ("source", "order", "dataset_id", "layer_id", "date", "compare_date", "lon", "lat",
+              "zoom", "stac_url", "collection_id", "raster_url")} for c in comps]
+    views = [{k: x for k, x in v.items() if k != "step"} for v in views]
+    images = [i for i in images if i["role"] != "Logo"]
     order = {"stories": ["sn"], "views": ["view_id"], "images": ["image_id"], "references": ["reference_id"],
              "components": ["component_id"], "data_access": ["access_id"]}
     for name, rows in (("stories", stories), ("views", views), ("images", images), ("references", refs),
