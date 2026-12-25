@@ -264,7 +264,7 @@
   ],
   "known_problems": [
    {
-    "problem": "The story can be written. Its only paper in the Papers column, 10.1029/2024GL111964 (reference 13), is about tropical cyclones in the North Pacific and Atlantic in 2023, but the story cites it for Cyclone Freddy in the South Indian Ocean. It may be the wrong paper: don’t use it as the source for Cyclone Freddy.",
+    "problem": "The story can be written. Its only paper in the Papers column, 10.1029/2024GL111964 (the story’s citation [13], row ElNinoPart4-cite-12 in the References tab), is about tropical cyclones in the North Pacific and Atlantic in 2023, but the story cites it for Cyclone Freddy in the South Indian Ocean. It may be the wrong paper: don’t use it as the source for Cyclone Freddy.",
     "contact": "ESA (eodashboard.org)"
    }
   ]

@@ -29,6 +29,7 @@ h1{font:600 30px/1.05 "Source Serif 4",Georgia,serif;margin:0}
 .tools{background:var(--panel);padding:10px 16px}
 .tools input{flex:1 1 200px;max-width:380px;font-size:16px}
 .tools span{color:var(--soft);font-size:14px}
+.grp{display:flex;align-items:center;gap:6px}.tools .grp>span{color:var(--ink,inherit);font-weight:600}
 body.editing .tools{background:var(--edit)}
 .seg{display:flex}.seg button{border-radius:0;margin-left:-1px}.seg button:first-child{border-radius:4px 0 0 4px;margin-left:0}.seg button:last-child{border-radius:0 4px 4px 0}
 .seg [aria-pressed=true]{background:var(--slate);border-color:var(--slate);color:var(--on);position:relative}
@@ -45,7 +46,8 @@ body.editing .tools{background:var(--edit)}
 <div class="tabs" role="tablist"><button role="tab" id="t-stories">Stories</button><button role="tab" id="t-views">Map views</button><button role="tab" id="t-images">Images</button><button role="tab" id="t-references">References</button><button role="tab" id="t-components">Components</button><button role="tab" id="t-data_access">Data access</button></div></header>
 <div class="tools"><input id="q" type="search" placeholder="Search this table" aria-label="Search this table">
 <select id="src" aria-label="Source"></select>
-<div class="seg" id="refs" role="group" aria-label="Show stories by references"><button data-r="" aria-pressed="true">All</button><button data-r="doi" aria-pressed="false">With a DOI</button><button data-r="nodoi" aria-pressed="false">References, no DOI</button><button data-r="none" aria-pressed="false">No references</button></div>
+<div class="grp"><span id="dataf-l">Data</span><div class="seg" id="dataf" role="group" aria-labelledby="dataf-l"><button data-v="" aria-pressed="true">All</button><button data-v="stac" aria-pressed="false">STAC data</button><button data-v="other" aria-pressed="false">Other data</button><button data-v="none" aria-pressed="false">No data</button></div></div>
+<div class="grp"><span id="papf-l">Papers</span><div class="seg" id="papf" role="group" aria-labelledby="papf-l"><button data-v="" aria-pressed="true">All</button><button data-v="doi" aria-pressed="false">With a DOI</button><button data-v="nodoi" aria-pressed="false">No DOI</button><button data-v="none" aria-pressed="false">None</button></div></div>
 <div class="seg" id="doif" role="group" aria-label="Show references by DOI" hidden><button data-d="" aria-pressed="true">All</button><button data-d="story" aria-pressed="false">DOI in story</button><button data-d="matched" aria-pressed="false">Matched DOI</button><button data-d="none" aria-pressed="false">No DOI</button></div>
 <select id="lvl" aria-label="Complexity"></select>
 <button id="chip" hidden></button><button id="csv" hidden>Download CSV</button><button id="json" hidden>Download nested JSON</button><span id="count"></span></div>
@@ -100,7 +102,7 @@ const known=id=>KP(id).map(k=>`${k.problem}\nContact: ${k.contact}`).join('\n\n'
 const pic=u=>!/^https?:\/\//.test(u)?'':!(sprite&&u in thumbs)?`<img class="th" loading="lazy" referrerpolicy="no-referrer" alt="" src="${E(u)}" onerror="this.remove()">`:`<span class="th" role="img" aria-label="Preview" style="background-size:1440px auto;background-position:${-(thumbs[u]%20)*72}px ${-Math.floor(thumbs[u]/20)*48}px"></span>`;
 function cell(t,f,r,k){const v=String(r[f]??'');
  if(f==='thumb')return pic(r.image_url);
- if(f==='papers'&&v.trim())return v.split('\n').filter(Boolean).map(l=>{const m=l.match(/^https:\/\/doi\.org\/(.+?)( \(matched\))?$/);return m?`<a href="https://doi.org/${E(m[1])}" target="_blank" rel="noopener" title="Opens at doi.org">${E(m[1])}</a>${m[2]?'<span class="none"> (matched)</span>':''}`:`<a href="${E(l)}" target="_blank" rel="noopener" title="${E(l)}">${E(l.replace(/^https?:\/\/(www\.)?/,''))}</a>`}).join('');
+ if(f==='papers'&&v.trim())return v.split('\n').filter(Boolean).map(l=>{const m=l.match(/^https:\/\/doi\.org\/(.+)$/);return m?`<a href="https://doi.org/${E(m[1])}" target="_blank" rel="noopener" title="Opens at doi.org">${E(m[1])}</a>`:`<a href="${E(l)}" target="_blank" rel="noopener" title="${E(l)}">${E(l.replace(/^https?:\/\/(www\.)?/,''))}</a>`}).join('');
  if(f==='papers'&&!v.trim()){const n=+r.reference_count||0;
   if(r.reference_count==='0')return '<span class="none">No reference given in the story</span>';
   if(n)return `<span class="none">No paper link or DOI; the story has ${n} reference${n>1?'s':''}</span>`}
@@ -111,18 +113,35 @@ function cell(t,f,r,k){const v=String(r[f]??'');
  const ls=v.split('\n');let h=f==='images'?ls.map(pic).join(''):'';
  if(t==='stories'&&f==='images'){const n=cnt.images[r.story_id]||0;if(n)h=`<button class="more" data-to="images" data-s="${E(r.story_id)}">${n} image${n>1?'s':''}</button>\n`+h}
  return h+ls.map(x=>/^https?:\/\/\S+$/.test(x)?`<a href="${E(x)}" target="_blank" rel="noopener" title="${E(x)}">${E(x.replace(/^https?:\/\/(www\.)?/,''))}</a>`:E(x)).join('\n').replace(/<\/a>\n/g,'</a>')}
-let cnt={views:{},images:{},references:{},components:{},data_access:{}},shown=[],refs='',doif='';
+let cnt={views:{},images:{},references:{},components:{},data_access:{}},shown=[],dataf='',papf='',doif='',DA=new Set();
 const LEVELS=['Simple','Interactive maps','Maps + other tools'],fitl=r=>!$('lvl').value||!!r&&(r.complexity||'none')===$('lvl').value;
 const dgroup=r=>r.doi_in_story?'story':r.matched_doi?'matched':'none';
-const group=r=>r.reference_count==='0'?'none':/(^|\n)https:\/\/doi\.org\//.test(r.papers||'')?'doi':+r.reference_count>0?'nodoi':'',fits=r=>!refs||!!r&&group(r)===refs;
+// Data: STAC data (a STAC collection or a raster address), Other data (data rows in Data access: chart files, data links,
+// map services, notebooks, data panels, data sources with an address), or No data. Papers: With a DOI (a doi.org link in
+// Papers), No DOI (references or paper links, none with a DOI), or None (no references). Both are worked out from the
+// columns as they stand, edits included, so no column holds them.
+const DATA_KINDS=new Set(['Chart data','Map data','Map service','Data link','Notebook','Data panel']);
+const dgrp=r=>[r.stac_url,r.collection_ids,r.raster_url].some(v=>(v||'').trim())?'stac':DA.has(r.story_id)?'other':'none';
+const pgrp=r=>/(^|\n)https:\/\/doi\.org\//.test(r.papers||'')?'doi':(+r.reference_count>0||(r.papers||'').trim())?'nodoi':r.reference_count==='0'?'none':'';
+const fitd=r=>!dataf||!!r&&dgrp(r)===dataf,fitp=r=>!papf||!!r&&pgrp(r)===papf;
+const groupsNow=()=>{DA=new Set(rows('data_access').filter(x=>DATA_KINDS.has(x.r.kind)||(x.r.kind==='Data source'&&(x.r.url||'').trim())).map(x=>x.r.story_id))};
+// Each button counts the stories that match it and every other choice: source, level, the other filter, and the search on the Stories tab.
+// Also run after each cell edit, so an edited story is counted in its new group at once.
+function counts(){const SR=rows('stories'),src=$('src').value,q=$('q').value.trim().toLowerCase();
+ const base=SR.filter(x=>(!src||x.r.source===src)&&fitl(x.r)&&(tab!=='stories'||!q||Object.values(x.r).join('\n').toLowerCase().includes(q)));
+ const tally=(set,g)=>{const N={'':set.length};for(const x of set){const k=g(x.r);if(k)N[k]=(N[k]||0)+1}return N};
+ const ND=tally(base.filter(x=>fitp(x.r)),dgrp),NP=tally(base.filter(x=>fitd(x.r)),pgrp);
+ for(const b of $('dataf').children){b.setAttribute('aria-pressed',b.dataset.v===dataf);b.textContent=`${{'':'All',stac:'STAC data',other:'Other data',none:'No data'}[b.dataset.v]} (${ND[b.dataset.v]||0})`}
+ for(const b of $('papf').children){b.setAttribute('aria-pressed',b.dataset.v===papf);b.textContent=`${{'':'All',doi:'With a DOI',nodoi:'No DOI',none:'None'}[b.dataset.v]} (${NP[b.dataset.v]||0})`}}
 const cols=()=>COLS[tab];
 function td(x,c,i){const[f]=c,ok=!LOCK.has(f)&&(f!==KEY[tab]||(x.added&&!saved[tab][x.k])),ch=x.d?.fields&&f in x.d.fields;
  return `<td data-f="${f}" class="${i===PIN()?'pin ':''}${ok?'ok':'no'}${ch?' ch':''}"${editing&&ok?' tabindex="0"':''}><div class="c">${cell(tab,f,x.r,x.k)}</div>${editing&&i===PIN()?`<button class="more" data-del>${x.d?.deleted?'Keep row':'Delete row'}</button>`:''}</td>`}
 const PIN=()=>tab==='stories'?1:0;
 function draw(){
  cnt={views:{},images:{},references:{},components:{},data_access:{}};for(const t of['views','images','references','components','data_access'])for(const x of rows(t))cnt[t][x.r.story_id]=(cnt[t][x.r.story_id]||0)+1;
+ groupsNow();
  const q=$('q').value.trim().toLowerCase(),src=$('src').value,C=cols(),all=rows(tab),SR=rows('stories'),S=Object.fromEntries(SR.map(x=>[x.r.story_id,x.r.source])),ST=Object.fromEntries(SR.map(x=>[x.r.story_id,x.r]));
- shown=all.filter(x=>(!only||x.r.story_id===only||x.d?.added)&&(!src||(tab==='stories'?x.r.source:S[x.r.story_id])===src||x.d?.added)&&(fits(ST[x.r.story_id])||x.d?.added)&&(fitl(ST[x.r.story_id])||x.d?.added)&&(tab!=='references'||!doif||dgroup(x.r)===doif||x.d?.added)&&(!q||Object.values(x.r).join('\n').toLowerCase().includes(q)));
+ shown=all.filter(x=>(!only||x.r.story_id===only||x.d?.added)&&(!src||(tab==='stories'?x.r.source:S[x.r.story_id])===src||x.d?.added)&&(fitd(ST[x.r.story_id])&&fitp(ST[x.r.story_id])||x.d?.added)&&(fitl(ST[x.r.story_id])||x.d?.added)&&(tab!=='references'||!doif||dgroup(x.r)===doif||x.d?.added)&&(!q||Object.values(x.r).join('\n').toLowerCase().includes(q)));
  $('tb').querySelector('colgroup').innerHTML=C.map(c=>`<col style="width:${c[2]}px">`).join('');
  $('tb').style.width=C.reduce((n,c)=>n+c[2],0)+'px';
  $('tb').tHead.innerHTML='<tr>'+C.map((c,i)=>`<th scope="col" class="${i===PIN()?'pin':''}">${c[1]}${c[3]?`<small>${c[3]}</small>`:''}</th>`).join('')+'</tr>';
@@ -132,8 +151,7 @@ function draw(){
  for(const t of TABS)$('t-'+t).setAttribute('aria-selected',t===tab);
  $('doif').hidden=tab!=='references';if(tab==='references'){const RR=rows('references'),D={'':RR.length};for(const x of RR){const g=dgroup(x.r);D[g]=(D[g]||0)+1}
   for(const b of $('doif').children){b.setAttribute('aria-pressed',b.dataset.d===doif);b.textContent=`${{'':'All',story:'DOI in story',matched:'Matched DOI',none:'No DOI'}[b.dataset.d]} (${D[b.dataset.d]||0})`}}
- const N={'':SR.length};for(const x of SR){const g=group(x.r);if(g)N[g]=(N[g]||0)+1}
- for(const b of $('refs').children){b.setAttribute('aria-pressed',b.dataset.r===refs);b.textContent=`${{'':'All',doi:'With a DOI',nodoi:'References, no DOI',none:'No references'}[b.dataset.r]} (${N[b.dataset.r]||0})`}
+ counts();
  const L={},lv=$('lvl').value;for(const x of SR){const g=x.r.complexity||'none';L[g]=(L[g]||0)+1}
  $('lvl').innerHTML=`<option value="">All levels (${SR.length})</option>`+LEVELS.map(v=>`<option value="${v}">${v} (${L[v]||0})</option>`).join('')+(L.none?`<option value="none">No level (${L.none})</option>`:'');$('lvl').value=lv;
  $('chip').hidden=!only;$('chip').textContent=`Only ${only} ✕`;$('chip').setAttribute('aria-label',`Stop showing only ${only}`)}
@@ -144,7 +162,7 @@ function set(k,f,v){const b=base[tab].find(r=>r[KEY[tab]]===k),old=(saved[tab][k
  if(!d.added&&!d.deleted&&!Object.keys(d.fields).length)delete draft[tab][k];keep();tell()}
 function open(cellEl){if(cellEl.querySelector('textarea'))return;const k=cellEl.parentNode.dataset.k,f=cellEl.dataset.f,x=shown.find(x=>x.k===k);if(!x||x.d?.deleted)return;
  const a=document.createElement('textarea');a.value=x.r[f]??'';a.setAttribute('aria-label',COLS[tab].find(c=>c[0]===f)[1]);cellEl.replaceChildren(a);a.focus();
- let done=0;const end=(keepIt,focus)=>{if(done)return;done=1;if(keepIt)set(k,f,a.value);const y=rows(tab).find(y=>y.k===k),C=cols(),i=C.findIndex(c=>c[0]===f);if(!y||!cellEl.isConnected)return;shown[shown.findIndex(s=>s.k===k)]=y;const t=document.createElement('template');t.innerHTML=td(y,C[i],i);const n=t.content.firstChild;cellEl.replaceWith(n);if(focus)n.focus()};
+ let done=0;const end=(keepIt,focus)=>{if(done)return;done=1;if(keepIt){set(k,f,a.value);groupsNow();counts()}const y=rows(tab).find(y=>y.k===k),C=cols(),i=C.findIndex(c=>c[0]===f);if(!y||!cellEl.isConnected)return;shown[shown.findIndex(s=>s.k===k)]=y;const t=document.createElement('template');t.innerHTML=td(y,C[i],i);const n=t.content.firstChild;cellEl.replaceWith(n);if(focus)n.focus()};
  a.oninput=()=>set(k,f,a.value);a.onblur=()=>end(1);
  a.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();set(k,f,x.r[f]??'');end(0,1)}else if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();end(1,1)}}}
 $('tb').addEventListener('click',e=>{const m=e.target.closest('[data-to]');if(m){only=m.dataset.s;go(m.dataset.to);return}
@@ -160,7 +178,8 @@ $('chip').onclick=()=>{only='';draw()};$('q').oninput=$('src').onchange=$('lvl')
 $('edit').onclick=()=>mode(true);
 $('cancel').onclick=()=>{const n=size();if(n&&$('cancel').dataset.sure!=='1'){$('cancel').dataset.sure='1';$('cancel').textContent='Discard changes?';setTimeout(()=>{$('cancel').dataset.sure='';$('cancel').textContent='Cancel'},4000);return}$('cancel').dataset.sure='';$('cancel').textContent='Cancel';draft=blank();mode(false);keep()};
 $('doif').onclick=e=>{const b=e.target.closest('button');if(b){doif=b.dataset.d;draw()}};
-$('refs').onclick=e=>{const b=e.target.closest('button');if(b){refs=b.dataset.r;draw()}};
+$('dataf').onclick=e=>{const b=e.target.closest('button');if(b){dataf=b.dataset.v;draw()}};
+$('papf').onclick=e=>{const b=e.target.closest('button');if(b){papf=b.dataset.v;draw()}};
 $('add').onclick=()=>{const k='new-'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),f={[KEY[tab]]:k};if(tab==='stories')Object.assign(f,{source:'Added by hand'});else if(only)f.story_id=only;
  $('q').value='';draft[tab][k]={added:true,fields:f};keep();tell();draw();const r=$('tb').tBodies[0].lastElementChild;r?.scrollIntoView({block:'center'});r?.querySelector('td.ok')?.focus()};
 $('save').onclick=async()=>{if(!db||busy)return;busy=true;$('save').disabled=$('cancel').disabled=$('add').disabled=true;let n=0,fail='';
