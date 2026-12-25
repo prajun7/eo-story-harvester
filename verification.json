@@ -1,22 +1,12 @@
 {
  "ghg-vulcan-ffco2": {
-  "status": "Needs fix",
+  "status": "1 known problem",
   "checked": "2026-12-22",
   "findings": [
    {
-    "level": "fix",
-    "field": "notes",
-    "text": "The note says v4.0 covers 2011-2021. The STAC API has 12 yearly items, 2010-2021, and the GHG Center page says 2010-2021. Only the collection's extent field says 2011."
-   },
-   {
     "level": "check",
     "field": "raster_url",
-    "text": "The address is right, but on 2026-12-22 the GHG raster API answered 500 Internal Server Error for every Vulcan v4 layer (13 layers; years 2010, 2020 and 2021 tried), while ODIAC drew fine on the same service. This looks like a fault at the GHG Center; try again later."
-   },
-   {
-    "level": "info",
-    "field": "notes",
-    "text": "The GHG Center says values shown before May 2025 were off by a factor of 44/12 and have since been corrected."
+    "text": "The address is right, but the GHG raster API answers 500 Internal Server Error for Vulcan v4 (every layer on 2026-12-22; on 2026-12-23 also its info and statistics requests), while ODIAC draws fine on the same service."
    },
    {
     "level": "info",
@@ -30,11 +20,6 @@
    },
    {
     "level": "ok",
-    "field": "licenses",
-    "text": "CC-BY-NC-4.0 matches the STAC record."
-   },
-   {
-    "level": "ok",
     "field": "papers",
     "text": "DOI 10.1029/2020JD032974 is Gurney et al. 2020, JGR Atmospheres. It is the paper the GHG Center lists as the key publication for this dataset. No v4.0 paper exists yet; the GHG Center says an ORNL DAAC data citation is coming."
    },
@@ -42,11 +27,22 @@
     "level": "ok",
     "field": "checked",
     "text": "Checked on 2026-12-22: 1 of 2 outside links open; 1 more is confirmed through doi.org or the Internet Archive (papers and STAC addresses; the raster address has its own line)."
+   },
+   {
+    "level": "ok",
+    "field": "known problems",
+    "text": "Rechecked on 2026-12-24: the problem found earlier still holds (links and images opened again, in Chrome too; servers, STAC records and DOIs asked again; story and catalog files read again at their latest version)."
+   }
+  ],
+  "known_problems": [
+   {
+    "problem": "The story can be written. The Vulcan CO₂ emissions map won’t show right now: the GHG Center’s map server fails for this dataset. STAC URL, Collection IDs and Raster URL are correct; nothing in the table needs changing. A story that uses this map will show an empty map until the GHG Center fixes it.",
+    "contact": "U.S. GHG Center (NASA)"
    }
   ]
  },
  "ghg-odiac-ffco2": {
-  "status": "OK",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -58,11 +54,6 @@
     "level": "ok",
     "field": "collection_ids",
     "text": "odiac-ffco2-monthgrid-v2025 exists; title matches; monthly items, 2000-2024."
-   },
-   {
-    "level": "ok",
-    "field": "licenses",
-    "text": "CC-BY-4.0 matches the STAC record."
    },
    {
     "level": "ok",
@@ -79,10 +70,11 @@
     "field": "checked",
     "text": "Checked on 2026-12-22: 2 of 2 outside links open (papers and STAC addresses; the raster address has its own line)."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "ghg-black-marble": {
-  "status": "OK",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -105,17 +97,13 @@
     "field": "checked",
     "text": "Checked on 2026-12-22: 2 of 2 outside links open (papers and STAC addresses; the raster address has its own line)."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "ghg-omi-no2": {
-  "status": "OK",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
-   {
-    "level": "info",
-    "field": "notes",
-    "text": "The data is yearly; the note could say \"2005 to 2022, yearly\"."
-   },
    {
     "level": "ok",
     "field": "papers",
@@ -131,10 +119,11 @@
     "field": "checked",
     "text": "Checked on 2026-12-22: 2 of 2 outside links open (papers and STAC addresses; the raster address has its own line)."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "ElNinoPart4": {
-  "status": "Needs fix",
+  "status": "1 known problem",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -163,9 +152,9 @@
     "text": "The only paper, 10.1029/2024GL111964 (Chen et al. 2024, GRL), is about tropical cyclone activity in the North Pacific and Atlantic in 2023. The story cites it for Cyclone Freddy, a South Indian Ocean storm. Check whether it is the right citation."
    },
    {
-    "level": "check",
+    "level": "source",
     "field": "images",
-    "text": "Image did not load in Chrome: the server did not answer within 45 seconds; this may be a network problem on our side. https://eoimages.gsfc.nasa.gov/images/imagerecords/151000/151065/tcfreddy_vir_2023067.jpg"
+    "text": "The image does not load: eoimages.gsfc.nasa.gov did not answer on 2026-12-22 or 2026-12-23, and NASA's Earth Observatory pages now redirect to science.nasa.gov, so the old image addresses look retired. Image: https://eoimages.gsfc.nasa.gov/images/imagerecords/151000/151065/tcfreddy_vir_2023067.jpg"
    },
    {
     "level": "check",
@@ -261,11 +250,27 @@
     "level": "ok",
     "field": "checked",
     "text": "Checked on 2026-12-22: 2 collection IDs (2 in the catalog, 2 of 2 STAC addresses open, 2 catalog records list this story); 11 map steps compared with STAC time ranges and their captions; 24 of 29 outside links open; 3 more are confirmed through doi.org or the Internet Archive; 2 need opening by hand. Page: 3 of 4 map data layers loaded tiles, 7 of 11 images loaded, 26 outside links."
+   },
+   {
+    "level": "ok",
+    "field": "known problems",
+    "text": "Rechecked on 2026-12-24: all 6 problems found earlier still hold (links and images opened again, in Chrome too; servers, STAC records and DOIs asked again; story and catalog files read again at their latest version). 1 of them affect the data, maps or papers the table gives and are listed as known problems; the other 5 (reading links in the story text, images on other sites, unused names in its list of data, caption wording, background maps, data the table already gives from another working source, and the like) are kept here in the findings only."
+   },
+   {
+    "level": "source",
+    "field": "links",
+    "text": "Step 1's caption says 26 October 2023, but its map shows 2023-09-26."
+   }
+  ],
+  "known_problems": [
+   {
+    "problem": "The story can be written. Its only paper in the Papers column, 10.1029/2024GL111964 (reference 13), is about tropical cyclones in the North Pacific and Atlantic in 2023, but the story cites it for Cyclone Freddy in the South Indian Ocean. It may be the wrong paper: don’t use it as the source for Cyclone Freddy.",
+    "contact": "ESA (eodashboard.org)"
    }
   ]
  },
  "IND-MangroveMonitoring": {
-  "status": "OK",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -288,10 +293,11 @@
     "field": "checked",
     "text": "Checked on 2026-12-22: 0 collection IDs (0 in the catalog, 0 of 0 STAC addresses open, 0 catalog records list this story); 6 map steps compared with STAC time ranges and their captions; 7 of 9 outside links open; 2 more are confirmed through doi.org or the Internet Archive. Page: 2 of 2 map data layers loaded tiles, 18 of 18 images loaded, 8 outside links."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "Phil-ForestMonitoringLband": {
-  "status": "OK",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -319,10 +325,11 @@
     "field": "checked",
     "text": "Checked on 2026-12-22: 0 collection IDs (0 in the catalog, 0 of 0 STAC addresses open, 0 catalog records list this story); 4 map steps compared with STAC time ranges and their captions; 20 of 23 outside links open; 3 more are confirmed through doi.org or the Internet Archive. Page: 1 of 1 map data layers loaded tiles, 11 of 11 images loaded, 22 outside links."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "Thai-RiceYeildModeling": {
-  "status": "Needs a look",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -349,11 +356,22 @@
     "level": "ok",
     "field": "checked",
     "text": "Checked on 2026-12-22: 0 collection IDs (0 in the catalog, 0 of 0 STAC addresses open, 0 catalog records list this story); 6 map steps compared with STAC time ranges and their captions; 9 of 10 outside links open; 1 more is confirmed through doi.org or the Internet Archive. Page: 1 of 1 map data layers loaded tiles, 10 of 10 images loaded, 9 outside links."
+   },
+   {
+    "level": "check",
+    "field": "views step 6",
+    "text": "The step caption names 2025-08-21 (\"Harvesting Stage (21 Aug 2025)\"), but its map shows 2025-09-26, five weeks later; check with the authors. Found on the recheck of 2026-12-24."
+   },
+   {
+    "level": "ok",
+    "field": "known problems",
+    "text": "Rechecked on 2026-12-24: all 3 problems found earlier still hold (links and images opened again, in Chrome too; servers, STAC records and DOIs asked again; story and catalog files read again at their latest version). None of them affects the data, maps or papers the table gives (reading links in the story text, images on other sites, unused names in its list of data, caption wording, background maps, data the table already gives from another working source, and the like), so they are kept here in the findings only."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "VTN-UrbanExpansion": {
-  "status": "Needs fix",
+  "status": "1 known problem",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -380,11 +398,22 @@
     "level": "ok",
     "field": "checked",
     "text": "Checked on 2026-12-22: 0 collection IDs (0 in the catalog, 0 of 0 STAC addresses open, 0 catalog records list this story); 4 map steps compared with STAC time ranges and their captions; 16 of 19 outside links open; 2 more are confirmed through doi.org or the Internet Archive; 1 is broken. Page: 1 of 1 map data layers loaded tiles, 12 of 12 images loaded, 18 outside links."
+   },
+   {
+    "level": "ok",
+    "field": "known problems",
+    "text": "Rechecked on 2026-12-24: the problem found earlier still holds (links and images opened again, in Chrome too; servers, STAC records and DOIs asked again; story and catalog files read again at their latest version)."
+   }
+  ],
+  "known_problems": [
+   {
+    "problem": "The story can be written. Reference 5 (Hung et al. 2025) has a wrong DOI: 10.15625/vap.2025.0196 doesn’t open, and no paper with this DOI was found. Don’t cite this DOI from the Papers column; check the paper before citing it.",
+    "contact": "ESA (eodashboard.org)"
    }
   ]
  },
  "air-pollution-us-india-china": {
-  "status": "Needs fix",
+  "status": "1 known problem",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -406,11 +435,27 @@
     "level": "ok",
     "field": "checked",
     "text": "Checked on 2026-12-22: 3 collection IDs (3 in the catalog, 3 of 3 STAC addresses open, 0 catalog records list this story); 3 map steps compared with STAC time ranges and their captions; 10 of 11 outside links open; 1 more is confirmed through doi.org or the Internet Archive. Page: 1 of 1 map data layers loaded tiles, 8 of 8 images loaded, 5 outside links."
+   },
+   {
+    "level": "info",
+    "field": "dataset papers",
+    "text": "The story gives no paper with a DOI, so the 1 paper(s) its data sources list for its datasets were added as references (kind Dataset paper). 1 of them carry a DOI, checked on 2026-12-24: registered at doi.org, for the same work as the citation."
+   },
+   {
+    "level": "ok",
+    "field": "known problems",
+    "text": "Rechecked on 2026-12-24: the problem found earlier still holds (links and images opened again, in Chrome too; servers, STAC records and DOIs asked again; story and catalog files read again at their latest version)."
+   }
+  ],
+  "known_problems": [
+   {
+    "problem": "The story can be written. The notebook in the Data access tab (air-pollution-us-india-china-data-6) uses old VEDA servers that no longer exist, so its code fails as written. The data it uses is still on VEDA: use the STAC URL, Collection IDs and Raster URL columns, which point to VEDA’s current servers.",
+    "contact": "ESA (eodashboard.org)"
    }
   ]
  },
  "airports": {
-  "status": "Needs fix",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -437,11 +482,17 @@
     "level": "ok",
     "field": "checked",
     "text": "Checked on 2026-12-22: 2 collection IDs (1 in the catalog, 2 of 2 STAC addresses open, 1 catalog records list this story); 2 map steps compared with STAC time ranges and their captions; 4 of 7 outside links open; 1 more is confirmed through doi.org or the Internet Archive; 2 are broken. Page: 1 of 1 map data layers loaded tiles, 4 of 4 images loaded, 5 outside links."
+   },
+   {
+    "level": "ok",
+    "field": "known problems",
+    "text": "Rechecked on 2026-12-24: all 2 problems found earlier still hold (links and images opened again, in Chrome too; servers, STAC records and DOIs asked again; story and catalog files read again at their latest version). None of them affects the data, maps or papers the table gives (reading links in the story text, images on other sites, unused names in its list of data, caption wording, background maps, data the table already gives from another working source, and the like), so they are kept here in the findings only."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "algal-blooms": {
-  "status": "OK",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -458,11 +509,22 @@
     "level": "ok",
     "field": "checked",
     "text": "Checked on 2026-12-22: 2 collection IDs (1 in the catalog, 1 of 1 STAC addresses open, 0 catalog records list this story); 0 map steps compared with STAC time ranges and their captions; 3 of 4 outside links open; 1 more is confirmed through doi.org or the Internet Archive. Page: 0 of 0 map data layers loaded tiles, 3 of 3 images loaded, 3 outside links."
+   },
+   {
+    "level": "info",
+    "field": "dataset papers",
+    "text": "The story gives no paper with a DOI, so the 1 paper(s) its data sources list for its datasets were added as references (kind Dataset paper). 1 of them carry a DOI, checked on 2026-12-24: registered at doi.org, for the same work as the citation."
+   },
+   {
+    "level": "ok",
+    "field": "known problems",
+    "text": "Rechecked on 2026-12-24: the problem found earlier still holds (links and images opened again, in Chrome too; servers, STAC records and DOIs asked again; story and catalog files read again at their latest version). None of them affects the data, maps or papers the table gives (reading links in the story text, images on other sites, unused names in its list of data, caption wording, background maps, data the table already gives from another working source, and the like), so they are kept here in the findings only."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "antarctic_sea_ice_lows": {
-  "status": "Needs a look",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -514,11 +576,17 @@
     "level": "ok",
     "field": "checked",
     "text": "Checked on 2026-12-22: 3 collection IDs (2 in the catalog, 2 of 2 STAC addresses open, 0 catalog records list this story); 3 map steps compared with STAC time ranges and their captions; 23 of 28 outside links open; 5 more are confirmed through doi.org or the Internet Archive. Page: 0 of 2 map data layers loaded tiles, 12 of 12 images loaded, 25 outside links."
+   },
+   {
+    "level": "ok",
+    "field": "known problems",
+    "text": "Rechecked on 2026-12-24: all 2 problems found earlier still hold (links and images opened again, in Chrome too; servers, STAC records and DOIs asked again; story and catalog files read again at their latest version). None of them affects the data, maps or papers the table gives (reading links in the story text, images on other sites, unused names in its list of data, caption wording, background maps, data the table already gives from another working source, and the like), so they are kept here in the findings only."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "atmosphere-combustion-intro": {
-  "status": "OK",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -550,11 +618,27 @@
     "level": "ok",
     "field": "checked",
     "text": "Checked on 2026-12-22: 5 collection IDs (5 in the catalog, 5 of 5 STAC addresses open, 0 catalog records list this story); 0 map steps compared with STAC time ranges and their captions; 6 of 7 outside links open; 1 more is confirmed through doi.org or the Internet Archive. Page: 0 of 0 map data layers loaded tiles, 1 of 1 images loaded, 5 outside links."
+   },
+   {
+    "level": "info",
+    "field": "dataset papers",
+    "text": "The story gives no paper with a DOI, so the 4 paper(s) its data sources list for its datasets were added as references (kind Dataset paper). 3 of them carry a DOI, checked on 2026-12-24: registered at doi.org, for the same work as the citation."
+   },
+   {
+    "level": "source",
+    "field": "dataset papers",
+    "text": "The ESA eodashboard catalog, collections/solar_induced_chlorophyll_fluorescence.json, field Citation.Publication gives the DOI 10.5194/essd2021-199 for the paper “Guanter, L., Bacour, C., Schneider, A., Aben, I., van Kempen, T. A., Maignan, F., Retscher…” (dataset solar_induced_chlorophyll_fluorescence); doi.org has no such DOI, so the table leaves it out."
+   },
+   {
+    "level": "ok",
+    "field": "known problems",
+    "text": "Rechecked on 2026-12-24: the problem found earlier still holds (links and images opened again, in Chrome too; servers, STAC records and DOIs asked again; story and catalog files read again at their latest version). None of them affects the data, maps or papers the table gives (reading links in the story text, images on other sites, unused names in its list of data, caption wording, background maps, data the table already gives from another working source, and the like), so they are kept here in the findings only."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "australian-bushfires": {
-  "status": "Needs fix",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -591,11 +675,17 @@
     "level": "ok",
     "field": "checked",
     "text": "Checked on 2026-12-22: 4 collection IDs (3 in the catalog, 3 of 3 STAC addresses open, 0 catalog records list this story); 6 map steps compared with STAC time ranges and their captions; 9 of 11 outside links open; 1 more is confirmed through doi.org or the Internet Archive; 1 is broken. Page: 1 of 1 map data layers loaded tiles, 3 of 3 images loaded, 5 outside links."
+   },
+   {
+    "level": "ok",
+    "field": "known problems",
+    "text": "Rechecked on 2026-12-24: the problem found earlier still holds (links and images opened again, in Chrome too; servers, STAC records and DOIs asked again; story and catalog files read again at their latest version). None of them affects the data, maps or papers the table gives (reading links in the story text, images on other sites, unused names in its list of data, caption wording, background maps, data the table already gives from another working source, and the like), so they are kept here in the findings only."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "biomass-harmonization-activity": {
-  "status": "OK",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -617,11 +707,17 @@
     "level": "ok",
     "field": "checked",
     "text": "Checked on 2026-12-22: 11 collection IDs (11 in the catalog, 11 of 11 STAC addresses open, 6 catalog records list this story); 1 map steps compared with STAC time ranges and their captions; 22 of 23 outside links open; 1 more is confirmed through doi.org or the Internet Archive. Page: 1 of 1 map data layers loaded tiles, 3 of 3 images loaded, 7 outside links."
+   },
+   {
+    "level": "info",
+    "field": "dataset papers",
+    "text": "The story gives no paper with a DOI, so the 6 paper(s) its data sources list for its datasets were added as references (kind Dataset paper). 6 of them carry a DOI, checked on 2026-12-24: registered at doi.org, for the same work as the citation."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "cairo-farmlands": {
-  "status": "Needs fix",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -673,11 +769,17 @@
     "level": "ok",
     "field": "checked",
     "text": "Checked on 2026-12-22: 6 collection IDs (5 in the catalog, 5 of 5 STAC addresses open, 1 catalog records list this story); 6 map steps compared with STAC time ranges and their captions; 13 of 15 outside links open; 1 more is confirmed through doi.org or the Internet Archive; 1 is broken. Page: 0 of 3 map data layers loaded tiles, 4 of 4 images loaded, 8 outside links."
+   },
+   {
+    "level": "ok",
+    "field": "known problems",
+    "text": "Rechecked on 2026-12-24: all 2 problems found earlier still hold (links and images opened again, in Chrome too; servers, STAC records and DOIs asked again; story and catalog files read again at their latest version). None of them affects the data, maps or papers the table gives (reading links in the story text, images on other sites, unused names in its list of data, caption wording, background maps, data the table already gives from another working source, and the like), so they are kept here in the findings only."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "changes-in-arctic-sea-ice": {
-  "status": "OK",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -704,11 +806,22 @@
     "level": "ok",
     "field": "checked",
     "text": "Checked on 2026-12-22: 4 collection IDs (3 in the catalog, 3 of 3 STAC addresses open, 0 catalog records list this story); 0 map steps compared with STAC time ranges and their captions; 3 of 4 outside links open; 1 more is confirmed through doi.org or the Internet Archive. Page: 0 of 0 map data layers loaded tiles, 1 of 1 images loaded, 3 outside links."
+   },
+   {
+    "level": "info",
+    "field": "dataset papers",
+    "text": "The story gives no paper with a DOI, so the 3 paper(s) its data sources list for its datasets were added as references (kind Dataset paper). 3 of them carry a DOI, checked on 2026-12-24: registered at doi.org, for the same work as the citation."
+   },
+   {
+    "level": "ok",
+    "field": "known problems",
+    "text": "Rechecked on 2026-12-24: the problem found earlier still holds (links and images opened again, in Chrome too; servers, STAC records and DOIs asked again; story and catalog files read again at their latest version). None of them affects the data, maps or papers the table gives (reading links in the story text, images on other sites, unused names in its list of data, caption wording, background maps, data the table already gives from another working source, and the like), so they are kept here in the findings only."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "covid-cars": {
-  "status": "OK",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -731,10 +844,11 @@
     "field": "checked",
     "text": "Checked on 2026-12-22: 1 collection IDs (1 in the catalog, 1 of 1 STAC addresses open, 1 catalog records list this story); 0 map steps compared with STAC time ranges and their captions; 4 of 6 outside links open; 2 more are confirmed through doi.org or the Internet Archive. Page: 0 of 0 map data layers loaded tiles, 15 of 15 images loaded, 4 outside links."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "covid-co2": {
-  "status": "Needs fix",
+  "status": "1 known problem",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -743,9 +857,9 @@
     "text": "Link does not open: its web address no longer exists (ERR_NAME_NOT_RESOLVED): https://oco.jpl.nasa.gov/"
    },
    {
-    "level": "check",
+    "level": "source",
     "field": "data_access",
-    "text": "Dashboard link names indicator \"N1_NO2_trilateral\", which matches no collection or indicator in the catalog; the link may open an empty map. Check by hand. https://eodashboard.org/explore?indicator=N1_NO2_trilateral"
+    "text": "The dashboard link names \"N1_NO2_trilateral\", and ESA's dashboard has no dataset by that name: in Chrome on 2026-12-23 the link opened only an empty world map. Link: https://eodashboard.org/explore?indicator=N1_NO2_trilateral"
    },
    {
     "level": "info",
@@ -766,11 +880,27 @@
     "level": "ok",
     "field": "checked",
     "text": "Checked on 2026-12-22: 4 collection IDs (2 in the catalog, 2 of 2 STAC addresses open, 0 catalog records list this story); 0 map steps compared with STAC time ranges and their captions; 7 of 9 outside links open; 1 more is confirmed through doi.org or the Internet Archive; 1 is broken. Page: 0 of 0 map data layers loaded tiles, 4 of 5 images loaded, 7 outside links."
+   },
+   {
+    "level": "info",
+    "field": "dataset papers",
+    "text": "The story gives no paper with a DOI, so the 1 paper(s) its data sources list for its datasets were added as references (kind Dataset paper). 1 of them carry a DOI, checked on 2026-12-24: registered at doi.org, for the same work as the citation."
+   },
+   {
+    "level": "ok",
+    "field": "known problems",
+    "text": "Rechecked on 2026-12-24: all 3 problems found earlier still hold (links and images opened again, in Chrome too; servers, STAC records and DOIs asked again; story and catalog files read again at their latest version). 1 of them affect the data, maps or papers the table gives and are listed as known problems; the other 2 (reading links in the story text, images on other sites, unused names in its list of data, caption wording, background maps, data the table already gives from another working source, and the like) are kept here in the findings only."
+   }
+  ],
+  "known_problems": [
+   {
+    "problem": "The story can be written. The nitrogen dioxide dashboard link in the Data access tab (covid-co2-data-1) names a dataset ESA’s dashboard doesn’t have, so it opens an empty map. Don’t use this link.",
+    "contact": "ESA (eodashboard.org)"
    }
   ]
  },
  "covid-no2": {
-  "status": "Needs fix",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -812,11 +942,17 @@
     "level": "ok",
     "field": "checked",
     "text": "Checked on 2026-12-22: 3 collection IDs (1 in the catalog, 1 of 1 STAC addresses open, 0 catalog records list this story); 0 map steps compared with STAC time ranges and their captions; 8 of 12 outside links open; 1 more is confirmed through doi.org or the Internet Archive; 3 are broken. Page: 0 of 0 map data layers loaded tiles, 5 of 5 images loaded, 11 outside links."
+   },
+   {
+    "level": "ok",
+    "field": "known problems",
+    "text": "Rechecked on 2026-12-24: all 5 problems found earlier still hold (links and images opened again, in Chrome too; servers, STAC records and DOIs asked again; story and catalog files read again at their latest version). None of them affects the data, maps or papers the table gives (reading links in the story text, images on other sites, unused names in its list of data, caption wording, background maps, data the table already gives from another working source, and the like), so they are kept here in the findings only."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "early_rice_planting": {
-  "status": "Needs fix",
+  "status": "1 known problem",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -853,11 +989,22 @@
     "level": "ok",
     "field": "checked",
     "text": "Checked on 2026-12-22: 2 collection IDs (1 in the catalog, 1 of 1 STAC addresses open, 1 catalog records list this story); 1 map steps compared with STAC time ranges and their captions; 6 of 8 outside links open; 1 more is confirmed through doi.org or the Internet Archive; 1 is broken. Page: 0 of 1 map data layers loaded tiles, 15 of 15 images loaded, 7 outside links."
+   },
+   {
+    "level": "ok",
+    "field": "known problems",
+    "text": "Rechecked on 2026-12-24: all 3 problems found earlier still hold (links and images opened again, in Chrome too; servers, STAC records and DOIs asked again; story and catalog files read again at their latest version). 1 of them affect the data, maps or papers the table gives and are listed as known problems; the other 2 (reading links in the story text, images on other sites, unused names in its list of data, caption wording, background maps, data the table already gives from another working source, and the like) are kept here in the findings only."
+   }
+  ],
+  "known_problems": [
+   {
+    "problem": "The story can be written. The map in step 1, “GCOM-C Observations”, won’t show: its tile server no longer exists. The Tile address for this step in the Map views tab doesn’t work, and there’s no replacement. Use another map, or leave this step out.",
+    "contact": "ESA (eodashboard.org)"
    }
   ]
  },
  "el_nino_part_3_food_security": {
-  "status": "Needs fix",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -909,11 +1056,17 @@
     "level": "ok",
     "field": "checked",
     "text": "Checked on 2026-12-22: 1 collection IDs (1 in the catalog, 1 of 1 STAC addresses open, 1 catalog records list this story); 3 map steps compared with STAC time ranges and their captions; 33 of 41 outside links open; 2 more are confirmed through doi.org or the Internet Archive; 4 are broken; 2 need opening by hand. Page: 1 of 1 map data layers loaded tiles, 6 of 6 images loaded, 36 outside links."
+   },
+   {
+    "level": "ok",
+    "field": "known problems",
+    "text": "Rechecked on 2026-12-24: all 4 problems found earlier still hold (links and images opened again, in Chrome too; servers, STAC records and DOIs asked again; story and catalog files read again at their latest version). None of them affects the data, maps or papers the table gives (reading links in the story text, images on other sites, unused names in its list of data, caption wording, background maps, data the table already gives from another working source, and the like), so they are kept here in the findings only."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "esa-thwaites": {
-  "status": "Needs fix",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -955,11 +1108,17 @@
     "level": "ok",
     "field": "checked",
     "text": "Checked on 2026-12-22: 5 collection IDs (5 in the catalog, 5 of 5 STAC addresses open, 0 catalog records list this story); 10 map steps compared with STAC time ranges and their captions; 23 of 28 outside links open; 1 more is confirmed through doi.org or the Internet Archive; 4 are broken. Page: 3 of 4 map data layers loaded tiles, 4 of 4 images loaded, 19 outside links."
+   },
+   {
+    "level": "ok",
+    "field": "known problems",
+    "text": "Rechecked on 2026-12-24: all 5 problems found earlier still hold (links and images opened again, in Chrome too; servers, STAC records and DOIs asked again; story and catalog files read again at their latest version). None of them affects the data, maps or papers the table gives (reading links in the story text, images on other sites, unused names in its list of data, caption wording, background maps, data the table already gives from another working source, and the like), so they are kept here in the findings only."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "european_fires": {
-  "status": "OK",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -981,11 +1140,17 @@
     "level": "ok",
     "field": "checked",
     "text": "Checked on 2026-12-22: 3 collection IDs (1 in the catalog, 2 of 2 STAC addresses open, 0 catalog records list this story); 4 map steps compared with STAC time ranges and their captions; 13 of 14 outside links open; 1 more is confirmed through doi.org or the Internet Archive. Page: 3 of 3 map data layers loaded tiles, 5 of 5 images loaded, 8 outside links."
+   },
+   {
+    "level": "info",
+    "field": "dataset papers",
+    "text": "The story gives no paper with a DOI, so the 2 paper(s) its data sources list for its datasets were added as references (kind Dataset paper). 2 of them carry a DOI, checked on 2026-12-24: registered at doi.org, for the same work as the citation."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "extreme_air_pollution_india_and_pakistan": {
-  "status": "Needs fix",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -1022,11 +1187,17 @@
     "level": "ok",
     "field": "checked",
     "text": "Checked on 2026-12-22: 4 collection IDs (2 in the catalog, 3 of 3 STAC addresses open, 1 catalog records list this story); 4 map steps compared with STAC time ranges and their captions; 27 of 30 outside links open; 2 more are confirmed through doi.org or the Internet Archive; 1 is broken. Page: 2 of 2 map data layers loaded tiles, 5 of 5 images loaded, 26 outside links."
+   },
+   {
+    "level": "ok",
+    "field": "known problems",
+    "text": "Rechecked on 2026-12-24: the problem found earlier still holds (links and images opened again, in Chrome too; servers, STAC records and DOIs asked again; story and catalog files read again at their latest version). None of them affects the data, maps or papers the table gives (reading links in the story text, images on other sites, unused names in its list of data, caption wording, background maps, data the table already gives from another working source, and the like), so they are kept here in the findings only."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "forest_loss_and_degradation": {
-  "status": "Needs fix",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -1098,11 +1269,17 @@
     "level": "ok",
     "field": "checked",
     "text": "Checked on 2026-12-22: 7 collection IDs (6 in the catalog, 6 of 6 STAC addresses open, 3 catalog records list this story); 10 map steps compared with STAC time ranges and their captions; 50 of 60 outside links open; 4 more are confirmed through doi.org or the Internet Archive; 2 are broken; 4 need opening by hand. Page: 3 of 4 map data layers loaded tiles, 7 of 7 images loaded, 52 outside links."
+   },
+   {
+    "level": "ok",
+    "field": "known problems",
+    "text": "Rechecked on 2026-12-24: all 2 problems found earlier still hold (links and images opened again, in Chrome too; servers, STAC records and DOIs asked again; story and catalog files read again at their latest version). None of them affects the data, maps or papers the table gives (reading links in the story text, images on other sites, unused names in its list of data, caption wording, background maps, data the table already gives from another working source, and the like), so they are kept here in the findings only."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "hunga_tonga_aerosol_plumes": {
-  "status": "Needs fix",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -1164,11 +1341,17 @@
     "level": "ok",
     "field": "checked",
     "text": "Checked on 2026-12-22: 4 collection IDs (3 in the catalog, 3 of 3 STAC addresses open, 0 catalog records list this story); 5 map steps compared with STAC time ranges and their captions; 18 of 24 outside links open; 6 more are confirmed through doi.org or the Internet Archive. Page: 2 of 2 map data layers loaded tiles, 6 of 6 images loaded, 23 outside links."
+   },
+   {
+    "level": "ok",
+    "field": "known problems",
+    "text": "Rechecked on 2026-12-24: the problem found earlier still holds (links and images opened again, in Chrome too; servers, STAC records and DOIs asked again; story and catalog files read again at their latest version). None of them affects the data, maps or papers the table gives (reading links in the story text, images on other sites, unused names in its list of data, caption wording, background maps, data the table already gives from another working source, and the like), so they are kept here in the findings only."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "jaxa-greenland-melting-and-darkening": {
-  "status": "OK",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -1180,11 +1363,17 @@
     "level": "ok",
     "field": "checked",
     "text": "Checked on 2026-12-22: 4 collection IDs (3 in the catalog, 4 of 4 STAC addresses open, 2 catalog records list this story); 0 map steps compared with STAC time ranges and their captions; 4 of 5 outside links open; 1 more is confirmed through doi.org or the Internet Archive. Page: 0 of 0 map data layers loaded tiles, 2 of 2 images loaded, 4 outside links."
+   },
+   {
+    "level": "info",
+    "field": "dataset papers",
+    "text": "The story gives no paper with a DOI, so the 1 paper(s) its data sources list for its datasets were added as references (kind Dataset paper). None of them carries a DOI that could be kept."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "lakes-algae": {
-  "status": "Needs fix",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -1246,11 +1435,17 @@
     "level": "ok",
     "field": "checked",
     "text": "Checked on 2026-12-22: 3 collection IDs (2 in the catalog, 2 of 2 STAC addresses open, 0 catalog records list this story); 3 map steps compared with STAC time ranges and their captions; 14 of 23 outside links open; 5 more are confirmed through doi.org or the Internet Archive; 2 are broken; 2 need opening by hand. Page: 2 of 2 map data layers loaded tiles, 9 of 9 images loaded, 19 outside links."
+   },
+   {
+    "level": "ok",
+    "field": "known problems",
+    "text": "Rechecked on 2026-12-24: all 3 problems found earlier still hold (links and images opened again, in Chrome too; servers, STAC records and DOIs asked again; story and catalog files read again at their latest version). None of them affects the data, maps or papers the table gives (reading links in the story text, images on other sites, unused names in its list of data, caption wording, background maps, data the table already gives from another working source, and the like), so they are kept here in the findings only."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "lakes-climate": {
-  "status": "Needs a look",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -1269,9 +1464,9 @@
     "text": "The site shows a bot check, so the link could not be confirmed: https://www.thethirdpole.net/en/energy/what-are-the-impacts-of-dams-on-the-mekong-river/"
    },
    {
-    "level": "check",
+    "level": "source",
     "field": "links",
-    "text": "Link now goes to the site's home page, so the page it named is gone: https://www.washingtonpost.com/business/energy/2023/05/13/the-flooding-in-california-and-tulare-lake-isn-t-entirely-bad-news/ef8e65ea-f187-11ed-b67d-a219ec5dfd30_story.html"
+    "text": "The article is gone: the link now opens the Washington Post home page (checked again on 2026-12-23), and an Internet Archive lookup found no saved copy. Link: https://www.washingtonpost.com/business/energy/2023/05/13/the-flooding-in-california-and-tulare-lake-isn-t-entirely-bad-news/ef8e65ea-f187-11ed-b67d-a219ec5dfd30_story.html"
    },
    {
     "level": "info",
@@ -1302,11 +1497,17 @@
     "level": "ok",
     "field": "checked",
     "text": "Checked on 2026-12-22: 3 collection IDs (2 in the catalog, 3 of 3 STAC addresses open, 2 catalog records list this story); 7 map steps compared with STAC time ranges and their captions; 32 of 40 outside links open; 4 more are confirmed through doi.org or the Internet Archive; 4 need opening by hand. Page: 3 of 3 map data layers loaded tiles, 7 of 7 images loaded, 34 outside links."
+   },
+   {
+    "level": "ok",
+    "field": "known problems",
+    "text": "Rechecked on 2026-12-24: the problem found earlier still holds (links and images opened again, in Chrome too; servers, STAC records and DOIs asked again; story and catalog files read again at their latest version). The Washington Post article: on 2026-12-24 washingtonpost.com refused the automated browser (connection error). The Internet Archive recorded the address redirecting (301) to the Washington Post home page on 2025-07-23. None of them affects the data, maps or papers the table gives (reading links in the story text, images on other sites, unused names in its list of data, caption wording, background maps, data the table already gives from another working source, and the like), so they are kept here in the findings only."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "lakes-human-activity": {
-  "status": "Needs fix",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -1343,11 +1544,17 @@
     "level": "ok",
     "field": "checked",
     "text": "Checked on 2026-12-22: 3 collection IDs (3 in the catalog, 2 of 2 STAC addresses open, 2 catalog records list this story); 2 map steps compared with STAC time ranges and their captions; 10 of 14 outside links open; 2 more are confirmed through doi.org or the Internet Archive; 1 is broken; 1 needs opening by hand. Page: 2 of 2 map data layers loaded tiles, 3 of 3 images loaded, 12 outside links."
+   },
+   {
+    "level": "ok",
+    "field": "known problems",
+    "text": "Rechecked on 2026-12-24: all 2 problems found earlier still hold (links and images opened again, in Chrome too; servers, STAC records and DOIs asked again; story and catalog files read again at their latest version). The embassy page: on 2026-12-24 the site showed only a \"technical difficulties\" page (403) to every request, in Chrome too; on 2026-12-22 Chrome got the embassy's own \"Page not found\" page (404). The Internet Archive last saved the page on 2026-02-25. None of them affects the data, maps or papers the table gives (reading links in the story text, images on other sites, unused names in its list of data, caption wording, background maps, data the table already gives from another working source, and the like), so they are kept here in the findings only."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "lakes-intro": {
-  "status": "Needs fix",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -1419,11 +1626,17 @@
     "level": "ok",
     "field": "checked",
     "text": "Checked on 2026-12-22: 7 collection IDs (6 in the catalog, 7 of 7 STAC addresses open, 5 catalog records list this story); 0 map steps compared with STAC time ranges and their captions; 18 of 28 outside links open; 3 more are confirmed through doi.org or the Internet Archive; 7 are broken. Page: 0 of 0 map data layers loaded tiles, 2 of 2 images loaded, 24 outside links."
+   },
+   {
+    "level": "ok",
+    "field": "known problems",
+    "text": "Rechecked on 2026-12-24: all 7 problems found earlier still hold (links and images opened again, in Chrome too; servers, STAC records and DOIs asked again; story and catalog files read again at their latest version). The EEA glossary page still answers 410 Gone on 2026-12-24; the EEA site also shows a notice of a temporary disruption to its online services, so it is worth checking again later. None of them affects the data, maps or papers the table gives (reading links in the story text, images on other sites, unused names in its list of data, caption wording, background maps, data the table already gives from another working source, and the like), so they are kept here in the findings only."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "nasa-thwaites": {
-  "status": "Needs fix",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -1450,11 +1663,27 @@
     "level": "ok",
     "field": "checked",
     "text": "Checked on 2026-12-22: 2 collection IDs (2 in the catalog, 0 of 0 STAC addresses open, 2 catalog records list this story); 8 map steps compared with STAC time ranges and their captions; 6 of 7 outside links open; 1 more is confirmed through doi.org or the Internet Archive. Page: 4 of 4 map data layers loaded tiles, 4 of 4 images loaded, 7 outside links."
+   },
+   {
+    "level": "info",
+    "field": "dataset papers",
+    "text": "The story gives no paper with a DOI, so the 1 paper(s) its data sources list for its datasets were added as references (kind Dataset paper). None of them carries a DOI that could be kept."
+   },
+   {
+    "level": "source",
+    "field": "dataset papers",
+    "text": "The ESA eodashboard catalog, collections/ADD_L2_Thwaites.json, field Citation.Publication gives the DOI 10.5285/836f016a-33be-6ddc-e053-6c86abc0788e for the paper “REMA: Howat, I. M., Porter, C., Smith, B. E., Noh, M.-J., and Morin, P. (2019): The Refere…” (dataset ADD_L2_Thwaites); doi.org registers that DOI for “The GEBCO2019 Grid - a continuous terrain model of the global oceans and land.”, so the table leaves it out."
+   },
+   {
+    "level": "ok",
+    "field": "known problems",
+    "text": "Rechecked on 2026-12-24: all 3 problems found earlier still hold (links and images opened again, in Chrome too; servers, STAC records and DOIs asked again; story and catalog files read again at their latest version). None of them affects the data, maps or papers the table gives (reading links in the story text, images on other sites, unused names in its list of data, caption wording, background maps, data the table already gives from another working source, and the like), so they are kept here in the findings only."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "nightlights": {
-  "status": "OK",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -1481,11 +1710,17 @@
     "level": "ok",
     "field": "checked",
     "text": "Checked on 2026-12-22: 3 collection IDs (1 in the catalog, 1 of 1 STAC addresses open, 0 catalog records list this story); 4 map steps compared with STAC time ranges and their captions; 32 of 33 outside links open; 1 more is confirmed through doi.org or the Internet Archive. Page: 1 of 1 map data layers loaded tiles, 1 of 1 images loaded, 4 outside links."
+   },
+   {
+    "level": "ok",
+    "field": "known problems",
+    "text": "Rechecked on 2026-12-24: the problem found earlier still holds (links and images opened again, in Chrome too; servers, STAC records and DOIs asked again; story and catalog files read again at their latest version). None of them affects the data, maps or papers the table gives (reading links in the story text, images on other sites, unused names in its list of data, caption wording, background maps, data the table already gives from another working source, and the like), so they are kept here in the findings only."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "nightlights_from_space": {
-  "status": "Needs fix",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -1527,11 +1762,17 @@
     "level": "ok",
     "field": "checked",
     "text": "Checked on 2026-12-22: 6 collection IDs (1 in the catalog, 3 of 3 STAC addresses open, 0 catalog records list this story); 3 map steps compared with STAC time ranges and their captions; 15 of 17 outside links open; 1 more is confirmed through doi.org or the Internet Archive; 1 is broken. Page: 2 of 2 map data layers loaded tiles, 5 of 5 images loaded, 13 outside links."
+   },
+   {
+    "level": "ok",
+    "field": "known problems",
+    "text": "Rechecked on 2026-12-24: all 4 problems found earlier still hold (links and images opened again, in Chrome too; servers, STAC records and DOIs asked again; story and catalog files read again at their latest version). None of them affects the data, maps or papers the table gives (reading links in the story text, images on other sites, unused names in its list of data, caption wording, background maps, data the table already gives from another working source, and the like), so they are kept here in the findings only."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "ocean-colours": {
-  "status": "Needs a look",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -1568,11 +1809,17 @@
     "level": "ok",
     "field": "checked",
     "text": "Checked on 2026-12-22: 3 collection IDs (2 in the catalog, 2 of 2 STAC addresses open, 0 catalog records list this story); 1 map steps compared with STAC time ranges and their captions; 9 of 11 outside links open; 2 more are confirmed through doi.org or the Internet Archive. Page: 0 of 1 map data layers loaded tiles, 6 of 6 images loaded, 6 outside links."
+   },
+   {
+    "level": "ok",
+    "field": "known problems",
+    "text": "Rechecked on 2026-12-24: the problem found earlier still holds (links and images opened again, in Chrome too; servers, STAC records and DOIs asked again; story and catalog files read again at their latest version). None of them affects the data, maps or papers the table gives (reading links in the story text, images on other sites, unused names in its list of data, caption wording, background maps, data the table already gives from another working source, and the like), so they are kept here in the findings only."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "ocean_plants": {
-  "status": "Needs a look",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -1614,11 +1861,22 @@
     "level": "ok",
     "field": "checked",
     "text": "Checked on 2026-12-22: 7 collection IDs (2 in the catalog, 3 of 3 STAC addresses open, 1 catalog records list this story); 3 map steps compared with STAC time ranges and their captions; 8 of 9 outside links open; 1 more is confirmed through doi.org or the Internet Archive. Page: 2 of 3 map data layers loaded tiles, 5 of 5 images loaded, 3 outside links."
+   },
+   {
+    "level": "info",
+    "field": "dataset papers",
+    "text": "The story gives no paper with a DOI, so the 3 paper(s) its data sources list for its datasets were added as references (kind Dataset paper). 3 of them carry a DOI, checked on 2026-12-24: registered at doi.org, for the same work as the citation."
+   },
+   {
+    "level": "ok",
+    "field": "known problems",
+    "text": "Rechecked on 2026-12-24: all 3 problems found earlier still hold (links and images opened again, in Chrome too; servers, STAC records and DOIs asked again; story and catalog files read again at their latest version). None of them affects the data, maps or papers the table gives (reading links in the story text, images on other sites, unused names in its list of data, caption wording, background maps, data the table already gives from another working source, and the like), so they are kept here in the findings only."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "primary-productivity": {
-  "status": "OK",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -1640,11 +1898,17 @@
     "level": "ok",
     "field": "checked",
     "text": "Checked on 2026-12-22: 2 collection IDs (0 in the catalog, 1 of 1 STAC addresses open, 0 catalog records list this story); 1 map steps compared with STAC time ranges and their captions; 5 of 6 outside links open; 1 more is confirmed through doi.org or the Internet Archive. Page: 1 of 1 map data layers loaded tiles, 5 of 5 images loaded, 5 outside links."
+   },
+   {
+    "level": "ok",
+    "field": "known problems",
+    "text": "Rechecked on 2026-12-24: the problem found earlier still holds (links and images opened again, in Chrome too; servers, STAC records and DOIs asked again; story and catalog files read again at their latest version). None of them affects the data, maps or papers the table gives (reading links in the story text, images on other sites, unused names in its list of data, caption wording, background maps, data the table already gives from another working source, and the like), so they are kept here in the findings only."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "record_breaking_temperatures": {
-  "status": "Needs fix",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -1691,11 +1955,17 @@
     "level": "ok",
     "field": "checked",
     "text": "Checked on 2026-12-22: 3 collection IDs (0 in the catalog, 2 of 2 STAC addresses open, 0 catalog records list this story); 3 map steps compared with STAC time ranges and their captions; 31 of 35 outside links open; 2 more are confirmed through doi.org or the Internet Archive; 2 are broken. Page: 2 of 2 map data layers loaded tiles, 7 of 9 images loaded, 32 outside links."
+   },
+   {
+    "level": "ok",
+    "field": "known problems",
+    "text": "Rechecked on 2026-12-24: all 5 problems found earlier still hold (links and images opened again, in Chrome too; servers, STAC records and DOIs asked again; story and catalog files read again at their latest version). None of them affects the data, maps or papers the table gives (reading links in the story text, images on other sites, unused names in its list of data, caption wording, background maps, data the table already gives from another working source, and the like), so they are kept here in the findings only."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "rising_global_sea_surface_temperatures": {
-  "status": "Needs fix",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -1717,11 +1987,6 @@
     "level": "source",
     "field": "links",
     "text": "Link does not open: the site answers 404 Not Found: https://sentinels.copernicus.eu/web/sentinel/missions/sentinel-3"
-   },
-   {
-    "level": "check",
-    "field": "images",
-    "text": "Image did not load in Chrome: the site answers with an automated bot check instead of the image. https://marine.copernicus.eu/sites/default/files/media/image/2023-09/Ocean%20heat%20content%20june%202023.png"
    },
    {
     "level": "info",
@@ -1747,11 +2012,17 @@
     "level": "ok",
     "field": "checked",
     "text": "Checked on 2026-12-22: 3 collection IDs (1 in the catalog, 2 of 2 STAC addresses open, 1 catalog records list this story); 3 map steps compared with STAC time ranges and their captions; 17 of 23 outside links open; 2 more are confirmed through doi.org or the Internet Archive; 4 are broken. Page: 2 of 2 map data layers loaded tiles, 5 of 6 images loaded, 20 outside links."
+   },
+   {
+    "level": "ok",
+    "field": "known problems",
+    "text": "Rechecked on 2026-12-24: all 5 problems found earlier still hold (links and images opened again, in Chrome too; servers, STAC records and DOIs asked again; story and catalog files read again at their latest version). The EUMETSAT page answers 404 to a plain request on 2026-12-24 and \"Access denied\" (403) to the automated browser. None of them affects the data, maps or papers the table gives (reading links in the story text, images on other sites, unused names in its list of data, caption wording, background maps, data the table already gives from another working source, and the like), so they are kept here in the findings only."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "science-hub-team-1-story": {
-  "status": "Needs fix",
+  "status": "1 known problem",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -1793,11 +2064,22 @@
     "level": "ok",
     "field": "checked",
     "text": "Checked on 2026-12-22: 0 collection IDs (0 in the catalog, 0 of 0 STAC addresses open, 0 catalog records list this story); 5 map steps compared with STAC time ranges and their captions; 12 of 18 outside links open; 2 more are confirmed through doi.org or the Internet Archive; 2 are broken; 2 need opening by hand. Page: 0 of 0 map data layers loaded tiles, 17 of 17 images loaded, 16 outside links."
+   },
+   {
+    "level": "ok",
+    "field": "known problems",
+    "text": "Rechecked on 2026-12-24: all 2 problems found earlier still hold (links and images opened again, in Chrome too; servers, STAC records and DOIs asked again; story and catalog files read again at their latest version). 1 of them affect the data, maps or papers the table gives and are listed as known problems; the other 1 (reading links in the story text, images on other sites, unused names in its list of data, caption wording, background maps, data the table already gives from another working source, and the like) is kept here in the findings only."
+   }
+  ],
+  "known_problems": [
+   {
+    "problem": "The story can be written. Reference 2 (Lorian et al. 2023) has an unfinished DOI, 10.1016/j.atmosres.2023.xxxxx, which doesn’t open. Don’t cite this DOI from the Papers column; check the paper before citing it.",
+    "contact": "ESA (eodashboard.org)"
    }
   ]
  },
  "science-hub-team-2-story": {
-  "status": "Needs a look",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -1820,10 +2102,11 @@
     "field": "checked",
     "text": "Checked on 2026-12-22: 0 collection IDs (0 in the catalog, 0 of 0 STAC addresses open, 0 catalog records list this story); 1 map steps compared with STAC time ranges and their captions; 12 of 14 outside links open; 1 more is confirmed through doi.org or the Internet Archive; 1 needs opening by hand. Page: 0 of 0 map data layers loaded tiles, 9 of 9 images loaded, 13 outside links."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "science-hub-team-4-story": {
-  "status": "Needs fix",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -1840,11 +2123,17 @@
     "level": "ok",
     "field": "checked",
     "text": "Checked on 2026-12-22: 0 collection IDs (0 in the catalog, 0 of 0 STAC addresses open, 0 catalog records list this story); 0 map steps compared with STAC time ranges and their captions; 10 of 12 outside links open; 2 are broken. Page: 0 of 0 map data layers loaded tiles, 8 of 8 images loaded, 10 outside links."
+   },
+   {
+    "level": "ok",
+    "field": "known problems",
+    "text": "Rechecked on 2026-12-24: all 2 problems found earlier still hold (links and images opened again, in Chrome too; servers, STAC records and DOIs asked again; story and catalog files read again at their latest version). None of them affects the data, maps or papers the table gives (reading links in the story text, images on other sites, unused names in its list of data, caption wording, background maps, data the table already gives from another working source, and the like), so they are kept here in the findings only."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "science-hub-team-5-story": {
-  "status": "Needs fix",
+  "status": "1 known problem",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -1866,11 +2155,22 @@
     "level": "ok",
     "field": "checked",
     "text": "Checked on 2026-12-22: 0 collection IDs (0 in the catalog, 0 of 0 STAC addresses open, 0 catalog records list this story); 1 map steps compared with STAC time ranges and their captions; 10 of 11 outside links open; 1 needs opening by hand. Page: 0 of 1 map data layers loaded tiles, 11 of 11 images loaded, 10 outside links."
+   },
+   {
+    "level": "ok",
+    "field": "known problems",
+    "text": "Rechecked on 2026-12-24: the problem found earlier still holds (links and images opened again, in Chrome too; servers, STAC records and DOIs asked again; story and catalog files read again at their latest version)."
+   }
+  ],
+  "known_problems": [
+   {
+    "problem": "The story can be written. The map in step 1, “Kekesayi Glacier, Pamir Mountains” (MODIS land surface temperature), won’t show: Sentinel Hub no longer has this layer. The Service layer (MODIS_LST) and Tile address for this step in the Map views tab don’t work. Use another map, or leave this step out.",
+    "contact": "ESA (eodashboard.org)"
    }
   ]
  },
  "scienceHub_timeSeries_vegetation": {
-  "status": "Needs fix",
+  "status": "1 known problem",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -1879,9 +2179,9 @@
     "text": "Image does not load: Wikimedia answers with error 400. https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Canadian_Rockies_-_Lake_Louise.jpg/1200px-Canadian_Rockies_-_Lake_Louise.jpg?20090831175516"
    },
    {
-    "level": "check",
+    "level": "source",
     "field": "data_access",
-    "text": "Dashboard link names indicator \"NDVI\", which matches no collection or indicator in the catalog; the link may open an empty map. Check by hand. https://eodashboard.org/explore/?x=0&y=0&z=2.5&datetime=2020-01-01&template=expert&indicator=NDVI"
+    "text": "The dashboard link names \"NDVI\", and ESA's dashboard has no dataset by that name: in Chrome on 2026-12-23 the link opened only an empty world map. Link: https://eodashboard.org/explore/?x=0&y=0&z=2.5&datetime=2020-01-01&template=expert&indicator=NDVI"
    },
    {
     "level": "info",
@@ -1892,11 +2192,22 @@
     "level": "ok",
     "field": "checked",
     "text": "Checked on 2026-12-22: 2 collection IDs (1 in the catalog, 2 of 2 STAC addresses open, 1 catalog records list this story); 6 map steps compared with STAC time ranges and their captions; 7 of 7 outside links open. Page: 1 of 1 map data layers loaded tiles, 16 of 17 images loaded, 10 outside links."
+   },
+   {
+    "level": "ok",
+    "field": "known problems",
+    "text": "Rechecked on 2026-12-24: all 2 problems found earlier still hold (links and images opened again, in Chrome too; servers, STAC records and DOIs asked again; story and catalog files read again at their latest version). 1 of them affect the data, maps or papers the table gives and are listed as known problems; the other 1 (reading links in the story text, images on other sites, unused names in its list of data, caption wording, background maps, data the table already gives from another working source, and the like) is kept here in the findings only."
+   }
+  ],
+  "known_problems": [
+   {
+    "problem": "The story can be written. The NDVI dashboard link in the Data access tab (scienceHub_timeSeries_vegetation-data-1) names a dataset ESA’s dashboard doesn’t have, so it opens an empty map. Don’t use this link.",
+    "contact": "ESA (eodashboard.org)"
    }
   ]
  },
  "sea-ice-extent": {
-  "status": "Needs fix",
+  "status": "1 known problem",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -1938,17 +2249,33 @@
     "level": "ok",
     "field": "checked",
     "text": "Checked on 2026-12-22: 5 collection IDs (4 in the catalog, 4 of 4 STAC addresses open, 0 catalog records list this story); 2 map steps compared with STAC time ranges and their captions; 8 of 9 outside links open; 1 more is confirmed through doi.org or the Internet Archive."
+   },
+   {
+    "level": "info",
+    "field": "dataset papers",
+    "text": "The story gives no paper with a DOI, so the 3 paper(s) its data sources list for its datasets were added as references (kind Dataset paper). 3 of them carry a DOI, checked on 2026-12-24: registered at doi.org, for the same work as the citation."
+   },
+   {
+    "level": "ok",
+    "field": "known problems",
+    "text": "Rechecked on 2026-12-24: all 3 problems found earlier still hold (links and images opened again, in Chrome too; servers, STAC records and DOIs asked again; story and catalog files read again at their latest version). 1 of them affect the data, maps or papers the table gives and are listed as known problems; the other 2 (reading links in the story text, images on other sites, unused names in its list of data, caption wording, background maps, data the table already gives from another working source, and the like) are kept here in the findings only."
+   }
+  ],
+  "known_problems": [
+   {
+    "problem": "The story can be written. The map in step 1 is set to 2012-04-07 (Date shown in the Map views tab), before the sea ice data begins on 2012-07-04, so this step may show no sea ice. The date looks like day and month swapped; use a date from 2012-07-04 onward.",
+    "contact": "ESA (eodashboard.org)"
    }
   ]
  },
  "sea-ice-freeboard-thickness": {
-  "status": "Needs a look",
+  "status": "1 known problem",
   "checked": "2026-12-22",
   "findings": [
    {
-    "level": "check",
+    "level": "source",
     "field": "data_access",
-    "text": "Dashboard link names indicator \"World-N12_1_sea_ice_concentration_arctic\", which matches no collection or indicator in the catalog; the link may open an empty map. Check by hand. https://eodashboard.org/explore?indicator=World-N12_1_sea_ice_concentration_arctic"
+    "text": "The dashboard link names \"World-N12_1_sea_ice_concentration_arctic\", and ESA's dashboard has no dataset by that name: in Chrome on 2026-12-23 the link opened only an empty world map. The link text says \"Sea Ice Concentration Antarctic from GCOM-W\", but the name points to the Arctic. Both real names open their maps: N12_sea_ice_concentration_antarctic and N12_1_sea_ice_concentration_arctic. Link: https://eodashboard.org/explore?indicator=World-N12_1_sea_ice_concentration_arctic"
    },
    {
     "level": "info",
@@ -1979,11 +2306,27 @@
     "level": "ok",
     "field": "checked",
     "text": "Checked on 2026-12-22: 5 collection IDs (3 in the catalog, 3 of 3 STAC addresses open, 3 catalog records list this story); 2 map steps compared with STAC time ranges and their captions; 11 of 12 outside links open; 1 more is confirmed through doi.org or the Internet Archive. Page: 2 of 2 map data layers loaded tiles, 1 of 1 images loaded, 4 outside links."
+   },
+   {
+    "level": "info",
+    "field": "dataset papers",
+    "text": "The story gives no paper with a DOI, so the 3 paper(s) its data sources list for its datasets were added as references (kind Dataset paper). 3 of them carry a DOI, checked on 2026-12-24: registered at doi.org, for the same work as the citation."
+   },
+   {
+    "level": "ok",
+    "field": "known problems",
+    "text": "Rechecked on 2026-12-24: all 2 problems found earlier still hold (links and images opened again, in Chrome too; servers, STAC records and DOIs asked again; story and catalog files read again at their latest version). 1 of them affect the data, maps or papers the table gives and are listed as known problems; the other 1 (reading links in the story text, images on other sites, unused names in its list of data, caption wording, background maps, data the table already gives from another working source, and the like) is kept here in the findings only."
+   }
+  ],
+  "known_problems": [
+   {
+    "problem": "The story can be written. The link “Sea Ice Concentration Antarctic from GCOM-W” in the Data access tab (sea-ice-freeboard-thickness-data-5) names a dataset ESA’s dashboard doesn’t have, so it opens an empty map. The real datasets are N12_sea_ice_concentration_antarctic (Antarctic) and N12_1_sea_ice_concentration_arctic (Arctic); use one of those instead.",
+    "contact": "ESA (eodashboard.org)"
    }
   ]
  },
  "shipping": {
-  "status": "Needs fix",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -2010,11 +2353,17 @@
     "level": "ok",
     "field": "checked",
     "text": "Checked on 2026-12-22: 2 collection IDs (1 in the catalog, 1 of 1 STAC addresses open, 1 catalog records list this story); 3 map steps compared with STAC time ranges and their captions; 6 of 8 outside links open; 1 more is confirmed through doi.org or the Internet Archive; 1 is broken. Page: 1 of 1 map data layers loaded tiles, 1 of 1 images loaded, 7 outside links."
+   },
+   {
+    "level": "ok",
+    "field": "known problems",
+    "text": "Rechecked on 2026-12-24: all 2 problems found earlier still hold (links and images opened again, in Chrome too; servers, STAC records and DOIs asked again; story and catalog files read again at their latest version). None of them affects the data, maps or papers the table gives (reading links in the story text, images on other sites, unused names in its list of data, caption wording, background maps, data the table already gives from another working source, and the like), so they are kept here in the findings only."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "thwaites-intro": {
-  "status": "Needs fix",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -2036,11 +2385,27 @@
     "level": "ok",
     "field": "checked",
     "text": "Checked on 2026-12-22: 11 collection IDs (10 in the catalog, 9 of 9 STAC addresses open, 9 catalog records list this story); 0 map steps compared with STAC time ranges and their captions; 9 of 10 outside links open; 1 more is confirmed through doi.org or the Internet Archive. Page: 0 of 0 map data layers loaded tiles, 1 of 1 images loaded, 6 outside links."
+   },
+   {
+    "level": "info",
+    "field": "dataset papers",
+    "text": "The story gives no paper with a DOI, so the 2 paper(s) its data sources list for its datasets were added as references (kind Dataset paper). None of them carries a DOI that could be kept."
+   },
+   {
+    "level": "source",
+    "field": "dataset papers",
+    "text": "The ESA eodashboard catalog, collections/ADD_L2_Thwaites.json, field Citation.Publication gives the DOI 10.5285/836f016a-33be-6ddc-e053-6c86abc0788e for the paper “REMA: Howat, I. M., Porter, C., Smith, B. E., Noh, M.-J., and Morin, P. (2019): The Refere…” (dataset ADD_L2_Thwaites); doi.org registers that DOI for “The GEBCO2019 Grid - a continuous terrain model of the global oceans and land.”, so the table leaves it out."
+   },
+   {
+    "level": "ok",
+    "field": "known problems",
+    "text": "Rechecked on 2026-12-24: all 3 problems found earlier still hold (links and images opened again, in Chrome too; servers, STAC records and DOIs asked again; story and catalog files read again at their latest version). None of them affects the data, maps or papers the table gives (reading links in the story text, images on other sites, unused names in its list of data, caption wording, background maps, data the table already gives from another working source, and the like), so they are kept here in the findings only."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "urban-health-final": {
-  "status": "Needs fix",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -2092,11 +2457,22 @@
     "level": "ok",
     "field": "checked",
     "text": "Checked on 2026-12-22: 12 collection IDs (6 in the catalog, 7 of 7 STAC addresses open, 3 catalog records list this story); 12 map steps compared with STAC time ranges and their captions; 16 of 18 outside links open; 1 more is confirmed through doi.org or the Internet Archive; 1 is broken. Page: 6 of 6 map data layers loaded tiles, 11 of 11 images loaded, 10 outside links."
+   },
+   {
+    "level": "info",
+    "field": "dataset papers",
+    "text": "The story gives no paper with a DOI, so the 4 paper(s) its data sources list for its datasets were added as references (kind Dataset paper). 3 of them carry a DOI, checked on 2026-12-24: registered at doi.org, for the same work as the citation."
+   },
+   {
+    "level": "ok",
+    "field": "known problems",
+    "text": "Rechecked on 2026-12-24: all 4 problems found earlier still hold (links and images opened again, in Chrome too; servers, STAC records and DOIs asked again; story and catalog files read again at their latest version). None of them affects the data, maps or papers the table gives (reading links in the story text, images on other sites, unused names in its list of data, caption wording, background maps, data the table already gives from another working source, and the like), so they are kept here in the findings only."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "world_crop_supply_and_demand": {
-  "status": "Needs fix",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -2128,11 +2504,17 @@
     "level": "ok",
     "field": "checked",
     "text": "Checked on 2026-12-22: 1 collection IDs (1 in the catalog, 1 of 1 STAC addresses open, 1 catalog records list this story); 2 map steps compared with STAC time ranges and their captions; 10 of 14 outside links open; 2 more are confirmed through doi.org or the Internet Archive; 2 are broken. Page: 1 of 1 map data layers loaded tiles, 22 of 22 images loaded, 10 outside links."
+   },
+   {
+    "level": "ok",
+    "field": "known problems",
+    "text": "Rechecked on 2026-12-24: all 2 problems found earlier still hold (links and images opened again, in Chrome too; servers, STAC records and DOIs asked again; story and catalog files read again at their latest version). None of them affects the data, maps or papers the table gives (reading links in the story text, images on other sites, unused names in its list of data, caption wording, background maps, data the table already gives from another working source, and the like), so they are kept here in the findings only."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "Tornadoes_2011_Vegetation": {
-  "status": "OK",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -2140,10 +2522,11 @@
     "field": "checked",
     "text": "Checked on 2026-12-22: 13 interactive components; 6 of 6 data addresses (STAC records, chart files) open. The story page and its outside links were not opened."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "air-quality-and-covid-19": {
-  "status": "OK",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -2151,21 +2534,28 @@
     "field": "checked",
     "text": "Checked on 2026-12-22: 22 interactive components; 3 of 3 data addresses (STAC records, chart files) open. The story page and its outside links were not opened."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "so2-volcanoes": {
-  "status": "OK",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
    {
     "level": "ok",
     "field": "checked",
     "text": "Checked on 2026-12-22: 6 interactive components; 2 of 2 data addresses (STAC records, chart files) open. The story page and its outside links were not opened."
+   },
+   {
+    "level": "info",
+    "field": "dataset papers",
+    "text": "The story gives no paper with a DOI, so the 1 paper(s) its data sources list for its datasets were added as references (kind Dataset paper). 1 of them carry a DOI, checked on 2026-12-24: registered at doi.org, for the same work as the citation."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "blizzards": {
-  "status": "OK",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -2173,10 +2563,11 @@
     "field": "checked",
     "text": "Checked on 2026-12-22: 30 interactive components; 18 of 18 data addresses (STAC records, chart files) open. The story page and its outside links were not opened."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "burn-scar": {
-  "status": "OK",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -2184,10 +2575,11 @@
     "field": "checked",
     "text": "Checked on 2026-12-22: 10 interactive components; 9 of 9 data addresses (STAC records, chart files) open. The story page and its outside links were not opened."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "changing-landscapes": {
-  "status": "OK",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -2195,26 +2587,33 @@
     "field": "checked",
     "text": "Checked on 2026-12-22: 2 interactive components; 1 of 1 data addresses (STAC records, chart files) open. The story page and its outside links were not opened."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "eis-coastal-risks": {
-  "status": "Needs a look",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
    {
-    "level": "check",
+    "level": "source",
     "field": "data_access",
-    "text": "The notebook link did not open on 2026-12-22: nasa-veda.2i2c.cloud has an address, but the secure connection failed. Open it by hand: https://nasa-veda.2i2c.cloud/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2FEarth-Information-System%2Fveda-data-processing&urlpath=lab%2Ftree%2Fveda-data-processing%2FECCO_NetCDF_to_COG%2Fcreate_ECCO_SSH_timeseries.ipynb&branch=main"
+    "text": "The notebook link does not open: nasa-veda.2i2c.cloud has an address, but the secure connection fails (checked on 2026-12-22 and again on 2026-12-23). VEDA's notebook server now answers at hub.openveda.cloud; whether this notebook is there needs a VEDA login. Link: https://nasa-veda.2i2c.cloud/hub/user-redirect/git-pull?repo=https%3A%2F%2Fgithub.com%2FEarth-Information-System%2Fveda-data-processing&urlpath=lab%2Ftree%2Fveda-data-processing%2FECCO_NetCDF_to_COG%2Fcreate_ECCO_SSH_timeseries.ipynb&branch=main"
    },
    {
     "level": "ok",
     "field": "checked",
     "text": "Checked on 2026-12-22: 8 interactive components; 8 of 8 data addresses (STAC records, chart files) open. The story page and its outside links were not opened."
+   },
+   {
+    "level": "ok",
+    "field": "known problems",
+    "text": "Rechecked on 2026-12-24: the problem found earlier still holds (links and images opened again, in Chrome too; servers, STAC records and DOIs asked again; story and catalog files read again at their latest version). None of them affects the data, maps or papers the table gives (reading links in the story text, images on other sites, unused names in its list of data, caption wording, background maps, data the table already gives from another working source, and the like), so they are kept here in the findings only."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "crystal-lake-mercury": {
-  "status": "OK",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -2222,10 +2621,11 @@
     "field": "checked",
     "text": "Checked on 2026-12-22: 2 interactive components; 2 of 2 data addresses (STAC records, chart files) open. The story page and its outside links were not opened."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "cyclones-beryl": {
-  "status": "OK",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -2233,10 +2633,11 @@
     "field": "checked",
     "text": "Checked on 2026-12-22: 3 interactive components; 3 of 3 data addresses (STAC records, chart files) open. The story page and its outside links were not opened."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "darnah-flood": {
-  "status": "OK",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -2244,26 +2645,23 @@
     "field": "checked",
     "text": "Checked on 2026-12-22: 13 interactive components; 2 of 2 data addresses (STAC records, chart files) open. The story page and its outside links were not opened."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "delta-disasters": {
-  "status": "Needs a look",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
-   {
-    "level": "check",
-    "field": "components",
-    "text": "delta-disasters-comp-7 (Map) names datasetId \"planetscope\" and layerId \"delta-disasters-hd-blackmarble-nightlights\", but no VEDA dataset file has that dataset with that layer, so no data address is given. Check whether this map shows on the live page."
-   },
    {
     "level": "ok",
     "field": "checked",
     "text": "Checked on 2026-12-22: 7 interactive components; 5 of 5 data addresses (STAC records, chart files) open. The story page and its outside links were not opened."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "derecho-impacts": {
-  "status": "OK",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -2271,26 +2669,23 @@
     "field": "checked",
     "text": "Checked on 2026-12-22: 19 interactive components; 9 of 9 data addresses (STAC records, chart files) open. The story page and its outside links were not opened."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "dust-deposition": {
-  "status": "Needs a look",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
-   {
-    "level": "check",
-    "field": "components",
-    "text": "dust-deposition-comp-2 (Map) names datasetId \" OCI_PACE_Chlorophyll_a\" and layerId \"OCI_PACE_Chlorophyll_a\", but no VEDA dataset file has that dataset with that layer, so no data address is given. The datasetId starts with a space. Check whether this map shows on the live page."
-   },
    {
     "level": "ok",
     "field": "checked",
     "text": "Checked on 2026-12-22: 8 interactive components; 7 of 7 data addresses (STAC records, chart files) open. The story page and its outside links were not opened."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "ercot-sustainability": {
-  "status": "OK",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -2298,37 +2693,55 @@
     "field": "checked",
     "text": "Checked on 2026-12-22: 5 interactive components; 5 of 5 data addresses (STAC records, chart files) open. The story page and its outside links were not opened."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "fire-life-cycle": {
-  "status": "Needs a look",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
-   {
-    "level": "check",
-    "field": "components",
-    "text": "fire-life-cycle-comp-13 (Map) names datasetId \"lis-tvegsuppression\" and layerId \"lis-tvegsuppression\", but no VEDA dataset file has that dataset with that layer, so no data address is given. Check whether this map shows on the live page."
-   },
    {
     "level": "ok",
     "field": "checked",
     "text": "Checked on 2026-12-22: 14 interactive components; 8 of 8 data addresses (STAC records, chart files) open. The story page and its outside links were not opened."
+   },
+   {
+    "level": "info",
+    "field": "dataset papers",
+    "text": "The story gives no paper with a DOI, so the 3 paper(s) its data sources list for its datasets were added as references (kind Dataset paper). 3 of them carry a DOI, checked on 2026-12-24: registered at doi.org, for the same work as the citation."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "heat_cattle": {
-  "status": "OK",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
    {
     "level": "ok",
     "field": "checked",
     "text": "Checked on 2026-12-22: 9 interactive components; 6 of 6 data addresses (STAC records, chart files) open. The story page and its outside links were not opened."
+   },
+   {
+    "level": "info",
+    "field": "dataset papers",
+    "text": "The story gives no paper with a DOI, so the 7 paper(s) its data sources list for its datasets were added as references (kind Dataset paper). 3 of them carry a DOI, checked on 2026-12-24: registered at doi.org, for the same work as the citation."
+   },
+   {
+    "level": "source",
+    "field": "dataset papers",
+    "text": "The VEDA dataset file datasets/nlcd.data.mdx, under “Key Publications” gives the DOI 10.14358/PERS.81.5.345 for the paper “Homer, C., Dewitz, J., Yang, L., Jin, S., Danielson, P., Xian, G., et al. (2015). Completi…” (dataset nlcd-annual-conus); doi.org has no such DOI, so the table leaves it out."
+   },
+   {
+    "level": "ok",
+    "field": "known problems",
+    "text": "Rechecked on 2026-12-24: the problem found earlier still holds (links and images opened again, in Chrome too; servers, STAC records and DOIs asked again; story and catalog files read again at their latest version). None of them affects the data, maps or papers the table gives (reading links in the story text, images on other sites, unused names in its list of data, caption wording, background maps, data the table already gives from another working source, and the like), so they are kept here in the findings only."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "houston-aod": {
-  "status": "OK",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -2336,21 +2749,28 @@
     "field": "checked",
     "text": "Checked on 2026-12-22: 9 interactive components; 5 of 5 data addresses (STAC records, chart files) open. The story page and its outside links were not opened."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "hurricane-ian": {
-  "status": "OK",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
    {
     "level": "ok",
     "field": "checked",
     "text": "Checked on 2026-12-22: 8 interactive components; 4 of 4 data addresses (STAC records, chart files) open. The story page and its outside links were not opened."
+   },
+   {
+    "level": "info",
+    "field": "dataset papers",
+    "text": "The story gives no paper with a DOI, so the 8 paper(s) its data sources list for its datasets were added as references (kind Dataset paper). 5 of them carry a DOI, checked on 2026-12-24: registered at doi.org, for the same work as the citation."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "la-fires": {
-  "status": "OK",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -2358,10 +2778,11 @@
     "field": "checked",
     "text": "Checked on 2026-12-22: 15 interactive components; 8 of 8 data addresses (STAC records, chart files) open. The story page and its outside links were not opened."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "lahaina-fire": {
-  "status": "OK",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -2369,10 +2790,11 @@
     "field": "checked",
     "text": "Checked on 2026-12-22: 2 interactive components; 2 of 2 data addresses (STAC records, chart files) open. The story page and its outside links were not opened."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "landslides-helene": {
-  "status": "OK",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -2380,10 +2802,11 @@
     "field": "checked",
     "text": "Checked on 2026-12-22: 29 interactive components; 16 of 16 data addresses (STAC records, chart files) open. The story page and its outside links were not opened."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "nldas": {
-  "status": "OK",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -2391,21 +2814,28 @@
     "field": "checked",
     "text": "Checked on 2026-12-22: 1 interactive components; 1 of 1 data addresses (STAC records, chart files) open. The story page and its outside links were not opened."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "no2-and-so2": {
-  "status": "OK",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
    {
     "level": "ok",
     "field": "checked",
     "text": "Checked on 2026-12-22: 5 interactive components; 2 of 2 data addresses (STAC records, chart files) open. The story page and its outside links were not opened."
+   },
+   {
+    "level": "info",
+    "field": "dataset papers",
+    "text": "The story gives no paper with a DOI, so the 1 paper(s) its data sources list for its datasets were added as references (kind Dataset paper). 1 of them carry a DOI, checked on 2026-12-24: registered at doi.org, for the same work as the citation."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "phytoplankton-algal-blooms": {
-  "status": "OK",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -2413,26 +2843,23 @@
     "field": "checked",
     "text": "Checked on 2026-12-22: 1 interactive components; 0 of 0 data addresses (STAC records, chart files) open. The story page and its outside links were not opened."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "eis-snow-projections": {
-  "status": "Needs a look",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
-   {
-    "level": "check",
-    "field": "components",
-    "text": "eis-snow-projections-comp-1 (Map) names datasetId \"CMIP-winter-median-ta\" and layerId \"CMIP245-winter-median-ta\", but no VEDA dataset file has that dataset with that layer, so no data address is given. Check whether this map shows on the live page."
-   },
    {
     "level": "ok",
     "field": "checked",
     "text": "Checked on 2026-12-22: 6 interactive components; 2 of 2 data addresses (STAC records, chart files) open. The story page and its outside links were not opened."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "sat-data-agriculture": {
-  "status": "OK",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -2440,10 +2867,11 @@
     "field": "checked",
     "text": "Checked on 2026-12-22: no interactive components. The story page and its outside links were not opened."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "sea-ice-thickness": {
-  "status": "OK",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -2451,57 +2879,50 @@
     "field": "checked",
     "text": "Checked on 2026-12-22: 1 interactive components; 0 of 0 data addresses (STAC records, chart files) open. The story page and its outside links were not opened."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "2024-tornadoes": {
-  "status": "Needs a look",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
-   {
-    "level": "check",
-    "field": "components",
-    "text": "2024-tornadoes-comp-2 (Map) names datasetId \"tornadoes-2024-paths\" and layerId \"tornadoes-2024-paths\", but no VEDA dataset file has that dataset with that layer, so no data address is given. Check whether this map shows on the live page."
-   },
-   {
-    "level": "check",
-    "field": "components",
-    "text": "2024-tornadoes-comp-21 (Map) names datasetId \"ps-barnsdall-tornadoes-2024\" and layerId \"ps-barnsdall-tornadoes-2024\", but no VEDA dataset file has that dataset with that layer, so no data address is given. Check whether this map shows on the live page."
-   },
-   {
-    "level": "check",
-    "field": "components",
-    "text": "2024-tornadoes-comp-22 (Map) names datasetId \"ps-portage-tornadoes-2024\" and layerId \"ps-portage-tornadoes-2024\", but no VEDA dataset file has that dataset with that layer, so no data address is given. Check whether this map shows on the live page."
-   },
-   {
-    "level": "check",
-    "field": "components",
-    "text": "2024-tornadoes-comp-24 (Map) names datasetId \"ps-greenfield-pre-tornadoes-2024\" and layerId \"ps-greenfield-pre-tornadoes-2024\", but no VEDA dataset file has that dataset with that layer, so no data address is given. Check whether this map shows on the live page."
-   },
    {
     "level": "ok",
     "field": "checked",
     "text": "Checked on 2026-12-22: 27 interactive components; 9 of 9 data addresses (STAC records, chart files) open. The story page and its outside links were not opened."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "tws-trends": {
-  "status": "Needs a look",
+  "status": "1 known problem",
   "checked": "2026-12-22",
   "findings": [
    {
-    "level": "check",
+    "level": "source",
     "field": "data_access",
-    "text": "The notebook link did not open on 2026-12-22: nasa-veda.2i2c.cloud has an address, but the secure connection failed. Open it by hand: https://nasa-veda.2i2c.cloud/hub/user-redirect/lab/tree/veda-eis-global-reanalysis/analysing_trend_from_global_DA.ipynb"
+    "text": "The notebook link does not open: nasa-veda.2i2c.cloud has an address, but the secure connection fails (checked on 2026-12-22 and again on 2026-12-23). VEDA's notebook server now answers at hub.openveda.cloud; whether this notebook is there needs a VEDA login. Link: https://nasa-veda.2i2c.cloud/hub/user-redirect/lab/tree/veda-eis-global-reanalysis/analysing_trend_from_global_DA.ipynb"
    },
    {
     "level": "ok",
     "field": "checked",
     "text": "Checked on 2026-12-22: 9 interactive components; 5 of 5 data addresses (STAC records, chart files) open. The story page and its outside links were not opened."
+   },
+   {
+    "level": "ok",
+    "field": "known problems",
+    "text": "Rechecked on 2026-12-24: the problem found earlier still holds (links and images opened again, in Chrome too; servers, STAC records and DOIs asked again; story and catalog files read again at their latest version)."
+   }
+  ],
+  "known_problems": [
+   {
+    "problem": "The story can be written. The interactive notebook in the Data access tab (tws-trends-data-6) doesn’t open: it is on NASA’s old notebook server, and no other copy is given. Don’t point readers to this notebook.",
+    "contact": "NASA (VEDA Dashboard team)"
    }
   ]
  },
  "tx-flood": {
-  "status": "OK",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -2509,10 +2930,11 @@
     "field": "checked",
     "text": "Checked on 2026-12-22: 18 interactive components; 9 of 9 data addresses (STAC records, chart files) open. The story page and its outside links were not opened."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "urban-effects": {
-  "status": "Needs fix",
+  "status": "1 known problem",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -2521,19 +2943,25 @@
     "text": "The DOI 10.1016/j.uclim.2023.101401 written in the story (reference 6, Nair et al. 2023, Urban Climate 48, 101401) does not open: doi.org answers not found (404), checked 2026-12-23. Crossref has a paper with exactly this title, 10.1016/j.uclim.2023.101525 (Urban Climate 49, 101525, 2023), but its volume, article number and authors (Nair, Phillips, Dasgupta, Mitra) differ from the story's, so it is not matched. Check the DOI with the authors."
    },
    {
-    "level": "check",
-    "field": "components",
-    "text": "urban-effects-comp-2 (Map) names datasetId \"HLSL30_2.0_true_color\" and layerId \"HLSL30_2.0_true_color\", but no VEDA dataset file has that dataset with that layer, so no data address is given. Check whether this map shows on the live page."
-   },
-   {
     "level": "ok",
     "field": "checked",
     "text": "Checked on 2026-12-22: 7 interactive components; 6 of 6 data addresses (STAC records, chart files) open. The story page and its outside links were not opened."
+   },
+   {
+    "level": "ok",
+    "field": "known problems",
+    "text": "Rechecked on 2026-12-24: the problem found earlier still holds (links and images opened again, in Chrome too; servers, STAC records and DOIs asked again; story and catalog files read again at their latest version)."
+   }
+  ],
+  "known_problems": [
+   {
+    "problem": "The story can be written. Reference 6 (Nair et al. 2023) has a wrong DOI: 10.1016/j.uclim.2023.101401 doesn’t open. Don’t cite this DOI from the Papers column; cite the paper by its title instead.",
+    "contact": "NASA (VEDA Dashboard team)"
    }
   ]
  },
  "urban-heating": {
-  "status": "OK",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -2541,10 +2969,11 @@
     "field": "checked",
     "text": "Checked on 2026-12-22: 3 interactive components; 3 of 3 data addresses (STAC records, chart files) open. The story page and its outside links were not opened."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "wetland-impacts": {
-  "status": "OK",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -2552,10 +2981,11 @@
     "field": "checked",
     "text": "Checked on 2026-12-22: 2 interactive components; 2 of 2 data addresses (STAC records, chart files) open. The story page and its outside links were not opened."
    }
-  ]
+  ],
+  "known_problems": []
  },
  "wq-models": {
-  "status": "OK",
+  "status": "No known problems",
   "checked": "2026-12-22",
   "findings": [
    {
@@ -2563,6 +2993,532 @@
     "field": "checked",
     "text": "Checked on 2026-12-22: 7 interactive components; 1 of 1 data addresses (STAC records, chart files) open. The story page and its outside links were not opened."
    }
+  ],
+  "known_problems": []
+ },
+ "wv-atmospheric_rivers": {
+  "status": "No known problems",
+  "checked": "2026-12-24",
+  "findings": [
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked in Chrome on 2026-12-24: the tour opens and is in Worldview's tour list; title and description match its tour card; all 12 steps load map tiles for exactly the layers in Map views; every layer title matches Worldview's own; 18 of 18 CMR STAC collection addresses open; cover image and 3 of 3 Read more links open; no page errors."
+   }
+  ],
+  "known_problems": []
+ },
+ "wv-black_marble_night_lights": {
+  "status": "No known problems",
+  "checked": "2026-12-24",
+  "findings": [
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked in Chrome on 2026-12-24: the tour opens and is in Worldview's tour list; title and description match its tour card; all 8 steps load map tiles for exactly the layers in Map views; every layer title matches Worldview's own; 10 of 10 CMR STAC collection addresses open; cover image and 3 Read more links open (2 confirmed through the Internet Archive, because earthdata.nasa.gov blocks automated visits); no page errors."
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "earthdata.nasa.gov blocks automated visits (403, also in Chrome); the Internet Archive saved both Read more pages with status 200 (2026-12-04 and 2026-08-09)."
+   },
+   {
+    "level": "source",
+    "field": "collection_ids",
+    "text": "NASA GIBS's description of VIIRS_SNPP_DayNightBand_At_Sensor_Radiance names CMR collection C1897815356-LAADS (VNP46A1 v1), and that of VIIRS_SNPP_Thermal_Anomalies_375m_Night names C1392010612-LPDAAC_ECS (VNP14 v001); CMR no longer has either record, so they are left out of Collection IDs."
+   },
+   {
+    "level": "ok",
+    "field": "known problems",
+    "text": "Rechecked on 2026-12-24: the problem found earlier still holds (links and images opened again, in Chrome too; servers, STAC records and DOIs asked again; story and catalog files read again at their latest version). None of them affects the data, maps or papers the table gives (reading links in the story text, images on other sites, unused names in its list of data, caption wording, background maps, data the table already gives from another working source, and the like), so they are kept here in the findings only."
+   }
+  ],
+  "known_problems": []
+ },
+ "wv-dust_storms_overview_2019": {
+  "status": "No known problems",
+  "checked": "2026-12-24",
+  "findings": [
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked in Chrome on 2026-12-24: the tour opens and is in Worldview's tour list; title and description match its tour card; all 5 steps load map tiles for exactly the layers in Map views (hidden layers the tour lists, such as Dust Score, are left out as the map does not draw them); every layer title matches Worldview's own; 13 of 13 CMR STAC collection addresses open; cover image opens; the tour has no Read more links; no page errors."
+   }
+  ],
+  "known_problems": []
+ },
+ "wv-surface_water_extent": {
+  "status": "1 known problem",
+  "checked": "2026-12-24",
+  "findings": [
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked in Chrome on 2026-12-24: the tour opens and is in Worldview's tour list; title and description match its tour card; all 9 steps load map tiles for every real layer in Map views (step 5 from VEDA's titiler-cmr server at openveda.cloud, the others from NASA GIBS); every layer title matches Worldview's own; 3 of 3 CMR STAC collection addresses open; cover image opens; both Read more links confirmed through the Internet Archive, because jpl.nasa.gov blocks automated visits; no page errors."
+   },
+   {
+    "level": "info",
+    "field": "map_views",
+    "text": "Step 5's layer, HLS_Shortwave_Infrared_Landsat, is not a NASA GIBS layer, so its title, service and collection were blank. harvest.py now reads Worldview's own layer file for such layers: title 'Reflectance (Shortwave Infrared, Bands 7-5-4) *BETA* — HLS Landsat 8 & 9 / OLI', service type titiler, server https://openveda.cloud/api/titiler-cmr/, collection HLSL30_2.0 (C2021957657-LPCLOUD). In Chrome, Worldview drew this step from that server and collection (tiles returned 200)."
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "jpl.nasa.gov blocks automated visits (403, also in Chrome); the Internet Archive saved both OPERA pages with status 200 (2026-08-11 and 2026-08-19)."
+   },
+   {
+    "level": "source",
+    "field": "map_views",
+    "text": "Step 6 of Worldview's tour file names the layer 'and_Water_Map' on the left side of its comparison; the right side has Land_Water_Map. Worldview has no layer called and_Water_Map, so that side shows no land and water map. Map view wv-surface_water_extent-6-3 keeps the name as the tour writes it, with no title or collection."
+   },
+   {
+    "level": "ok",
+    "field": "known problems",
+    "text": "Rechecked on 2026-12-24: the problem found earlier still holds (links and images opened again, in Chrome too; servers, STAC records and DOIs asked again; story and catalog files read again at their latest version)."
+   }
+  ],
+  "known_problems": [
+   {
+    "problem": "The story can be written. In step 6, the left side of the before-and-after comparison won’t show the land and water map: Worldview’s tour misspells the layer as “and_Water_Map”. The Layer ID of map view wv-surface_water_extent-6-3 is wrong; the right side of the same step uses Land_Water_Map. Use that name if you reuse this step.",
+    "contact": "NASA (GIBS / Worldview team)"
+   }
   ]
+ },
+ "wv-milky_seas": {
+  "status": "No known problems",
+  "checked": "2026-12-24",
+  "findings": [
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked in Chrome on 2026-12-24: the tour opens and is in Worldview's tour list; title and description match its tour card; all 10 steps load map tiles for exactly the layers in Map views (step 1 shows only the background map, as the table says); every layer title matches Worldview's own; 14 of 14 CMR STAC collection addresses open; cover image opens; 7 references: MDPI opens, and the 4 DOIs (Nature, AGU, two PNAS) are registered at doi.org and point to the same pages the story links to (those publishers block automated visits); the Scientific American article is confirmed through the Internet Archive; no page errors."
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "Nature, Wiley (AGU) and PNAS block automated visits (403/503); their 4 DOIs are confirmed in the doi.org registry. Scientific American blocks too; the Internet Archive saved the article with status 200 (2026-07-27)."
+   }
+  ],
+  "known_problems": []
+ },
+ "svs-2026-ozone-hole-update": {
+  "status": "No known problems",
+  "checked": "2026-12-24",
+  "findings": [
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked in Chrome on 2026-12-24: the page opens; title and the one section heading (For More Information) are shown; both videos open (200) and are the page's two players; the story has no pictures besides the two video posters, no references and no dataset list, as the table says; the page's only script error (jQuery not defined) comes from science.nasa.gov itself."
+   },
+   {
+    "level": "info",
+    "field": "theme",
+    "text": "The page's only category is Earth, a section of science.nasa.gov rather than a topic, so Theme is blank. Its keywords are Atmosphere, Atmospheric Chemistry/Oxygen Compounds, Earth Science, NOAA, ozone, Ozone Hole; they are not used for Theme."
+   }
+  ],
+  "known_problems": []
+ },
+ "svs-monitoring-global-groundwater-from-space": {
+  "status": "No known problems",
+  "checked": "2026-12-24",
+  "findings": [
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked in Chrome on 2026-12-24: the page opens; title shown; the story part has no section headings, so the outline is empty; all 3 videos open (200) and are the page's players; the page has no dataset list and no papers (only Missions: GRACE and GRACE-FO), as the table says; Theme is blank because the only category is the Earth section (keywords include Droughts, Ground Water, Soil Moisture); the page's only script error comes from science.nasa.gov itself."
+   }
+  ],
+  "known_problems": []
+ },
+ "svs-erosion-in-the-beaufort-sea-coastline": {
+  "status": "No known problems",
+  "checked": "2026-12-24",
+  "findings": [
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked in Chrome on 2026-12-24: the page opens; title shown; no section headings in the story part; the one video opens (200) and is the page's player; the one Datasets entry (Type: Other, Platform: Landsat, Date range: 1985 to 2024) matches the page word for word and has no link; no papers; Theme blank (only the Earth section); the page's only script error comes from science.nasa.gov itself."
+   }
+  ],
+  "known_problems": []
+ },
+ "svs-sea-surface-height-anomaly-2026": {
+  "status": "No known problems",
+  "checked": "2026-12-24",
+  "findings": [
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked in Chrome on 2026-12-24: the page opens; title shown; no section headings in the story part; both videos open (200) and are the page's players; no dataset list and no papers; Theme blank (only the Earth section); the page's only script error comes from science.nasa.gov itself."
+   },
+   {
+    "level": "info",
+    "field": "data_access",
+    "text": "The text says the maps use 'a sea surface height anomaly product available from the Copernicus Marine Service', with no link and no product name, and the page has no Datasets list, so there is no Data access row."
+   }
+  ],
+  "known_problems": []
+ },
+ "svs-los-angeles-palisades-wildfire-january-2025-black-carbon-weather-and-air-quality": {
+  "status": "No known problems",
+  "checked": "2026-12-24",
+  "findings": [
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked in Chrome on 2026-12-24: the page opens; title shown; no section headings in the story part ('Goddard Earth Observing System (GEOS)' is italic text inside a paragraph); the one video opens (200) and is the page's player; no Datasets list and no papers; Theme blank (only the Earth section); the page's only script error comes from science.nasa.gov itself."
+   },
+   {
+    "level": "info",
+    "field": "data_access",
+    "text": "The story text lists the three NASA GEOS products it uses (GEOS-FP 2KM Replay, GEOS-FP, GEOS-CF) without links or dataset IDs, and the page has no Datasets list, so there are no Data access rows. Its two links go to NASA GMAO's GEOS overview pages, not to data."
+   }
+  ],
+  "known_problems": []
+ },
+ "eo-fire-on-ice-the-arctics-changing-fire-regime": {
+  "status": "No known problems",
+  "checked": "2026-12-24",
+  "findings": [
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked in Chrome on 2026-12-24: the page opens; title, all 5 outline headings and all 5 theme topics are shown; all 8 images open (200) and are on the page, and every caption matches the page; the image compare slider uses the two Fires on the Rise images; 6 references: 4 open, and the 2 Nature links are registered DOIs at doi.org (Nature blocks automated visits); the FIRMS data link opens; the page's only script error comes from science.nasa.gov itself."
+   },
+   {
+    "level": "info",
+    "field": "images",
+    "text": "Image 7 (BorealThermokarst) has no caption of its own: it is the top photo of a pair, and the caption after the second photo describes both ('Top: … Bottom: …'). That caption is kept on image 8, where the page puts it."
+   }
+  ],
+  "known_problems": []
+ },
+ "eo-tracking-disease-by-satellite": {
+  "status": "No known problems",
+  "checked": "2026-12-24",
+  "findings": [
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked in Chrome on 2026-12-24: the page opens; title and all 6 outline headings are shown; all 12 images open (200), are on the page, and every caption matches; the video opens; 13 references: 5 open, the other 5 DOIs are registered at doi.org (AGU, Nature, AJTMH block automated visits), the 2 earthdata.nasa.gov links redirect to their new addresses (news/feature-articles/time-cholera and zika-zone), the Scientific American article is confirmed through the Internet Archive; one link is broken (below); Theme is blank because the only category is the Earth Observatory section; the page's only script error comes from science.nasa.gov itself."
+   },
+   {
+    "level": "source",
+    "field": "references",
+    "text": "Reference ref-4, the CDC page https://www.cdc.gov/vhf/rvf/transmission/index.html, now answers 404 (Page Not Found) in Chrome; the Internet Archive also recorded 404 on 2025-12-26 and 2026-04-14. The link is kept as the story writes it."
+   },
+   {
+    "level": "info",
+    "field": "links",
+    "text": "earthdata.nasa.gov blocks automated visits (403); the Internet Archive shows both earthdata links now redirect (301) to https://www.earthdata.nasa.gov/news/feature-articles/time-cholera and .../zika-zone."
+   },
+   {
+    "level": "ok",
+    "field": "known problems",
+    "text": "Rechecked on 2026-12-24: the problem found earlier still holds (links and images opened again, in Chrome too; servers, STAC records and DOIs asked again; story and catalog files read again at their latest version). None of them affects the data, maps or papers the table gives (reading links in the story text, images on other sites, unused names in its list of data, caption wording, background maps, data the table already gives from another working source, and the like), so they are kept here in the findings only."
+   }
+  ],
+  "known_problems": []
+ },
+ "eo-many-shades-of-lake-magadi": {
+  "status": "No known problems",
+  "checked": "2026-12-24",
+  "findings": [
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked in Chrome on 2026-12-24: the page opens; title, the outline heading and both theme topics are shown; both images open (200) and are the two sides of the page's image compare slider; their captions match the page's figcaptions (text plus credit 'NASA Earth Observatory / Lauren Dauphin'), which sit in the slider's hidden views; 8 references: 5 open, the Springer and Nature DOIs are registered at doi.org; EarthExplorer blocks automated visits, and the Internet Archive saved it with status 200 on 2026-12-23; the page's only script error comes from science.nasa.gov itself."
+   },
+   {
+    "level": "check",
+    "field": "references",
+    "text": "cite-2, the ScienceDirect topic page on Alcolapia grahami, refuses automated visits (403) and the Internet Archive has no copy, so it could not be opened. It is also a topic page rather than a paper, though it is listed with the citations."
+   },
+   {
+    "level": "info",
+    "field": "images",
+    "text": "The page also shows a locator map (lakemagadi_locatormap.png) and a thumbnail, both outside the story's own content, in the page template; they are not in Images."
+   }
+  ],
+  "known_problems": []
+ },
+ "eo-record-heat-in-californias-coastal-waters": {
+  "status": "No known problems",
+  "checked": "2026-12-24",
+  "findings": [
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked in Chrome on 2026-12-24: the page opens; title, the outline heading and both topics are shown; the one image opens (200) and is on the page (it has alt text and no caption, as the page has none); 7 references: 6 open, 1 could not be checked (below); the data source link (PO.DAAC MEaSUREs-MUR) timed out from here, as all of podaac.jpl.nasa.gov did, and the Internet Archive saved it with status 200 on 2026-11-01; the page's only script error comes from science.nasa.gov itself."
+   },
+   {
+    "level": "check",
+    "field": "references",
+    "text": "ref-1, the California Ocean Protection Council's Marine Heat Wave & El Niño hub, refuses automated visits (403 'Your request was blocked', also in Chrome) and the Internet Archive has no copy, so it could not be opened."
+   },
+   {
+    "level": "info",
+    "field": "theme",
+    "text": "Theme uses the site's category names: 'El Niño - Southern Oscillation' and 'Ocean Temperature'. The page's topic tag spells the first one 'El Nino Southern Oscillation'."
+   }
+  ],
+  "known_problems": []
+ },
+ "cci-amazon-fires-damage-the-forest-far-beyond-the-flames": {
+  "status": "No known problems",
+  "checked": "2026-12-24",
+  "findings": [
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked in Chrome on 2026-12-24: the page opens; title, subtitle and all 5 outline headings (bold lines in the text, the site's section titles) are shown; the one image opens (200) and its caption matches; the Nature study is a registered DOI at doi.org (Nature blocks automated visits); the XFires project data link opens and is the story's only data link; no page errors."
+   }
+  ],
+  "known_problems": []
+ },
+ "cci-new-satellite-records-track-sulphur-dioxide-for-28-years": {
+  "status": "No known problems",
+  "checked": "2026-12-24",
+  "findings": [
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked in Chrome on 2026-12-24: the page opens; title, subtitle and both outline headings are shown (the first is a real heading on the page, the second a bold line); the one image opens (200) and its caption matches; the 3 product catalogue links and the Precursors for Aerosols and Ozone project link open, and they are the story's only data links; the page has no papers or DOIs, as the table says; no page errors."
+   }
+  ],
+  "known_problems": []
+ },
+ "cci-normal-is-becoming-the-exception-for-the-worlds-water": {
+  "status": "No known problems",
+  "checked": "2026-12-24",
+  "findings": [
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked in Chrome on 2026-12-24: the page opens; title, subtitle and all 4 outline headings (bold lines, the site's section titles) are shown; both images open (200) and their captions match; the CEDA snow water equivalent dataset link opens and is the story's only data link; no page errors."
+   },
+   {
+    "level": "info",
+    "field": "references",
+    "text": "The story links the WMO 'State of Global Water Resources 2025' report it is based on, and an ESA article on lake heatwaves. Neither is in References, because only links to paper publishers count as citations in the text."
+   }
+  ],
+  "known_problems": []
+ },
+ "cci-satellite-lake-temperatures-sharpen-weather-model-checks": {
+  "status": "No known problems",
+  "checked": "2026-12-24",
+  "findings": [
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked in Chrome on 2026-12-24: the page opens; title, subtitle and all 4 outline headings are shown as headings; both images open (200) and their captions match; the CCI Lakes project link opens and is the story's only data link (its other links go to ECMWF, PML, the University of Reading and the IFS LakeBench tool); no papers; no page errors."
+   }
+  ],
+  "known_problems": []
+ },
+ "cdse-2026-1-19-shark-bays-seagrass-meadows-vital-ecosystems-life-earth": {
+  "status": "No known problems",
+  "checked": "2026-12-24",
+  "findings": [
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked in Chrome on 2026-12-24: the page opens; title, all 5 outline headings and the category (Coastal, Marine, written as one value) are shown; the one image opens (200) and is on the page; both Copernicus Browser links open (200; they redirect to browser.dataspace.copernicus.eu); no papers; no page errors."
+   },
+   {
+    "level": "info",
+    "field": "data_access",
+    "text": "The two short links redirect to Copernicus Browser views that name the place, zoom, dataset, date and layer (data-1: S3OLCI_CDAS, 1_TRUE_COLOR, 2026-01-19, zoom 9 at -26.068, 113.774; data-2: S2_L2A_CDAS, 2_TONEMAPPED_NATURAL_COLOR, 2026-01-18, zoom 12 at -25.908, 113.950). The table keeps only the short links."
+   }
+  ],
+  "known_problems": []
+ },
+ "cdse-2026-10-7-kasanka-home-worlds-largest-mammal-migration": {
+  "status": "No known problems",
+  "checked": "2026-12-24",
+  "findings": [
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked in Chrome on 2026-12-24: the page opens; title and the category (Agriculture, Forestry, written as one value) are shown; the story text has no section headings, so the outline is empty; the page's 'Show image by date' gallery holds one image, the one in Images, and it opens (200); the Copernicus Browser link opens; no papers; no page errors."
+   }
+  ],
+  "known_problems": []
+ },
+ "cdse-2025-6-5-eruption-home-reef-volcano-tonga": {
+  "status": "No known problems",
+  "checked": "2026-12-24",
+  "findings": [
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked in Chrome on 2026-12-24: the page opens; title, both outline headings and the category (Disaster Management, Marine, Natural Hazards, written as one value) are shown; the one image opens (200) and is the page's only gallery image; the Copernicus Browser short link opens; no papers; no page errors."
+   }
+  ],
+  "known_problems": []
+ },
+ "cdse-2026-3-27-beauty-green-transition-solar-panels-hapcheon-lake-south-korea": {
+  "status": "No known problems",
+  "checked": "2026-12-24",
+  "findings": [
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked in Chrome on 2026-12-24: the page opens; title, the outline heading (Solar panels) and the category (Urban) are shown; the one image opens (200) and is the page's only gallery image; the Copernicus Browser link opens; 'Download the image' is the site's download box, not a story section; no papers; no page errors."
+   }
+  ],
+  "known_problems": []
+ },
+ "sos-acidifying-oceans-oceans-and-climate-change": {
+  "status": "No known problems",
+  "checked": "2026-12-24",
+  "findings": [
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked in Chrome on 2026-12-24: the page opens; title and categories are shown; the image and both video downloads open (200); the Data Source text matches the page; the Dataset Files FTP folder opens (it holds the movies, captions and playlists); the Description has no section headings, so the outline is empty; no papers; no page errors."
+   },
+   {
+    "level": "info",
+    "field": "story_outline",
+    "text": "After the Science On a Sphere outline fix this story's outline stays empty: its Description has no headings of its own (its Data Source heading sits under Next Generation Science Standards)."
+   }
+  ],
+  "known_problems": []
+ },
+ "sos-120-years-earthquakes-tsunamis": {
+  "status": "1 known problem",
+  "checked": "2026-12-24",
+  "findings": [
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked in Chrome on 2026-12-24: the page opens; title and all 3 categories are shown; the image and the 3 videos (MP4, MOV, YouTube) open; the Dataset Files FTP folder opens; 4 of the 5 data sources the Description lists open, 1 is broken (below); no papers; no page errors."
+   },
+   {
+    "level": "info",
+    "field": "data_access",
+    "text": "The Description ends with 'Sources:' and a linked list of 5 data sources (USGS/NEIC Earthquake Catalog, NOAA/NCEI Tsunami Database, USGS plate boundaries, NASA Blue Marble, GEBCO). harvest.py read data sources only under a 'Data Source' heading, so it missed them; it now also reads such a list and gives each a Data source row with its link (data-2 to data-6)."
+   },
+   {
+    "level": "info",
+    "field": "story_outline",
+    "text": "The Description's own heading 'Notable Features' was left out, because the outline for Science On a Sphere was always empty. harvest.py now takes the headings inside the Description."
+   },
+   {
+    "level": "source",
+    "field": "data_access",
+    "text": "data-4, the USGS plate boundaries file https://www.usgs.gov/media/files/plate-boundaries-kmz-file, answers 404; the Internet Archive has recorded 404 since 2025-11-04 (most recently 2026-12-18). The link is kept as the page writes it."
+   },
+   {
+    "level": "ok",
+    "field": "known problems",
+    "text": "Rechecked on 2026-12-24: the problem found earlier still holds (links and images opened again, in Chrome too; servers, STAC records and DOIs asked again; story and catalog files read again at their latest version). The USGS file page answers 404 to a plain request on 2026-12-24; the automated browser was blocked (403)."
+   }
+  ],
+  "known_problems": [
+   {
+    "problem": "The story can be written. The plate boundaries data source in the Data access tab (sos-120-years-earthquakes-tsunamis-data-4) doesn’t open: the USGS page no longer exists. Don’t link to it.",
+    "contact": "NOAA (Science On a Sphere)"
+   }
+  ]
+ },
+ "sos-a-global-tour-of-precipitation": {
+  "status": "No known problems",
+  "checked": "2026-12-24",
+  "findings": [
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked in Chrome on 2026-12-24: the page opens; title, all 3 Description headings and all 3 categories are shown; the image and both videos open (200); the Data Source text matches the page; the Dataset Files FTP folder opens; no papers; no page errors."
+   }
+  ],
+  "known_problems": []
+ },
+ "sos-aerosols-black-carbon-and-sulfate": {
+  "status": "No known problems",
+  "checked": "2026-12-24",
+  "findings": [
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked in Chrome on 2026-12-24: the page opens; title, both Description headings and the categories are shown; the image and both videos open (200); the Data Source text matches the page; the Dataset Files FTP folder opens; no papers; no page errors."
+   }
+  ],
+  "known_problems": []
+ },
+ "jaxa-9080": {
+  "status": "No known problems",
+  "checked": "2026-12-24",
+  "findings": [
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked in Chrome on 2026-12-24: the page opens; title, the Reference heading and the category (Meteorology and the Environment) are shown; the cover and both figures open (200) and their captions match; all 4 references open; no data links in the story; no page errors."
+   },
+   {
+    "level": "info",
+    "field": "images",
+    "text": "Figure 1 uses the same picture as the cover, so it was dropped together with its caption. harvest.py now keeps a Cover row and an In story row when the cover also appears in the story; Figure 1 is now img-2, and Figure 2 moved to img-3."
+   }
+  ],
+  "known_problems": []
+ },
+ "jaxa-9311": {
+  "status": "No known problems",
+  "checked": "2026-12-24",
+  "findings": [
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked in Chrome on 2026-12-24: the page opens; title, all 4 outline headings and the category (Latest Observation) are shown; the cover and both figure images (Figures 3 and 4) open (200) and their captions match; the 3 YouTube videos (Figures 1, 2 and 5) open; the 3 numbered JMA notes open; no page errors."
+   },
+   {
+    "level": "info",
+    "field": "images",
+    "text": "Figure 3 uses the same picture as the cover and was dropped; it now has its own In story row (img-2, with its caption), and Figure 4 moved to img-3."
+   },
+   {
+    "level": "info",
+    "field": "references",
+    "text": "The story's numbered notes *1 to *3 (Japan Meteorological Agency pages it cites) sit under 'Related Website' instead of 'Reference', so they were missed. harvest.py now also takes numbered *N. notes anywhere in a JAXA article (ref-1 to ref-3)."
+   },
+   {
+    "level": "info",
+    "field": "data_access",
+    "text": "Under 'Related Website' the story links 6 JAXA sites (JAXA Global Rainfall Watch/GSMaP, JAXA GPM, Today's Earth Japan, Senjo-Kousuitai monitor, Tropical Cyclone Database, EarthCARE). They are websites that show or offer data, not dataset links, so they are not in Data access."
+   }
+  ],
+  "known_problems": []
+ },
+ "jaxa-9071": {
+  "status": "No known problems",
+  "checked": "2026-12-24",
+  "findings": [
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked in Chrome on 2026-12-24: the page opens; title, all 4 outline headings and the category (Disaster) are shown; the cover and both figures open (200) and their captions match; the story has no Reference list and no numbered notes; its Related Links go to the Sentinel Asia website and its two event pages, which are not counted as references; no page errors."
+   },
+   {
+    "level": "info",
+    "field": "images",
+    "text": "Figure 1 (the Damage Proxy Map) uses the same picture as the cover and was dropped; it now has its own In story row (img-2, with its caption), and Figure 2 moved to img-3."
+   }
+  ],
+  "known_problems": []
+ },
+ "jaxa-9487": {
+  "status": "No known problems",
+  "checked": "2026-12-24",
+  "findings": [
+   {
+    "level": "ok",
+    "field": "checked",
+    "text": "Checked in Chrome on 2026-12-24: the page opens; title and the category (Latest Observation) are shown; the story has no section headings, so the outline is empty; the cover and both figures open (200) and their captions match (the second figure is the cover picture and has its own In story row); no references or data links in the story; no page errors."
+   }
+  ],
+  "known_problems": []
  }
 }

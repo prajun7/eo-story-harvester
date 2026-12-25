@@ -1,8 +1,8 @@
-﻿sn,source,story_id,title,subtitle,complexity,theme,story_url,papers,reference_count,collection_ids,stac_url,raster_url,images,videos,story_outline,map_views,word_count,notes
-1,U.S. GHG Center,ghg-vulcan-ffco2,Vulcan Fossil Fuel CO₂ Emissions v4.0,,,,,https://doi.org/10.1029/2020JD032974,,vulcan-ffco2-yeargrid-v4,https://earth.gov/ghgcenter/api/stac,https://earth.gov/ghgcenter/api/raster,,,,,,"Paper describes Vulcan v3.0 (2010-2015); this collection is v4.0 (2011-2021, yearly). Confirm the ground paper."
-2,U.S. GHG Center,ghg-odiac-ffco2,ODIAC Fossil Fuel CO₂ Emissions v2025,,,,,https://essd.copernicus.org/articles/10/87/2018/,,odiac-ffco2-monthgrid-v2025,https://earth.gov/ghgcenter/api/stac,https://earth.gov/ghgcenter/api/raster,,,,,,"Paper describes ODIAC2016; this collection is v2025 (2000-2024, monthly). Confirm the ground paper."
-3,U.S. GHG Center,ghg-black-marble,Black Marble Nighttime at Sensor Radiance v2 NRT,,,,,https://ntrs.nasa.gov/citations/20180003019,,VIIRS_SNPP_DayNightBand_At_Sensor_Radiance,https://earth.gov/ghgcenter/api/stac,https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/wmts.cgi,,,,,,"Collection: 2020-11-18 to 2025-08-18, daily."
-4,U.S. GHG Center,ghg-omi-no2,OMI/Aura Tropospheric Nitrogen Dioxide,,,,,https://doi.org/10.5194/amt-14-455-2021,,OMI_trno2-COG,https://openveda.cloud/api/stac,https://openveda.cloud/api/raster,,,,,,Collection: 2005 to 2022. The GHG Center record OMI_tropospheric_no2-eie has no files of its own and points to this VEDA collection.
+﻿sn,source,story_id,title,subtitle,complexity,theme,story_url,papers,reference_count,collection_ids,stac_url,raster_url,images,videos,story_outline,map_views,word_count
+1,U.S. GHG Center,ghg-vulcan-ffco2,Vulcan Fossil Fuel CO₂ Emissions v4.0,,,,,https://doi.org/10.1029/2020JD032974,,vulcan-ffco2-yeargrid-v4,https://earth.gov/ghgcenter/api/stac,https://earth.gov/ghgcenter/api/raster,,,,,
+2,U.S. GHG Center,ghg-odiac-ffco2,ODIAC Fossil Fuel CO₂ Emissions v2025,,,,,https://essd.copernicus.org/articles/10/87/2018/,,odiac-ffco2-monthgrid-v2025,https://earth.gov/ghgcenter/api/stac,https://earth.gov/ghgcenter/api/raster,,,,,
+3,U.S. GHG Center,ghg-black-marble,Black Marble Nighttime at Sensor Radiance v2 NRT,,,,,https://ntrs.nasa.gov/citations/20180003019,,VIIRS_SNPP_DayNightBand_At_Sensor_Radiance,https://earth.gov/ghgcenter/api/stac,https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/wmts.cgi,,,,,
+4,U.S. GHG Center,ghg-omi-no2,OMI/Aura Tropospheric Nitrogen Dioxide,,,,,https://doi.org/10.5194/amt-14-455-2021,,OMI_trno2-COG,https://openveda.cloud/api/stac,https://openveda.cloud/api/raster,,,,,
 5,eodashboard.org,ElNinoPart4,El Niño 2023–2024 (Part 4): Floods and Cyclone impacts in East Africa,Read more about the observations of the severe impacts of El Niño in East Africa landscape,Interactive maps,extreme-events,https://eodashboard.org/story/?id=ElNinoPart4,https://doi.org/10.1029/2024GL111964,12,"Lakes_S2L2A
 alos2_floods","https://esa-eodashboards.github.io/eodashboard-catalog/trilateral
 https://esa-eodashboards.github.io/eodashboard-catalog/trilateral",,"https://raw.githubusercontent.com/eurodatacube/eodash-assets/main/stories/el_nino_part_3/el_nino_part_4_visual1.png
@@ -34,7 +34,7 @@ Mapping Flooded Areas with JAXA's ALOS-2
 Nsanje - a region particularly hard-hit
 Open Science
 Open Datasets and Satellite Missions Used in the Story
-Contributors",11,1987,
+Contributors",11,1987
 6,eodashboard.org,IND-MangroveMonitoring,Mangroves for Coastal Erosion Control: Harnessing Satellite Imagery for Effective Monitoring,,Interactive maps,Biomass,https://eodashboard.org/story/?id=IND-MangroveMonitoring,"https://doi.org/10.1126/science.abm9583
 https://doi.org/10.1016/j.isprsjprs.2020.06.001
 https://doi.org/10.1007/s12665-018-7373-y
@@ -84,7 +84,7 @@ Future Development
 Open Science
 References
 Image and Visualisation Credits
-Disclaimer:",6,3422,
+Disclaimer:",6,3422
 7,eodashboard.org,Phil-ForestMonitoringLband,Through Cloud and Canopy: Tracking Forest Clearing in Mindanao with L-band Radar,,Interactive maps,biomass,https://eodashboard.org/story/?id=Phil-ForestMonitoringLband,"https://doi.org/10.1016/j.jag.2024.103994
 https://doi.org/10.1016/j.rse.2025.115133
 https://doi.org/10.1126/science.1244693
@@ -124,7 +124,7 @@ Open Science
 Acknowledgment
 References
 Image and Visualisation Credits
-Disclaimer:",4,4424,
+Disclaimer:",4,4424
 8,eodashboard.org,Thai-RiceYeildModeling,"Satellites, Fields, and the Future of Rice Yield Estimation",,Interactive maps,Agriculture,https://eodashboard.org/story/?id=Thai-RiceYeildModeling,"https://doi.org/10.2307/1936256
 https://doi.org/10.1016/b978-0-12-385954-9.00012-5
 https://doi.org/10.1016/j.agrformet.2025.110600
@@ -159,7 +159,7 @@ Future Work
 Open Science
 References
 Image and Visualisation Credits
-Disclaimer:",6,3065,
+Disclaimer:",6,3065
 9,eodashboard.org,VTN-UrbanExpansion,Urbanization monitoring from EO data,,Interactive maps,Economy,https://eodashboard.org/story/?id=VTN-UrbanExpansion,"https://doi.org/10.1016/j.progress.2011.04.001
 https://doi.org/10.1016/j.isprsjprs.2016.01.011
 https://doi.org/10.15625/2615-9783/24668
@@ -207,8 +207,8 @@ Future Development
 Open Science
 References
 Image and visualisation credits
-Disclaimer:",4,2764,
-10,eodashboard.org,air-pollution-us-india-china,"Air pollution in India, China and the U.S. have changed significantly over the past two decades",How NASA scientists are measuring nitrogen dioxide (NO2) and sulfur dioxide (SO2) from space,Maps + other tools,atmosphere,https://eodashboard.org/story/?id=air-pollution-us-india-china,,0,"OMI_trno2-COG
+Disclaimer:",4,2764
+10,eodashboard.org,air-pollution-us-india-china,"Air pollution in India, China and the U.S. have changed significantly over the past two decades",How NASA scientists are measuring nitrogen dioxide (NO2) and sulfur dioxide (SO2) from space,Maps + other tools,atmosphere,https://eodashboard.org/story/?id=air-pollution-us-india-china,https://doi.org/10.5067/Aura/OMI/DATA3008,1,"OMI_trno2-COG
 no2-monthly
 OMSO2PCA-COG","https://openveda.cloud/api/stac
 https://openveda.cloud/api/stac
@@ -228,7 +228,7 @@ Map Tour Example
 Ohio River basin
 Air Quality in the Ohio River Valley in 2009
 Air Quality in the Ohio River Valley in 2022
-Open Data",3,1203,
+Open Data",3,1203
 11,eodashboard.org,airports,"During COVID-19 related lockdowns, air travel decreased",How EO and AI can illustrate COVID-19 impacts on air travel,Interactive maps,covid-19,https://eodashboard.org/story/?id=airports,,0,"car_containers
 E13b_parked_airplanes","https://esa-eodashboards.github.io/eodashboard-catalog/trilateral
 https://esa-eodashboards.github.io/eodashboard-catalog/trilateral",,"https://raw.githubusercontent.com/eurodatacube/eodash/c59adc7d580c6ced1f85a44c5bdd18bf94b3c9ee/app/public/data/trilateral/JP01-E8_Fig1.png
@@ -237,13 +237,13 @@ https://raw.githubusercontent.com/aapopescu/eodashboard-narratives/aapopescu/cor
 Paris Airport (CDG)
 Copernicus Sentinel-2 observations
 Paris Airport Charles de Gaule
-Copernicus Sentinel-2",2,669,
-12,eodashboard.org,algal-blooms,Global warming and environmental pollution have led to a rise in the number and severity of HAB outbreaks,Read more about how satellites track phytoplankton’s algal blooms and its impact on tourism and fisheries,Simple,oceans,https://eodashboard.org/story/?id=algal-blooms,,0,N11_ocean_primary_productivity,https://esa-eodashboards.github.io/eodashboard-catalog/trilateral,,"https://raw.githubusercontent.com/eurodatacube/eodash/c59adc7d580c6ced1f85a44c5bdd18bf94b3c9ee/app/public/data/story-images/NASA%20Ocean%20Fig%201.png
+Copernicus Sentinel-2",2,669
+12,eodashboard.org,algal-blooms,Global warming and environmental pollution have led to a rise in the number and severity of HAB outbreaks,Read more about how satellites track phytoplankton’s algal blooms and its impact on tourism and fisheries,Simple,oceans,https://eodashboard.org/story/?id=algal-blooms,https://doi.org/10.1007/s10872-005-0074-7,1,N11_ocean_primary_productivity,https://esa-eodashboards.github.io/eodashboard-catalog/trilateral,,"https://raw.githubusercontent.com/eurodatacube/eodash/c59adc7d580c6ced1f85a44c5bdd18bf94b3c9ee/app/public/data/story-images/NASA%20Ocean%20Fig%201.png
 https://raw.githubusercontent.com/eurodatacube/eodash/c59adc7d580c6ced1f85a44c5bdd18bf94b3c9ee/app/public/data/story-images/NASA%20Ocean%20Fig%202.png",,"Global warming and environmental pollution have led to a rise in the number and severity of HAB outbreaks
 Satellites Track Phytoplankton’s Algal Blooms and its Impact on Tourism and Fisheries
 Aqua/MODIS collected this view of algal blooms along the central California coast on September 24, 2019:
 Lake Erie Predicted bloom severity data to 2021-05-09
-HAB occurrence (days)",0,603,
+HAB occurrence (days)",0,603
 13,eodashboard.org,antarctic_sea_ice_lows,Antarctic Ice lows,Unprecedented Antarctic Sea Ice Decline in 2023: Record Lows and Historic Anomalies,Interactive maps,extreme-events,https://eodashboard.org/story/?id=antarctic_sea_ice_lows,"https://www.nature.com/articles/s43247-023-00961-9
 https://www.nature.com/articles/s43247-022-00624-1
 https://doi.org/10.1029/2023GL104518
@@ -282,8 +282,10 @@ Wildlife breeding
 Ice shelf melting and sea level rise
 Open Science
 References
-Contributors",3,2477,
-14,eodashboard.org,atmosphere-combustion-intro,"NASA, ESA and JAXA, Working Together to Monitor our Atmosphere","Traffic, wildfires, and power plants all emit air pollutants and greenhouse gases as a product of combustion",Simple,atmosphere,https://eodashboard.org/story/?id=atmosphere-combustion-intro,,0,"NO2_daily
+Contributors",3,2477
+14,eodashboard.org,atmosphere-combustion-intro,"NASA, ESA and JAXA, Working Together to Monitor our Atmosphere","Traffic, wildfires, and power plants all emit air pollutants and greenhouse gases as a product of combustion",Simple,atmosphere,https://eodashboard.org/story/?id=atmosphere-combustion-intro,"https://doi.org/10.1038/s41558-020-0797-x
+https://doi.org/10.1029/2018GL079031
+https://doi.org/10.5270/esa-s5p_innovation-sif-20180501_20210320-v2.1-202104",4,"NO2_daily
 so2_daily
 CO_3_daily
 N2_CO2_jaxa_gosat
@@ -291,7 +293,7 @@ solar_induced_chlorophyll_fluorescence","https://esa-eodashboards.github.io/eoda
 https://esa-eodashboards.github.io/eodashboard-catalog/trilateral
 https://esa-eodashboards.github.io/eodashboard-catalog/trilateral
 https://esa-eodashboards.github.io/eodashboard-catalog/trilateral
-https://esa-eodashboards.github.io/eodashboard-catalog/trilateral",,,,"NASA, ESA and JAXA, Working Together to Monitor our Atmosphere",0,580,
+https://esa-eodashboards.github.io/eodashboard-catalog/trilateral",,,,"NASA, ESA and JAXA, Working Together to Monitor our Atmosphere",0,580
 15,eodashboard.org,australian-bushfires,Australian bushfires in 2019-2020 emitted 700 million metric tons of CO2 into the atmosphere,How Air Pollution affects Climate Change,Interactive maps,atmosphere,https://eodashboard.org/story/?id=australian-bushfires,https://www.nature.com/articles/s41586-021-03712-y,1,"CO_3_daily
 NO2_daily
 so2_daily","https://esa-eodashboards.github.io/eodashboard-catalog/trilateral
@@ -307,8 +309,13 @@ Map Tour Example
 07 November 2019
 08 November 2019
 09 November 2019
-Open Science",6,907,
-16,eodashboard.org,biomass-harmonization-activity,A view from space monitors land cover and tree to track aboveground biomass and carbon content,Read more about taking stock of global biomass maps,Interactive maps,biomass,https://eodashboard.org/story/?id=biomass-harmonization-activity,,0,"nceo_africa_2017
+Open Science",6,907
+16,eodashboard.org,biomass-harmonization-activity,A view from space monitors land cover and tree to track aboveground biomass and carbon content,Read more about taking stock of global biomass maps,Interactive maps,biomass,https://eodashboard.org/story/?id=biomass-harmonization-activity,"https://doi.org/10.5281/zenodo.7245450
+https://doi.org/10.1126/sciadv.abe1603
+https://doi.org/10.1016/j.rse.2020.112238
+https://doi.org/10.5281/zenodo.3928660
+https://doi.org/10.1126/sciadv.abc7447
+https://doi.org/10.5194/bg-13-4291-2016",6,"nceo_africa_2017
 RECCAP2_6_deforested_biomass
 RECCAP2_7_degraded_biomass
 RECCAP2_8_edge_biomass_change
@@ -332,7 +339,7 @@ https://esa-eodashboards.github.io/eodashboard-catalog/trilateral",https://openv
 https://raw.githubusercontent.com/eurodatacube/eodash/c59adc7d580c6ced1f85a44c5bdd18bf94b3c9ee/app/public/data/story-images/Biomass_Figure1.png",,"The Biomass Harmonization Activity
 Existing Biomass Products
 Explore Datasets
-Aboveground Woody Biomass",1,826,
+Aboveground Woody Biomass",1,826
 17,eodashboard.org,cairo-farmlands,Farmlands North of Cairo absorb so much atmospheric CO2 it can be measured from space,Satellite observations of solar-induced fluorescence shed light on plant photosynthetic activity,Interactive maps,atmosphere,https://eodashboard.org/story/?id=cairo-farmlands,https://doi.org/10.22002/D1.1347,6,"N2_CO2_jaxa_gosat
 solar_induced_chlorophyll_fluorescence
 N1_NO2_jaxa
@@ -354,12 +361,14 @@ Solar Induced Fluorescence (SIF) in monthly average [mW/m2/sr/nm]
 30 June 2018
 Nitrogen Dioxide (NO2) Column Density in daily [mol/m3]
 Open Data
-References & Data Sources",6,899,
-18,eodashboard.org,changes-in-arctic-sea-ice,The Arctic region shows changes most characteristic of global warming,Read more about the international collaboration for understanding changes in Arctic Sea Ice,Simple,cryosphere,https://eodashboard.org/story/?id=changes-in-arctic-sea-ice,,0,"sea_ice_thickness_cryosat
+References & Data Sources",6,899
+18,eodashboard.org,changes-in-arctic-sea-ice,The Arctic region shows changes most characteristic of global warming,Read more about the international collaboration for understanding changes in Arctic Sea Ice,Simple,cryosphere,https://eodashboard.org/story/?id=changes-in-arctic-sea-ice,"https://doi.org/10.5285/5b6033bfb7f241e89132a83fdc3d5364
+https://doi.org/10.5285/54e2ee0803764b4e84c906da3f16d81b
+https://doi.org/10.5067/OE8BDP5KU30Q",3,"sea_ice_thickness_cryosat
 sea_ice_thickness_envisat
 IS2SITMOGR4-cog","https://esa-eodashboards.github.io/eodashboard-catalog/trilateral
 https://esa-eodashboards.github.io/eodashboard-catalog/trilateral
-https://openveda.cloud/api/stac",https://openveda.cloud/api/raster,,,An International Collaboration for Understanding Changes in Arctic Sea Ice,0,409,
+https://openveda.cloud/api/stac",https://openveda.cloud/api/raster,,,An International Collaboration for Understanding Changes in Arctic Sea Ice,0,409
 19,eodashboard.org,covid-cars,Covid-19 Impact on the Automotive Industry,"The effect of lockdown on the automotive industry, observed from space",Simple,covid-19,https://eodashboard.org/story/?id=covid-cars,,0,car_containers,https://esa-eodashboards.github.io/eodashboard-catalog/trilateral,,"https://raw.githubusercontent.com/eurodatacube/eodash-assets/main/collections/E9_car_containers/Tri_E8.png
 https://raw.githubusercontent.com/eurodatacube/eodash-assets/main/collections/E9_car_containers/Tri_1_E8.png
 https://safety4sea.com/wp-content/uploads/2023/07/shutterstock_669659890.jpg
@@ -376,19 +385,20 @@ https://raw.githubusercontent.com/eurodatacube/eodash-assets/main/collections/E9
 https://raw.githubusercontent.com/eurodatacube/eodash-assets/main/collections/E9_car_containers/US021-E9-Fig4.png",,"Automotive Sector
 Japan: Port of Nagoya
 Singapore terminal
-Los Angeles International Airport",0,1441,
-20,eodashboard.org,covid-co2,Covid-19 Impacts on Greenhouse Gases,Effect of lockdown on Carbon Dioxide,Simple,covid-19,https://eodashboard.org/story/?id=covid-co2,https://www.nature.com/articles/s41558-020-0797-x,1,"co2-mean
+Los Angeles International Airport",0,1441
+20,eodashboard.org,covid-co2,Covid-19 Impacts on Greenhouse Gases,Effect of lockdown on Carbon Dioxide,Simple,covid-19,https://eodashboard.org/story/?id=covid-co2,"https://www.nature.com/articles/s41558-020-0797-x
+https://doi.org/10.1038/s41558-020-0797-x",2,"co2-mean
 N2_CO2_jaxa_gosat","https://openveda.cloud/api/stac
 https://esa-eodashboards.github.io/eodashboard-catalog/trilateral",https://openveda.cloud/api/raster,"https://admin.eoportal.org/documents/163813/6584772/OCO-2.jpg/c03826f2-7e52-558f-4282-e35a239c599e?t=1667648517773
 https://global.jaxa.jp/projects/sat/gosat/images/gosat_main_001.jpg
 https://raw.githubusercontent.com/eurodatacube/eodash-assets/main/collections/N2_CO2_mean/CO2_figure1.png
 https://raw.githubusercontent.com/eurodatacube/eodash-assets/main/collections/N2_CO2_mean/CO2_figure2.png",,"Impacts on Greenhouse Gases
 Regional Scale Changes in CO2
-CO2 Changes in Large Urban Areas",0,1172,
+CO2 Changes in Large Urban Areas",0,1172
 21,eodashboard.org,covid-no2,Covid-19 Impacts on Air Quality,Effect of lockdown on Nitrogen Dioxide,Simple,covid-19,https://eodashboard.org/story/?id=covid-no2,,0,NO2_daily,https://esa-eodashboards.github.io/eodashboard-catalog/trilateral,,"http://www.esa.int/var/esa/storage/images/esa_multimedia/images/2020/04/nitrogen_dioxide_concentrations_over_europe/21956023-2-eng-GB/Nitrogen_dioxide_concentrations_over_Europe_pillars.jpg
 https://raw.githubusercontent.com/eurodatacube/eodash-assets/main/collections/N1_NO2_trilateral/OMI.png
 https://raw.githubusercontent.com/eurodatacube/eodash-assets/main/collections/N1_NO2_trilateral/TROPOMI_India.png
-https://raw.githubusercontent.com/eurodatacube/eodash-assets/main/collections/N1_NO2_trilateral/NO2_China.png",,Covid-19 Impacts on Air Quality,0,516,
+https://raw.githubusercontent.com/eurodatacube/eodash-assets/main/collections/N1_NO2_trilateral/NO2_China.png",,Covid-19 Impacts on Air Quality,0,516
 22,eodashboard.org,early_rice_planting,Covid-19 Impacts on Rice Planting,Early Rice Planting in Sacramento (California),Interactive maps,covid-19,https://eodashboard.org/story/?id=early_rice_planting,,0,rice_planting,https://esa-eodashboards.github.io/eodashboard-catalog/trilateral,,"https://raw.githubusercontent.com/eurodatacube/eodash-assets/main/collections/E10c_rice_planting/US07-E10c-Fig1.png
 https://raw.githubusercontent.com/eurodatacube/eodash-assets/main/collections/E10c_rice_planting/US07-E10c-Fig2.png
 https://raw.githubusercontent.com/eurodatacube/eodash-assets/main/collections/E10c_rice_planting/US07-E10c-Fig3a.png
@@ -406,7 +416,7 @@ https://raw.githubusercontent.com/eurodatacube/eodash-assets/main/collections/E1
 Observation and Analysis Results
 NDVI Time Series
 Machine Learning
-Multi-mission approach",1,1667,
+Multi-mission approach",1,1667
 23,eodashboard.org,el_nino_part_3_food_security,El Niño 2023-2024: Impacts on food security,,Interactive maps,agriculture,https://eodashboard.org/story/?id=el_nino_part_3_food_security,"https://www.sciencedirect.com/science/article/abs/pii/S0308521X22002001
 https://www.mdpi.com/2073-4395/13/5/1339
 https://doi.org/10.1016/j.plaphy.2017.03.011
@@ -423,8 +433,8 @@ Latin America and the Caribbean: maize, beans and coffee
 Southeast Asia impacts on rice production
 Open Science datasets
 References
-Contributors",3,2123,
-24,eodashboard.org,esa-thwaites,Rapid Retreat of the Thwaites Glacier,The observations of the glacier are crucial for understanding and adapting to the impacts of global sea level rise,Interactive maps,cryosphere,https://eodashboard.org/story/?id=esa-thwaites,,0,"ADD_West_Antarctica_S1
+Contributors",3,2123
+24,eodashboard.org,esa-thwaites,Rapid Retreat of the Thwaites Glacier,The observations of the glacier are crucial for understanding and adapting to the impacts of global sea level rise,Interactive maps,cryosphere,https://eodashboard.org/story/?id=esa-thwaites,https://doi.org/10.5285/836f016a-33be-6ddc-e053-6c86abc0788e,1,"ADD_West_Antarctica_S1
 ADD_Meltmap
 ADD_Melt_Onset
 ADD_Melt_Season_End
@@ -447,8 +457,9 @@ More 4D Antarctica Datasets
 Open Data
 Read more
 Contributors
-Map baselayer and geometries",5,1993,
-25,eodashboard.org,european_fires,Evaluating Fire Impact on Populated Areas in Europe,"How the 2022 Gironde wildfire affected urban areas near Bordeaux, France",Maps + other tools,atmosphere,https://eodashboard.org/story/?id=european_fires,,0,"CO_3_daily
+Map baselayer and geometries",5,1993
+25,eodashboard.org,european_fires,Evaluating Fire Impact on Populated Areas in Europe,"How the 2022 Gironde wildfire affected urban areas near Bordeaux, France",Maps + other tools,atmosphere,https://eodashboard.org/story/?id=european_fires,"https://doi.org/10.2760/098587
+https://doi.org/10.2905/9F06F36F-4B11-47EC-ABB0-4F8B7B1D72EA",2,"CO_3_daily
 GHS-BUILT-S-R2023A","https://esa-eodashboards.github.io/eodashboard-catalog/trilateral
 https://esa-eodashboards.github.io/eodashboard-catalog/trilateral",,"https://www.esa.int/var/esa/storage/images/esa_multimedia/images/2012/02/sentinel-2/9658480-3-eng-GB/Sentinel-2_pillars.jpg
 https://upload.wikimedia.org/wikipedia/commons/7/74/Bordeaux%2C_Gironde%2C_France_%2822084271259%29.jpg
@@ -459,7 +470,7 @@ Copernicus Sentinel-2: seeing fire plumes, July 17 2022
 EC-JRC Global Human Settlement Layer
 Copernicus Sentinel-5P TROPOMI: Carbon Monoxide, 17 July 2022
 Understanding population CO exposure
-Open Science",4,1045,
+Open Science",4,1045
 26,eodashboard.org,extreme_air_pollution_india_and_pakistan,Extreme air pollution episodes in Northern India and Pakistan,,Maps + other tools,extreme-events,https://eodashboard.org/story/?id=extreme_air_pollution_india_and_pakistan,"https://doi.org/10.1088/1748-9326/aba714
 https://doi.org/10.1016/j.atmosenv.2019.117125
 https://www.sciencedirect.com/science/article/pii/S1352231019307642
@@ -486,7 +497,7 @@ Evolution of daily CO concentrations in Lucknow, 2023
 #### Why Lucknow, which is quite a distance from the fires detected by VIIRS, is experiencing high concentrations of CO, like those detected in New Delhi or Lahore?
 Conclusion
 Open Science
-References",4,3095,
+References",4,3095
 27,eodashboard.org,forest_loss_and_degradation,Forests on the Brink: Satellite Imagery unveiling Loss and Shifting Forest Landscapes,Forest Loss and Degradation worldwide,Interactive maps,biomass,https://eodashboard.org/story/?id=forest_loss_and_degradation,"https://www.nature.com/articles/s41467-023-39092-2
 https://www.nature.com/articles/s41558-022-01287-8
 https://doi.org/10.1126/science.aal4108
@@ -533,7 +544,7 @@ California, US
 Human proximity and resilience
 Temperate forests
 Restoration and conservation
-Secondary forest growth - ESA CCI RECCAP2",10,3073,
+Secondary forest growth - ESA CCI RECCAP2",10,3073
 28,eodashboard.org,hunga_tonga_aerosol_plumes,Tracking aerosol plumes from Hunga eruption of 2022,,Interactive maps,extreme-events,https://eodashboard.org/story/?id=hunga_tonga_aerosol_plumes,"https://doi.org/10.3389/feart.2022.976962
 https://doi.org/10.1029/2022GL098131
 https://doi.org/10.1038/s43247-022-00652-x
@@ -566,8 +577,8 @@ Submarine eruption and discolored seawater
 Precursors to volcanic eruptions
 Open Science
 Acknowledgements
-References",5,2121,
-29,eodashboard.org,jaxa-greenland-melting-and-darkening,Recent melting and darkening of the Greenland Ice Sheet,JAXA's JASMES Greenland Monitor provides observations of Greenland Ice Sheet,Simple,cryosphere,https://eodashboard.org/story/?id=jaxa-greenland-melting-and-darkening,,0,"4D_Greenland_Melt_Duration
+References",5,2121
+29,eodashboard.org,jaxa-greenland-melting-and-darkening,Recent melting and darkening of the Greenland Ice Sheet,JAXA's JASMES Greenland Monitor provides observations of Greenland Ice Sheet,Simple,cryosphere,https://eodashboard.org/story/?id=jaxa-greenland-melting-and-darkening,,1,"4D_Greenland_Melt_Duration
 4D_Greenland_Melt_Onset
 4D_Greenland_Melt_Season_End
 4D_Greenland_Meltmap","https://esa-eodashboards.github.io/eodashboard-catalog/trilateral
@@ -578,7 +589,7 @@ What exactly happens when surface melting occurs?
 How is the edge of the ice sheet?
 Satellite Observations
 Access Data from JASMES Greenland Monitor
-Contributors",0,627,
+Contributors",0,627
 30,eodashboard.org,lakes-algae,Algal blooms in lake waters,"Read more about observing the increases in algal blooms with ESA, NASA and JAXA satellites",Interactive maps,oceans,https://eodashboard.org/story/?id=lakes-algae,"https://doi.org/10.1021/acs.est.7b05950
 https://scholarlypublishingcollective.org/msup/aehm/article-abstract/17/4/341/171417/Increasing-algal-biomass-in-Lake-Vanern-despite?redirectedFrom=fulltext
 https://doi.org/10.1080/14634988.2014.976532
@@ -600,7 +611,7 @@ Lake Biwa
 Lake Biwa Temperature
 Map Example
 References
-Contributors",3,1911,
+Contributors",3,1911
 31,eodashboard.org,lakes-climate,"Changes in temperature, precipitation patterns and extremes impacting surface water hydrology",Read more about monitoring these impacts with Earth Observations,Interactive maps,oceans,https://eodashboard.org/story/?id=lakes-climate,"https://www.sciencedirect.com/topics/agricultural-and-biological-sciences/evapotranspiration
 https://doi.org/10.1126/science.aay9187
 https://doi.org/10.1038/d41586-023-01746-y
@@ -634,7 +645,7 @@ Lake Balaton
 ESA CCI Surface water temperature
 Explore Datasets
 References
-Contributors",7,2095,
+Contributors",7,2095
 32,eodashboard.org,lakes-human-activity,Changing lakes due to human activity,Read more about how human activities impact inland waters around the world,Interactive maps,oceans,https://eodashboard.org/story/?id=lakes-human-activity,https://www.sciencedirect.com/science/article/abs/pii/S0048969722043017,8,"Lakes_WQ_TURB_water_turbidity
 NLK_lakes
 landsat-c2l2-sr-lakes-aral-sea","https://esa-eodashboards.github.io/eodashboard-catalog/trilateral
@@ -647,7 +658,7 @@ Lake shrinkage
 Anthropogenic overuse as a driving force
 Aral Lake
 References
-Contributors",2,933,
+Contributors",2,933
 33,eodashboard.org,lakes-intro,Troubled Waters: Unraveling the Impacts of Climate Change on Inland Waters,Read more about how Air Pollution affects Climate Change,Maps + other tools,oceans,https://eodashboard.org/story/?id=lakes-intro,"https://doi.org/10.5268/IW-4.1.705
 https://ntrs.nasa.gov/citations/20210026776
 https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6959231/
@@ -666,8 +677,8 @@ https://esa-eodashboards.github.io/eodashboard-catalog/trilateral
 https://esa-eodashboards.github.io/eodashboard-catalog/trilateral",,https://www.esa.int/var/esa/storage/images/esa_multimedia/images/2019/07/lake_balaton_hungary/19487322-1-eng-GB/Lake_Balaton_Hungary_pillars.jpg,,"Impacts of climate on inland water
 References
 Read More
-Jupyter Notebook",0,856,
-34,eodashboard.org,nasa-thwaites,Pine Island Glacier and Thwaites Glacier,Two of the main pathways for ice from the West Antarctic Ice Sheet entering the Amundsen Sea,Interactive maps,cryosphere,https://eodashboard.org/story/?id=nasa-thwaites,,0,"landsat-c2l2-sr-antarctic-glaciers-thwaites
+Jupyter Notebook",0,856
+34,eodashboard.org,nasa-thwaites,Pine Island Glacier and Thwaites Glacier,Two of the main pathways for ice from the West Antarctic Ice Sheet entering the Amundsen Sea,Interactive maps,cryosphere,https://eodashboard.org/story/?id=nasa-thwaites,,1,"landsat-c2l2-sr-antarctic-glaciers-thwaites
 landsat-c2l2-sr-antarctic-glaciers-pine-island","https://openveda.cloud/api/stac
 https://openveda.cloud/api/stac",https://openveda.cloud/api/raster,"https://raw.githubusercontent.com/eurodatacube/eodash/c59adc7d580c6ced1f85a44c5bdd18bf94b3c9ee/app/public/data/story-images/NASA-MODIS-thwaites.gif
 https://sealevel.nasa.gov/internal_resources/480
@@ -678,12 +689,12 @@ Landsat imagery
 Pine Island Glacier
 Pine Island
 Landsat data
-Contributors",4,1212,
+Contributors",4,1212
 35,eodashboard.org,nightlights,During COVID-19 lockdowns night lights in central business districts decreased,"Read more about how researchers are using night lights to track variations in energy use, migration, and transportation",Interactive maps,economy,https://eodashboard.org/story/?id=nightlights,,0,nightlights-hd-monthly,https://openveda.cloud/api/stac,https://openveda.cloud/api/raster,,,"Port of Dunkirk
 Nighlights in the Port of Dunkirk, France
 Tokyo, Japan
 Suomi-NPP Visible Infrared Imaging Radiometer Suite (VIIRS)
-NASA Nightlights datasets are available for the following cities:",4,738,
+NASA Nightlights datasets are available for the following cities:",4,738
 36,eodashboard.org,nightlights_from_space,Observing Nighlights from Space,,Maps + other tools,economy,https://eodashboard.org/story/?id=nightlights_from_space,https://doi.org/10.11487/oukan.2021.0_B-4-4,4,"nightlights-hd-monthly
 JAXA_Nighttimelevel_Urban
 JAXA_Nighttimelevel_Rural","https://openveda.cloud/api/stac
@@ -699,7 +710,7 @@ Nighttime Light Rural (NTLR)
 Jupyter Notebook
 Visualisation Portals
 References
-Contributors",3,1040,
+Contributors",3,1040
 37,eodashboard.org,ocean-colours,Understanding climate change effects on water temperature and ocean currents is vital to managing these resources,Read more about Satellite Sensors Tracking Ocean Color Changes to Predict Phytoplankton Health,Interactive maps,oceans,https://eodashboard.org/story/?id=ocean-colours,"https://doi.org/10.1111/j.1365-2486.2009.01890.x
 https://doi.org/10.1007/s10872-016-0367-z",4,"N11_ocean_primary_productivity
 ocean_primary_productivity","https://esa-eodashboards.github.io/eodashboard-catalog/trilateral
@@ -710,8 +721,10 @@ https://raw.githubusercontent.com/eurodatacube/eodash/c59adc7d580c6ced1f85a44c5b
 https://raw.githubusercontent.com/eurodatacube/eodash/c59adc7d580c6ced1f85a44c5bdd18bf94b3c9ee/app/public/data/story-images/Oyashio%20and%20time%20series.png",,"Satellite Sensors Tracking Ocean Color Changes to Predict Phytoplankton Health
 Explore Datasets
 Map Example
-References",1,474,
-38,eodashboard.org,ocean_plants,Satellite images reveal a view of the ocean that is as rich and complex as that of land,Read more about following the activity of plants in the ocean from space,Interactive maps,oceans,https://eodashboard.org/story/?id=ocean_plants,,0,"ocean_primary_productivity
+References",1,474
+38,eodashboard.org,ocean_plants,Satellite images reveal a view of the ocean that is as rich and complex as that of land,Read more about following the activity of plants in the ocean from space,Interactive maps,oceans,https://eodashboard.org/story/?id=ocean_plants,"https://doi.org/10.5285/69b2c9c6c4714517ba10dab3515e4ee6
+https://doi.org/10.1007/s10872-005-0074-7
+https://doi.org/10.4319/lo.1997.42.1.0001",6,"ocean_primary_productivity
 N11_ocean_primary_productivity
 MO_NPP_npp_vgpm","https://esa-eodashboards.github.io/eodashboard-catalog/trilateral
 https://esa-eodashboards.github.io/eodashboard-catalog/trilateral
@@ -722,7 +735,7 @@ https://raw.githubusercontent.com/eurodatacube/eodash/c59adc7d580c6ced1f85a44c5b
 Plants and the Climate
 Explore Datasets
 Monthly global Marine Phytoplankton Primary Production
-Map Example",3,1036,
+Map Example",3,1036
 39,eodashboard.org,primary-productivity,One of the most important processes in nature is primary productivity,Read more about how satellite sensors take the pulse of our marine ecosystems,Interactive maps,oceans,https://eodashboard.org/story/?id=primary-productivity,"https://doi.org/10.3390/rs12050826
 https://doi.org/10.3389/fmars.2015.00001
 https://doi.org/10.1029/2021gl096965
@@ -731,7 +744,7 @@ https://raw.githubusercontent.com/eurodatacube/eodash/c59adc7d580c6ced1f85a44c5b
 https://raw.githubusercontent.com/eurodatacube/eodash/c59adc7d580c6ced1f85a44c5bdd18bf94b3c9ee/app/public/data/story-images/Delta%20NPP.png
 https://raw.githubusercontent.com/eurodatacube/eodash/c59adc7d580c6ced1f85a44c5bdd18bf94b3c9ee/app/public/data/story-images/1-EO-Dashboard_Water_Story_Images_2.png",,"Ocean Colors
 References
-Map Example",1,1287,
+Map Example",1,1287
 40,eodashboard.org,record_breaking_temperatures,El Niño 2023-2024 (Part 1): Record-breaking temperatures,Read more about observing land surface temperature from space,Interactive maps,extreme-events,https://eodashboard.org/story/?id=record_breaking_temperatures,"https://doi.org/10.1038/s41591-023-02419-z
 https://www.nature.com/articles/s41591-023-02419-z",19,"NASA_ECOSTRESS_LST
 Sentinel-3-SLSTR-L2-LST","https://esa-eodashboards.github.io/eodashboard-catalog/trilateral
@@ -752,7 +765,7 @@ Night time temperatures
 Rome's Urban Heat Island
 Athens' Urban Heat Island
 Datasets
-### References",3,1771,
+### References",3,1771
 41,eodashboard.org,rising_global_sea_surface_temperatures,El Niño 2023-2024 (Part 2): Rising Global Sea Surface Temperatures,Read more about record-breaking sea surface temperatures,Interactive maps,extreme-events,https://eodashboard.org/story/?id=rising_global_sea_surface_temperatures,"https://www.nature.com/articles/s43017-023-00427-8#citeas
 https://www.nature.com/articles/s41586-023-06236-9#citeas
 https://doi.org/10.1038/s41598-024-65291-y
@@ -772,7 +785,7 @@ The Kuroshio extension
 Unusual Shift of the Kuroshio Extension
 Monthly Sea Surface Temperature Anomalies
 Datasets
-References",3,1408,
+References",3,1408
 42,eodashboard.org,science-hub-team-1-story,Exploring our atmosphere with EarthCARE,,Maps + other tools,atmosphere,https://eodashboard.org/story/?id=science-hub-team-1-story,"https://amt.copernicus.org/preprints/amt-2023-252/
 https://egusphere.copernicus.org/preprints/2025/egusphere-2025-1227/
 https://doi.org/10.1016/j.atmosres.2023.xxxxx
@@ -816,7 +829,7 @@ Conclusions
 Open Science
 Notebook
 References
-Contributors",4,3078,
+Contributors",4,3078
 43,eodashboard.org,science-hub-team-2-story,Clustering Ocean Water Types Using Spectral EO Data,,Maps + other tools,oceans,https://eodashboard.org/story/?id=science-hub-team-2-story,"https://doi.org/10.1002/lno.12606
 https://doi.org/10.1016/j.isprsjprs.2020.02.017
 https://doi.org/10.3390/rs12060931
@@ -852,7 +865,7 @@ Seasonal Variations
 Conclusions
 Open Science
 Notebook
-References",1,2477,
+References",1,2477
 44,eodashboard.org,science-hub-team-4-story,Wet snow mapping with multimodal foundation models - can we drop the reference?,,Simple,cryosphere,https://eodashboard.org/story/?id=science-hub-team-4-story,"https://tc.copernicus.org/articles/14/935/2020/
 https://doi.org/10.1109/36.842004
 https://arxiv.org/abs/2403.15356
@@ -881,7 +894,7 @@ Conclusions
 Future Roadmap: Data
 Future Roadmap: Model Architecture
 Open Science
-References",0,2121,
+References",0,2121
 45,eodashboard.org,science-hub-team-5-story,Glacier monitoring under global warming trends through remote sensing – An example from The Third Pole,,Interactive maps,cryosphere,https://eodashboard.org/story/?id=science-hub-team-5-story,"https://doi.org/10.1038/s41561-023-01331-y
 https://doi.org/10.1038/s41586-021-03436-z
 https://doi.org/10.5194/tc-9-2071-2015
@@ -913,7 +926,7 @@ Moisture Extent Evolution (Sentinel-1)
 Conclusions
 Future work
 Open Science
-References",1,2071,
+References",1,2071
 46,eodashboard.org,scienceHub_timeSeries_vegetation,Evaluating time series interpolation techniques for vegetation monitoring using remote sensing data,,Maps + other tools,biomass,https://eodashboard.org/story/?id=scienceHub_timeSeries_vegetation,"https://doi.org/10.3390/f14040828
 https://doi.org/10.1016/j.jag.2018.11.008",3,"ESDC_kndvi
 ndvi_deepESDL","https://esa-eodashboards.github.io/eodashboard-catalog/trilateral
@@ -950,8 +963,10 @@ Results
 Conclusions
 Open Science
 Notebook
-References",6,1480,
-47,eodashboard.org,sea-ice-extent,The sea ice extent has been rapidly decreasing in recent years as global temperatures have risen,Monitoring Sea Ice Extent and Concentration from Passive Microwave,Interactive maps,cryosphere,https://eodashboard.org/story/?id=sea-ice-extent,,0,"sea_ice_thickness_cryosat
+References",6,1480
+47,eodashboard.org,sea-ice-extent,The sea ice extent has been rapidly decreasing in recent years as global temperatures have risen,Monitoring Sea Ice Extent and Concentration from Passive Microwave,Interactive maps,cryosphere,https://eodashboard.org/story/?id=sea-ice-extent,"https://doi.org/10.5285/5b6033bfb7f241e89132a83fdc3d5364
+https://doi.org/10.5285/54e2ee0803764b4e84c906da3f16d81b
+https://doi.org/10.5067/OE8BDP5KU30Q",3,"sea_ice_thickness_cryosat
 sea_ice_thickness_envisat
 IS2SITMOGR4-cog
 N12_1_sea_ice_concentration_arctic","https://esa-eodashboards.github.io/eodashboard-catalog/trilateral
@@ -964,8 +979,10 @@ GCOM-W Observations
 2024-07-31
 Climate Change and Ice-Albedo Feedback
 Northern Sea Route
-Open Data",2,893,
-48,eodashboard.org,sea-ice-freeboard-thickness,Measuring Thickness of Sea Ice in the Polar Oceans,Read more about monitoring Sea Ice Freeboard & Thickness from Satellite Altimetry.,Interactive maps,cryosphere,https://eodashboard.org/story/?id=sea-ice-freeboard-thickness,,0,"IS2SITMOGR4-cog
+Open Data",2,893
+48,eodashboard.org,sea-ice-freeboard-thickness,Measuring Thickness of Sea Ice in the Polar Oceans,Read more about monitoring Sea Ice Freeboard & Thickness from Satellite Altimetry.,Interactive maps,cryosphere,https://eodashboard.org/story/?id=sea-ice-freeboard-thickness,"https://doi.org/10.5067/OE8BDP5KU30Q
+https://doi.org/10.5285/54e2ee0803764b4e84c906da3f16d81b
+https://doi.org/10.5285/5b6033bfb7f241e89132a83fdc3d5364",3,"IS2SITMOGR4-cog
 sea_ice_thickness_envisat
 sea_ice_thickness_cryosat","https://openveda.cloud/api/stac
 https://esa-eodashboards.github.io/eodashboard-catalog/trilateral
@@ -975,14 +992,14 @@ Sea Ice Thickness (ICESat-2)
 ESA's CryoSat-2 & Envisat
 Explore Datasets
 ENVISAT Map
-Envisat Sea Ice Thickness Product",2,667,
+Envisat Sea Ice Thickness Product",2,667
 49,eodashboard.org,shipping,Travel restrictions interrupted Global Supply chains dependent on cargo shipping,"Covid-19 Impacts on global shipping, observed from satellites",Interactive maps,covid-19,https://eodashboard.org/story/?id=shipping,,0,E13c_shipping_activity,https://esa-eodashboards.github.io/eodashboard-catalog/trilateral,,,,"Satellite observations of supply chains
 Detection of ships on PlanetScope images
 Ship Detections in Sentinel-2 imagery
 Port of Genoa
 Copernicus Sentinel-2
-Port of Genoa, Italy",3,660,
-50,eodashboard.org,thwaites-intro,Collaboration on Glaciers and Ice Sheets Research,Researchers and scientists across the globe are paying daily attention to ice formations in Antarctica and Greenland,Simple,cryosphere,https://eodashboard.org/story/?id=thwaites-intro,,0,"landsat-c2l2-sr-antarctic-glaciers-thwaites
+Port of Genoa, Italy",3,660
+50,eodashboard.org,thwaites-intro,Collaboration on Glaciers and Ice Sheets Research,Researchers and scientists across the globe are paying daily attention to ice formations in Antarctica and Greenland,Simple,cryosphere,https://eodashboard.org/story/?id=thwaites-intro,,2,"landsat-c2l2-sr-antarctic-glaciers-thwaites
 landsat-c2l2-sr-antarctic-glaciers-pine-island
 ADD_West_Antarctica_S1
 ADD_Meltmap
@@ -1002,8 +1019,11 @@ https://esa-eodashboards.github.io/eodashboard-catalog/trilateral
 https://esa-eodashboards.github.io/eodashboard-catalog/trilateral
 https://esa-eodashboards.github.io/eodashboard-catalog/trilateral
 https://esa-eodashboards.github.io/eodashboard-catalog/trilateral
-https://esa-eodashboards.github.io/eodashboard-catalog/trilateral",https://openveda.cloud/api/raster,,,Research Collaboration on Glaciers and other ice formations,0,381,
-51,eodashboard.org,urban-health-final,Urban Health and Megacities: the case of New Delhi,Satellite perspective provide urban health indicators,Maps + other tools,atmosphere,https://eodashboard.org/story/?id=urban-health-final,https://www.nature.com/articles/s41597-024-04228-6,1,"facebook_population_density
+https://esa-eodashboards.github.io/eodashboard-catalog/trilateral",https://openveda.cloud/api/raster,,,Research Collaboration on Glaciers and other ice formations,0,381
+51,eodashboard.org,urban-health-final,Urban Health and Megacities: the case of New Delhi,Satellite perspective provide urban health indicators,Maps + other tools,atmosphere,https://eodashboard.org/story/?id=urban-health-final,"https://www.nature.com/articles/s41597-024-04228-6
+https://doi.org/10.7927/3xxe-ap97
+https://doi.org/10.7927/H4F47M65
+https://doi.org/10.11487/oukan.2021.0_B-4-4",5,"facebook_population_density
 NO2_daily
 grdi-v1-raster
 grdi-vnl-slope-raster
@@ -1045,7 +1065,7 @@ The Global Gridded Relative Deprivation Index (GRDI)
 Mapping poverty and deprivation Worldwide
 ### Open Science
 Open Science
-Jupyter Notebook",12,1763,
+Jupyter Notebook",12,1763
 52,eodashboard.org,world_crop_supply_and_demand,"Satellites are providing insights into agricultural production, crop conditions, and food supply",Satellite data applications for environmental impacts on world cereal supply and demand (2022),Interactive maps,agriculture,https://eodashboard.org/story/?id=world_crop_supply_and_demand,,0,geoglam,https://openveda.cloud/api/stac,https://openveda.cloud/api/raster,"https://raw.githubusercontent.com/eurodatacube/eodash/master/app/public/data/story-images/Agriculture.jpeg
 https://raw.githubusercontent.com/eurodatacube/eodash/c59adc7d580c6ced1f85a44c5bdd18bf94b3c9ee/app/public/data/story-images/AMIS_EW_synthesis_202205.jpeg
 https://raw.githubusercontent.com/eurodatacube/eodash/c59adc7d580c6ced1f85a44c5bdd18bf94b3c9ee/app/public/data/story-images/NDVI%20AGMET.png
@@ -1081,7 +1101,7 @@ Case Studies
 1. Tanzania - WorldCereal examples
 2. North Africa and Middle East drought - NASA Harvest-GEOGLAM AGMET
 3. Brazil - WorldCereal examples
-Open Science",1,2254,
+Open Science",1,2254
 53,VEDA Dashboard,Tornadoes_2011_Vegetation,How the 2011 Tornadoes Transformed Alabama’s Vegetation,An Analysis of Vegetation Loss from Two of the Deadliest Tornadoes in the 2011 Super Outbreak,Interactive maps,"Natural Disasters
 Agriculture",https://www.earthdata.nasa.gov/dashboard/stories/Tornadoes_2011_Vegetation,"https://www.mdpi.com/2073-4433/11/6/613
 https://journals.ametsoc.org/view/journals/bams/101/3/bams-d-19-0097.1.xml",9,"Tornado_Tracks_2011
@@ -1114,7 +1134,7 @@ Tuscaloosa-Birmingham EF-4 Tornado: NCEI Hail reports
 Conclusion: Why Vegetation Loss Matters
 References
 Data Access
-Additional Resources",12,2415,
+Additional Resources",12,2415
 54,VEDA Dashboard,air-quality-and-covid-19,Air Quality and COVID-19,"When governments began implementing shutdowns at the start of the COVID-19 pandemic, scientists wondered how the atmosphere would respond to the sudden change in human behavior.",Interactive maps,Air Quality,https://www.earthdata.nasa.gov/dashboard/stories/air-quality-and-covid-19,,0,"no2-monthly-diff
 no2-monthly
 nightlights-hd-monthly","https://openveda.cloud/api/stac
@@ -1127,11 +1147,11 @@ Seasonal Changes in NO2
 Seeing Air Pollution from Space
 Reinforcing Measurements: Nighttime Lights
 Measuring Air Pollution on the Ground at Airports
-Seeing Rebounds in NO2",21,1249,
-55,VEDA Dashboard,so2-volcanoes,Monitoring Volcanic Sulfur Dioxide Emissions,NASA monitors volcanic emissions and its impact on global air quality,Maps + other tools,Air Quality,https://www.earthdata.nasa.gov/dashboard/stories/so2-volcanoes,,0,OMSO2PCA-COG,https://openveda.cloud/api/stac,https://openveda.cloud/api/raster,"https://raw.githubusercontent.com/NASA-IMPACT/veda-config/main/stories/media/air-quality-so2-volcanoes/Kamoamoa_2011.jpg
+Seeing Rebounds in NO2",21,1249
+55,VEDA Dashboard,so2-volcanoes,Monitoring Volcanic Sulfur Dioxide Emissions,NASA monitors volcanic emissions and its impact on global air quality,Maps + other tools,Air Quality,https://www.earthdata.nasa.gov/dashboard/stories/so2-volcanoes,https://doi.org/10.5067/Aura/OMI/DATA3008,1,OMSO2PCA-COG,https://openveda.cloud/api/stac,https://openveda.cloud/api/raster,"https://raw.githubusercontent.com/NASA-IMPACT/veda-config/main/stories/media/air-quality-so2-volcanoes/Kamoamoa_2011.jpg
 https://raw.githubusercontent.com/NASA-IMPACT/veda-config/main/stories/media/air-quality-so2-volcanoes/Degassing.jpg
 https://raw.githubusercontent.com/NASA-IMPACT/veda-config/main/stories/media/air-quality-so2-volcanoes/La_Palma_lava_flows_into_the_sea.jpg",,"Monitoring air pollution with satellites
-The role of volcanic activity in sulfuric emissions",4,745,
+The role of volcanic activity in sulfuric emissions",4,745
 56,VEDA Dashboard,blizzards,When Winter Rages,Exploring the Power and Impact of Blizzards,Interactive maps,Natural Disasters,https://www.earthdata.nasa.gov/dashboard/stories/blizzards,"https://doi.org/10.1007/s00392-011-0356-6
 https://doi.org/10.1175/BAMS-D-13-00101.1",14,"blizzard-count
 blizzard-alley
@@ -1201,7 +1221,7 @@ Societal Impacts of Blizzards
 Conclusion
 References
 Data Access
-Additional Resources",29,4506,
+Additional Resources",29,4506
 57,VEDA Dashboard,burn-scar,"Wildfires Affect Local Weather, Climate, and Hydrology",A study on the lasting impacts of the November 2018 Camp Fire in Northern California,Maps + other tools,"Natural Disasters
 Wildfires",https://www.earthdata.nasa.gov/dashboard/stories/burn-scar,"https://doi.org/10.1175/BAMS-D-24-0336.1
 https://doi.org/10.1175/1520-0450(1984)023%3C0541:EOCPBM%3E2.0.CO;2
@@ -1228,7 +1248,7 @@ Satellite Data Analysis of Fire Impacts on Surface Hydrology
 Conclusion
 How to Cite This Work
 References
-Data Access",5,2905,
+Data Access",5,2905
 58,VEDA Dashboard,changing-landscapes,Changing landscapes,"COVID-19 related restrictions impacted the way people travelled, and as a result the ways in which we interact with the human-made and natural environments have changed",Maps + other tools,Sustainable Energy,https://www.earthdata.nasa.gov/dashboard/stories/changing-landscapes,,0,nightlights-hd-monthly,https://openveda.cloud/api/stac,https://openveda.cloud/api/raster,"https://raw.githubusercontent.com/NASA-IMPACT/veda-config/main/stories/media/changing-landscapes/changes-parking-lot.png
 https://raw.githubusercontent.com/NASA-IMPACT/veda-config/main/stories/media/changing-landscapes/changes-ports.png
 https://raw.githubusercontent.com/NASA-IMPACT/veda-config/main/stories/media/changing-landscapes/changes-heat.png
@@ -1237,7 +1257,7 @@ Changes in traffic and parking lot patterns
 Tracking changes in ports
 Changes in urban heat
 Fewer prescribed burns during the pandemic
-What have we learned?",1,943,
+What have we learned?",1,943
 59,VEDA Dashboard,eis-coastal-risks,Unraveling the components of coastal risk,NASA measurements and models shed light on present and future coastal risks,Maps + other tools,"Sea Level Change
 Water Resources",https://www.earthdata.nasa.gov/dashboard/stories/eis-coastal-risks,"https://doi.org/10.1016/j.envc.2020.100001
 https://doi.org/10.1016/j.iswcr.2020.06.007
@@ -1254,14 +1274,14 @@ Human activities change Bangladesh’s water cycle and landscape
 Depleting aquifers
 Changing landscape
 Changing sea level
-Is water cycle change compounding the risk of coastal flooding from sea-level rise?",4,836,
+Is water cycle change compounding the risk of coastal flooding from sea-level rise?",4,836
 60,VEDA Dashboard,crystal-lake-mercury,Wildfires Affect Water Quality,A Mercury Deposition Analysis of Crystal Lake in Southern California,Maps + other tools,"Water Resources
 Wildfires
 Water Quality",https://www.earthdata.nasa.gov/dashboard/stories/crystal-lake-mercury,,0,,,,,,"Introduction
 Wildfires Lead to Deposition
 Consequences of Mercury Deposition
 Satellite Analysis of Crystal Lake, Los Angeles County, CA
-Conclusion",0,1192,
+Conclusion",0,1192
 61,VEDA Dashboard,cyclones-beryl,Hurricane Beryl (2024),The Strongest July Hurricane in Atlantic Basin History,Interactive maps,"Natural Disasters
 Tropical",https://www.earthdata.nasa.gov/dashboard/stories/cyclones-beryl,https://doi.org/10.1109/TGRS.2007.898274,3,"viirs_mosaic-cyclone-beryl
 GPM_3IMERGDF
@@ -1277,7 +1297,7 @@ Surface Weather
 Conclusion
 References
 Data Access
-Additional Resources",3,1335,
+Additional Resources",3,1335
 62,VEDA Dashboard,darnah-flood,The Deadliest Flood of the 21st Century,"An Overview of the September 11, 2023 Darnah, Libya Flood",Interactive maps,Natural Disasters,https://www.earthdata.nasa.gov/dashboard/stories/darnah-flood,https://doi.org/10.51984/jopas.v21i2,2,"darnah-gpm-daily
 darnah-flood","https://openveda.cloud/api/stac
 https://openveda.cloud/api/stac",https://openveda.cloud/api/raster,"https://raw.githubusercontent.com/NASA-IMPACT/veda-config/main/stories/media/darnah-flood/darnah-flood-extent.jpg
@@ -1299,13 +1319,15 @@ Satellite Analysis
 Building Footprint Analysis
 Aftermath and Implications
 Additional Resources
-References",12,1648,
+References",12,1648
 63,VEDA Dashboard,delta-disasters,Deluge and Devastation,NASA data reveals the lasting impacts of compounding disasters in the Mississippi Delta.,Maps + other tools,"Agriculture
 Natural Disasters
 Water Resources",https://www.earthdata.nasa.gov/dashboard/stories/delta-disasters,,5,"HLSS30_2.0
 fldas-soil-moisture-anomalies
 lis-global-da-qsb
-delta-disasters-planet-flood","https://cmr.earthdata.nasa.gov/stac/LPCLOUD
+delta-disasters-planet-flood
+delta-disasters-hd-blackmarble-nightlights","https://cmr.earthdata.nasa.gov/stac/LPCLOUD
+https://openveda.cloud/api/stac
 https://openveda.cloud/api/stac
 https://openveda.cloud/api/stac
 https://openveda.cloud/api/stac","https://staging.openveda.cloud/api/titiler-cmr/WebMercatorQuad/tilejson.json
@@ -1320,7 +1342,7 @@ Rolling Fork: Disaster Returns
 A Compounding Crisis of Risk and Recovery
 References
 Data Access
-Additional Resources",5,1622,
+Additional Resources",5,1622
 64,VEDA Dashboard,derecho-impacts,NASA Data Fusion Analysis of Derechos and Their Impact on Rural America,"An assessment of the May 12, 2022 derecho’s destruction throughout the Northern Plains region of the United States",Maps + other tools,"Natural Disasters
 Air Quality
 Agriculture",https://www.earthdata.nasa.gov/dashboard/stories/derecho-impacts,https://journals.ametsoc.org/view/journals/bams/106/1/BAMS-D-24-0140.1.xml?tab_body=pdf,9,"wldas-derecho-sm
@@ -1394,11 +1416,11 @@ Community Consequences and Emergency Response
 Conclusion and Future Outlook
 References
 Data Access
-Additional Resources",14,4463,
+Additional Resources",14,4463
 65,VEDA Dashboard,dust-deposition,"Dust in the Wind, Life in the Water",Effects of African Dust on Plankton Growth in the Tropical North Atlantic Region,Maps + other tools,"Biodiversity
 Tropical",https://www.earthdata.nasa.gov/dashboard/stories/dust-deposition,"https://www.sciencedirect.com/science/article/pii/S135223102300448X
 https://doi.org/10.1029/2011jd016283
-https://doi.org/10.1029/2011GL050415",7,,,,"https://raw.githubusercontent.com/NASA-IMPACT/veda-config/main/stories/media/dust-deposition/dust.gif
+https://doi.org/10.1029/2011GL050415",7,OCI_PACE_Chlorophyll_a,https://dev.openveda.cloud/api/stac,,"https://raw.githubusercontent.com/NASA-IMPACT/veda-config/main/stories/media/dust-deposition/dust.gif
 https://raw.githubusercontent.com/NASA-IMPACT/veda-config/main/stories/media/dust-deposition/dust-deposition-aoi.jpg
 https://raw.githubusercontent.com/NASA-IMPACT/veda-config/main/stories/media/dust-deposition/dust_img2.jpg
 https://raw.githubusercontent.com/NASA-IMPACT/veda-config/main/stories/media/dust-deposition/Dust_Depot_Cartoon1.png
@@ -1415,7 +1437,7 @@ Dust Deposition and Phytoplankton
 Conclusion
 References
 Data Access
-Additional Resources",1,1999,
+Additional Resources",1,1999
 66,VEDA Dashboard,ercot-sustainability,Preparing ERCOT for Weather Extremes in Texas,Concerns of Sustainable Energy in the Lone Star State,Maps + other tools,Sustainable Energy,https://www.earthdata.nasa.gov/dashboard/stories/ercot-sustainability,"https://doi.org/10.1016/j.erss.2021.102232
 https://www.sciencedirect.com/science/article/pii/S2214629621001997",9,"ercot-houston-nightlights-freeze
 ERCOT-MODIS","https://openveda.cloud/api/stac
@@ -1427,12 +1449,16 @@ Moving Forward: Building a Resilient Grid
 Conclusion
 References
 Data Access
-Additional Resources",2,1316,
+Additional Resources",2,1316
 67,VEDA Dashboard,fire-life-cycle,Hydrological Drivers and Impacts of Fire,NASA's Earth Information System investigates pre-fire hydrological conditions and post-fire impacts on eco-hydrology,Maps + other tools,"Water Resources
-Wildfires",https://www.earthdata.nasa.gov/dashboard/stories/fire-life-cycle,,0,"mtbs-burn-severity
+Wildfires",https://www.earthdata.nasa.gov/dashboard/stories/fire-life-cycle,"https://doi.org/10.1029/2017JD027823
+https://doi.org/10.3390/rs12182870
+https://doi.org/10.1016/j.rse.2015.01.010",3,"mtbs-burn-severity
 disalexi-etsuppression
 lis-etsuppression
+lis-tvegsuppression
 frp-max-thomasfire","https://openveda.cloud/api/stac
+https://openveda.cloud/api/stac
 https://openveda.cloud/api/stac
 https://openveda.cloud/api/stac
 https://openveda.cloud/api/stac",https://openveda.cloud/api/raster,"https://raw.githubusercontent.com/NASA-IMPACT/veda-config/main/stories/media/fire-life-cycle/dixie_burn_2.png
@@ -1450,9 +1476,12 @@ Ecosystem response to fires is complex!
 Modeling Post-fire Vegetation Response
 Downstream Effects of Fire on Debris Flow Risk
 Additional resources
-Explore the Missions",9,1222,
+Explore the Missions",9,1222
 68,VEDA Dashboard,heat_cattle,Heat Waves and Cold Snaps Threaten the $80 Billion Cattle Industry,Understanding Physical Stress in Cattle: Heat and Cold Extremes,Interactive maps,"Heat Stress
-Mortality",https://www.earthdata.nasa.gov/dashboard/stories/heat_cattle,https://www.nature.com/articles/s41598-025-99621-5,1,"blizzard-count
+Mortality",https://www.earthdata.nasa.gov/dashboard/stories/heat_cattle,"https://www.nature.com/articles/s41598-025-99621-5
+https://doi.org/10.1175/JAMC-D-15-0350.1
+https://doi.org/10.3390/rs13040813
+https://doi.org/10.1016/j.rse.2021.112357",9,"blizzard-count
 smap-L3-soil-moisture-AM-v1
 ndvi-global-2022
 nlcd-annual-conus-v2
@@ -1478,7 +1507,7 @@ Grasslands: Ecological Backbone of Cattle Production
 Large Operations: Resources, But Still Vulnerable
 The Accelerating Stress in Traditional Hot States
 Data Access
-Additional Resources",8,1810,
+Additional Resources",8,1810
 69,VEDA Dashboard,houston-aod,"Aerosols and Their Impacts on Houston, TX","A look into how aerosols affect those in and around Houston, TX.",Maps + other tools,"Air Quality
 Greenhouse Gases",https://www.earthdata.nasa.gov/dashboard/stories/houston-aod,https://doi.org/10.1029/2024GH001079,1,"houston-aod
 houston-aod-diff","https://openveda.cloud/api/stac
@@ -1492,9 +1521,13 @@ AOD Time series for Western Houston
 AOD Timseries for IAH
 How to Cite This Work
 Data Access
-Additional Resources",5,1153,
+Additional Resources",5,1153
 70,VEDA Dashboard,hurricane-ian,Hurricane Ian and Impacts on Vegetation,A in-depth look on how hurricane Ian impacted vegetation on Sanibel Island near Fort Myers.,Interactive maps,"Natural Disasters
-Tropical",https://www.earthdata.nasa.gov/dashboard/stories/hurricane-ian,,0,"hls-ndvi
+Tropical",https://www.earthdata.nasa.gov/dashboard/stories/hurricane-ian,"https://doi.org/10.1016/j.rse.2020.112167
+https://doi.org/10.1016/j.rse.2023.113462
+https://doi.org/10.5067/HLS/HLSS30.002
+https://doi.org/10.5067/HLS/HLSL30.002
+https://doi.org/10.31223/X5WT2H",8,"hls-ndvi
 hls-ndvi-difference
 hls-entropy-difference
 damage_probability_2022-10-03","https://openveda.cloud/api/stac
@@ -1511,7 +1544,7 @@ Damage on the Sanibel Causeway
 Fort Myers Beach
 Sanibel Island
 Conclusion
-Supplemental Resources",7,1852,
+Supplemental Resources",7,1852
 71,VEDA Dashboard,la-fires,Fanning the Flames,Unraveling the Causes of the 2025 Los Angeles Area Wildfires,Maps + other tools,"Air Quality
 Wildfires",https://www.earthdata.nasa.gov/dashboard/stories/la-fires,https://doi.org/10.3390/f3020332,1,"la-fires-parcels
 nlcd-annual-conus-v2
@@ -1549,7 +1582,7 @@ Quantifying Carbon Loss from the LA Wildfires Using NASA’s Global Ecosystem Dy
 Wildfires Encroaching on Critical Habitats
 To mitigate and prevent wildfires risks, several safeguards can be implemented:
 Data Access
-Additional Resources",12,2145,
+Additional Resources",12,2145
 72,VEDA Dashboard,lahaina-fire,"The Devastating August 8th, 2023 Lahaina, Hawai'i Wildfire",A Satellite-Based Overview of the Lahaina Wildfire,Interactive maps,"Natural Disasters
 Wildfires",https://www.earthdata.nasa.gov/dashboard/stories/lahaina-fire,,3,"landsat-nighttime-thermal
 hls-swir-falsecolor-composite","https://openveda.cloud/api/stac
@@ -1557,7 +1590,7 @@ https://openveda.cloud/api/stac",https://openveda.cloud/api/raster,https://raw.g
 Satellite Analysis of the Lahaina Wildfire
 References
 Data Access
-Additional Resources",2,832,
+Additional Resources",2,832
 73,VEDA Dashboard,landslides-helene,Landslide Risks and Impacts,A Case Study of 2024's Hurricane Helene,Maps + other tools,"Natural Disasters
 Tropical",https://www.earthdata.nasa.gov/dashboard/stories/landslides-helene,,8,"landslides-inventory
 landslides-kd-impacted-structures
@@ -1609,7 +1642,7 @@ Embreeville, TN
 Conclusion
 References
 Data Access
-Additional Resources",21,3067,
+Additional Resources",21,3067
 74,VEDA Dashboard,nldas,Mapping Water Availability over North America,NASA is co-developing high-resolution retrospective and real-time data for water resources and agricultural applications,Interactive maps,"Agriculture
 Natural Disasters
 Water Resources",https://www.earthdata.nasa.gov/dashboard/stories/nldas,"https://doi.org/10.1029/2002JD003118
@@ -1635,26 +1668,28 @@ Provide Your Feedback
 Learn More
 Acknowledgements
 References
-Additional Resources",1,1793,
-75,VEDA Dashboard,no2-and-so2,Nitrogen Dioxide and Sulfur Dioxide,"A picture diary of air quality in the northeastern regions of India, China, and the United States.",Maps + other tools,Air Quality,https://www.earthdata.nasa.gov/dashboard/stories/no2-and-so2,,0,OMSO2PCA-COG,https://openveda.cloud/api/stac,https://openveda.cloud/api/raster,,,"United States
+Additional Resources",1,1793
+75,VEDA Dashboard,no2-and-so2,Nitrogen Dioxide and Sulfur Dioxide,"A picture diary of air quality in the northeastern regions of India, China, and the United States.",Maps + other tools,Air Quality,https://www.earthdata.nasa.gov/dashboard/stories/no2-and-so2,https://doi.org/10.5067/Aura/OMI/DATA3008,1,OMSO2PCA-COG,https://openveda.cloud/api/stac,https://openveda.cloud/api/raster,,,"United States
 China
 India
-Conclusion",2,678,
+Conclusion",2,678
 76,VEDA Dashboard,phytoplankton-algal-blooms,Phytoplankton's Algal Blooms,Satellites track phytoplankton's algal blooms and its impact on tourism and fisheries,Maps + other tools,Water Resources,https://www.earthdata.nasa.gov/dashboard/stories/phytoplankton-algal-blooms,,0,,,,"https://raw.githubusercontent.com/NASA-IMPACT/veda-config/main/stories/media/phytoplankton-algal-blooms/lake-erie.jpg
 https://raw.githubusercontent.com/NASA-IMPACT/veda-config/main/stories/media/phytoplankton-algal-blooms/cyan-product.png",,"Phytoplankton: Beneficial or Harmful?
-Conclusion",0,696,
+Conclusion",0,696
 77,VEDA Dashboard,eis-snow-projections,Future projections of Western US montane snowpack,Combining NASA climate projections and NASA models to infer the future state of snow water resources in the Rocky Mountains and North Cascades Mountain ranges,Interactive maps,"Water Resources
 Snow
 Precipitation
 Climate Projections
-Habitat",https://www.earthdata.nasa.gov/dashboard/stories/eis-snow-projections,,0,"CMIP245-winter-median-pr
+Habitat",https://www.earthdata.nasa.gov/dashboard/stories/eis-snow-projections,,0,"CMIP245-winter-median-ta
+CMIP245-winter-median-pr
 snow-projections-diff-245","https://openveda.cloud/api/stac
+https://openveda.cloud/api/stac
 https://openveda.cloud/api/stac",https://openveda.cloud/api/raster,"https://raw.githubusercontent.com/NASA-IMPACT/veda-config/main/stories/media/projected-changes-WUS-snow/aggregated_climateDeltas.jpg
 https://raw.githubusercontent.com/NASA-IMPACT/veda-config/main/stories/media/projected-changes-WUS-snow/habitat_spaghettiPlots.jpg",,"Introduction
 Climate change projections
 The Washington Cascades
 Northern Rocky Mountains
-Central and Southern Rocky Mountains",5,906,
+Central and Southern Rocky Mountains",5,906
 78,VEDA Dashboard,sat-data-agriculture,The Value of Data in Monitoring The Health of Crops,Satellite data applications for environmental impacts on world crop (cereal) supply and demand,Simple,Agriculture,https://www.earthdata.nasa.gov/dashboard/stories/sat-data-agriculture,,0,,,,"https://raw.githubusercontent.com/NASA-IMPACT/veda-config/main/stories/media/sat-data-agriculture/crops-around-world.jpg
 https://raw.githubusercontent.com/NASA-IMPACT/veda-config/main/stories/media/sat-data-agriculture/chart-crop-health.jpg
 https://raw.githubusercontent.com/NASA-IMPACT/veda-config/main/stories/media/sat-data-agriculture/chart-soil-moisture.jpg
@@ -1662,17 +1697,23 @@ https://raw.githubusercontent.com/NASA-IMPACT/veda-config/main/stories/media/sat
 https://raw.githubusercontent.com/NASA-IMPACT/veda-config/main/stories/media/sat-data-agriculture/charts-sousse.png",,"The Value of Data
 Why We Monitor Agricultural Production
 What We Monitor
-Examples",0,1529,
+Examples",0,1529
 79,VEDA Dashboard,sea-ice-thickness,Sea Ice Freeboard and Thickness from Satellite Altimetry,How NASA determines sea ice thickness,Simple,Water Resources,https://www.earthdata.nasa.gov/dashboard/stories/sea-ice-thickness,,0,,,,https://raw.githubusercontent.com/NASA-IMPACT/veda-config/main/stories/media/sea-ice-thickness/polar-bear.jpg,https://www.youtube.com/embed/9einyMSOmHE,"ICESat-2 and ATLAS
-CryoSat-2 and Envisat",0,656,
+CryoSat-2 and Envisat",0,656
 80,VEDA Dashboard,2024-tornadoes,The Hyperactive Spring 2024 Tornado Season,A detailed overview of the historic season.,Maps + other tools,Natural Disasters,https://www.earthdata.nasa.gov/dashboard/stories/2024-tornadoes,,12,"tornadoes-2024-paths
 ps-lakeview-winchester-tornadoes-2024
 tornadoes-2024-polygons
 lakeview-nightlights-tornadoes-2024
 tornadoes-2024-dow-refl-harlan
+ps-barnsdall-tornadoes-2024
+ps-portage-tornadoes-2024
 greenville-nightlights-tornadoes-2024
+ps-greenfield-pre-tornadoes-2024
 ps-tornadoes-2024-difference
 tornadoes-2024-dow-vg-greenfield","https://openveda.cloud/api/stac
+https://openveda.cloud/api/stac
+https://openveda.cloud/api/stac
+https://openveda.cloud/api/stac
 https://openveda.cloud/api/stac
 https://openveda.cloud/api/stac
 https://openveda.cloud/api/stac
@@ -1722,7 +1763,7 @@ Greenfield, IA EF-4
 A Spring of Records
 References
 Data Access
-Additional Resources",21,5071,
+Additional Resources",21,5071
 81,VEDA Dashboard,tws-trends,A New View of the Global Water Cycle,Integrating NASA's state-of-the art model and remote sensing observations to reveal human impacts on water cycle,Maps + other tools,"Water Resources
 Hydrology
 Drought
@@ -1738,7 +1779,7 @@ Agricultural practices are the dominant drivers of the greening Earth:
 Comparing the trends in water and carbon cycles
 Annual Changes for the South Asia Hotspot
 Additional resources
-Explore the remote sensing data sets",5,754,
+Explore the remote sensing data sets",5,754
 82,VEDA Dashboard,tx-flood,Guadalupe River Flood Tragedy,Once in a lifetime disaster in the Texas Hill Country,Maps + other tools,Natural Disasters,https://www.earthdata.nasa.gov/dashboard/stories/tx-flood,,7,"tx-flood-imerg
 soil-texture
 tx-flood-maxar-pre
@@ -1778,14 +1819,17 @@ Torrents Enter Kendall County
 Reflections and the Road Ahead
 References
 Data Access
-Additional Resources",13,2377,
+Additional Resources",13,2377
 83,VEDA Dashboard,urban-effects,How Expanding Cities Alter Weather Patterns,"Urban Effects on Winds, Cloud Formation, and Rainfall",Maps + other tools,Agriculture,https://www.earthdata.nasa.gov/dashboard/stories/urban-effects,"https://doi.org/10.1029/2024GH001079
 https://doi.org/10.1175/JAM-2202.1
 https://doi.org/10.3390/atmos13101548
 https://doi.org/10.1175/BAMS-D-23-0331.1
 https://doi.org/10.1016/j.uclim.2023.101401",6,"nlcd-annual-conus-v2
+HLSL30_2.0
 nlcd-new-urbanization","https://dev.ghg.center/api/stac
+https://cmr.earthdata.nasa.gov/stac/LPCLOUD
 https://openveda.cloud/api/stac","https://dev.ghg.center/api/raster
+https://staging.openveda.cloud/api/titiler-cmr/WebMercatorQuad/tilejson.json
 https://openveda.cloud/api/raster","https://raw.githubusercontent.com/NASA-IMPACT/veda-config/main/stories/UrbanEffects_1.jpg
 https://raw.githubusercontent.com/NASA-IMPACT/veda-config/main/stories/MMRmap.png
 https://raw.githubusercontent.com/NASA-IMPACT/veda-config/main/stories/MiamiJuly2024.gif
@@ -1796,7 +1840,7 @@ Results over the MMR
 Conclusion
 References
 Data Access
-Additional Resources",3,1466,
+Additional Resources",3,1466
 84,VEDA Dashboard,urban-heating,Implications for Heat Stress,"A study on urban heat stress in the growing city of Houston, Texas from 2000 - 2020",Interactive maps,"Disasters
 Sustainable Energy",https://www.earthdata.nasa.gov/dashboard/stories/urban-heating,https://doi.org/10.1029/2024GH001079,3,"nlcd-annual-conus-v2
 houston-lst-day
@@ -1809,7 +1853,7 @@ Using Satellite Data to Study Urban Heat
 Utilizing Land Cover Maps
 How to Cite This Work
 References
-Data Access",3,801,
+Data Access",3,801
 85,VEDA Dashboard,wetland-impacts,How Hurricane Ida’s Impact on Wetlands Endangers Inland Communities,A look into the impacts of Hurricane Ida on wetlands in southern Louisiana,Interactive maps,"Natural Disasters
 Tropical",https://www.earthdata.nasa.gov/dashboard/stories/wetland-impacts,"https://doi.org/10.21203/rs.3.rs-2748808/v1
 https://doi.org/10.3389/fenvs.2019.00068
@@ -1833,7 +1877,7 @@ Hurricane Ida’s Impact on Louisiana’s Salt Marshes
 The Ripple Effect: From Coastal to Inland Vulnerability
 References
 Data Access
-Additional Resources",2,1261,
+Additional Resources",2,1261
 86,VEDA Dashboard,wq-models,A New NASA Model Brings Open Science to Target Water Quality Problems,NASA’s Earth observations and Models Can Inform Water Quality and Resource Protection Decisions,Maps + other tools,Water Resources,https://www.earthdata.nasa.gov/dashboard/stories/wq-models,,0,conus-reach,https://openveda.cloud/api/stac,https://openveda.cloud/api/raster,"https://raw.githubusercontent.com/NASA-IMPACT/veda-config/main/stories/media/wq-models/AlgalBlooms_LakeErie.jpg
 https://raw.githubusercontent.com/NASA-IMPACT/veda-config/main/stories/media/wq-models/Hypoxic_Mississippi.jpg
 https://raw.githubusercontent.com/NASA-IMPACT/veda-config/main/stories/media/wq-models/dead_chum_salmon.jpeg
@@ -1854,4 +1898,236 @@ Droughts and Wildfires are Warming the Rivers of the West
 Summary
 Acknowledgement
 Additional resources
-Explore the Missions",5,695,
+Explore the Missions",5,695
+87,NASA Worldview,wv-atmospheric_rivers,Atmospheric Rivers,Wintertime atmospheric rivers brought moisture to California.,Interactive maps,severe-storm,https://worldview.earthdata.nasa.gov/?tr=atmospheric_rivers,,3,"VNP02IMG_NRT_2
+VNP03IMG_NRT_2
+VNP02MOD_NRT_2
+VNP03MOD_NRT_2
+GPM_3IMERGHH_07
+GPM_3IMERGHHE_07
+MOD021KM_6.1NRT
+MOD02HKM_6.1NRT
+MOD02QKM_6.1NRT
+MOD03_6.1NRT
+MOD02QKM_6.1
+MOD02HKM_6.1
+MOD021KM_6.1
+SPL4SMGP_008
+SPL4SMAU_008
+HLSL30_2.0
+OPERA_L3_DSWX-HLS_V1_1.0
+HLSS30_2.0","https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/GES_DISC
+https://cmr.earthdata.nasa.gov/stac/GES_DISC
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LAADS
+https://cmr.earthdata.nasa.gov/stac/LAADS
+https://cmr.earthdata.nasa.gov/stac/LAADS
+https://cmr.earthdata.nasa.gov/stac/NSIDC_CPRD
+https://cmr.earthdata.nasa.gov/stac/NSIDC_CPRD
+https://cmr.earthdata.nasa.gov/stac/LPCLOUD
+https://cmr.earthdata.nasa.gov/stac/POCLOUD
+https://cmr.earthdata.nasa.gov/stac/LPCLOUD",,,,,12,495
+88,NASA Worldview,wv-black_marble_night_lights,Night Lights from NASA's Black Marble,NASA's Black Marble provides daily insights into nocturnal lights around the world.,Interactive maps,,https://worldview.earthdata.nasa.gov/?tr=black_marble_night_lights,,3,"VNP46A1_NRT_1
+VNP46A1G_NRT_1
+VNP46A1_NRT_2
+VNP46A1G_NRT_2
+VNP14IMG_NRT_2
+VNP14IMGTDL_NRT_2
+VNP02IMG_NRT_2
+VNP03IMG_NRT_2
+VNP02MOD_NRT_2
+VNP03MOD_NRT_2","https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS",,,,,8,659
+89,NASA Worldview,wv-dust_storms_overview_2019,Dust Storms,View dust storms from a satellite's perspective.,Interactive maps,dust-and-haze,https://worldview.earthdata.nasa.gov/?tr=dust_storms_overview_2019,,0,"M2TMNXAER_5.12.4
+VNP02IMG_NRT_2
+VNP03IMG_NRT_2
+VNP02MOD_NRT_2
+VNP03MOD_NRT_2
+NMMIEAI-L2-NRT_2
+OMPS_NPP_NMMIEAI_L2_2
+MYD021KM_6.1NRT
+MYD02HKM_6.1NRT
+MYD02QKM_6.1NRT
+MYD02QKM_6.1
+MYD02HKM_6.1
+MYD021KM_6.1","https://cmr.earthdata.nasa.gov/stac/GES_DISC
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/OMINRT
+https://cmr.earthdata.nasa.gov/stac/GES_DISC
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LAADS
+https://cmr.earthdata.nasa.gov/stac/LAADS
+https://cmr.earthdata.nasa.gov/stac/LAADS",,,,,5,500
+90,NASA Worldview,wv-surface_water_extent,Surface Water Extent,View near-global surface water extent at 30 meter resolution in Worldview.,Interactive maps,,https://worldview.earthdata.nasa.gov/?tr=surface_water_extent,,2,"OPERA_L3_DSWX-HLS_V1_1.0
+HLSL30_2.0
+HLSS30_2.0","https://cmr.earthdata.nasa.gov/stac/POCLOUD
+https://cmr.earthdata.nasa.gov/stac/LPCLOUD
+https://cmr.earthdata.nasa.gov/stac/LPCLOUD",,,,,9,660
+91,NASA Worldview,wv-milky_seas,Milky Seas,Detecting bioluminescence from space,Interactive maps,,https://worldview.earthdata.nasa.gov/?tr=milky_seas,"https://doi.org/10.1029/2024EA004082
+https://doi.org/10.1073/pnas.0507253102
+https://www.mdpi.com/2072-4292/5/12/6717
+https://doi.org/10.1073/pnas.2207612119
+https://www.nature.com/articles/s41598-021-94823-z
+https://doi.org/10.1038/s41598-021-94823-z",7,"VNP02DNB_NRT_2
+VNP03DNB_NRT_2
+VNP02DNB_2
+VNP03DNB_2
+VNP02IMG_NRT_2
+VNP03IMG_NRT_2
+VIIRSN_L2_SST_NRT_2016.2
+VIIRSN_L2_SST_2016.2
+VIIRSN_L2_OC_NRT_2022.0
+VIIRSN_L2_OC_2022.0
+VJ202DNB_NRT_2.1
+VJ203DNB_NRT_2.1
+VJ202DNB_2.1
+VJ203DNB_2.1","https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LAADS
+https://cmr.earthdata.nasa.gov/stac/LAADS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/OB_DAAC
+https://cmr.earthdata.nasa.gov/stac/OB_DAAC
+https://cmr.earthdata.nasa.gov/stac/OB_CLOUD
+https://cmr.earthdata.nasa.gov/stac/OB_CLOUD
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LAADS
+https://cmr.earthdata.nasa.gov/stac/LAADS",,,,,10,924
+92,NASA SVS,svs-2026-ozone-hole-update,2026 Ozone Hole Update,,Simple,,https://science.nasa.gov/svs/2026-ozone-hole-update/,,0,,,,,"https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a015100/a015116/15116_2026_Ozone_YouTube.mp4
+https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a015100/a015116/15116_20206Ozone_Social.mp4",For More Information,0,108
+93,NASA SVS,svs-monitoring-global-groundwater-from-space,Monitoring Global Groundwater from Space,,Simple,,https://science.nasa.gov/svs/monitoring-global-groundwater-from-space/,,0,,,,,"https://assets.science.nasa.gov/content/dam/science/cds/svs/a030000/a031100/a031178/GRACE_GLOBAL_7D_RTZSM_030_1080p10.webm
+https://assets.science.nasa.gov/content/dam/science/cds/svs/a030000/a031100/a031178/GRACE_GLOBAL_7D_GWS_030_1080p10.webm
+https://assets.science.nasa.gov/content/dam/science/cds/svs/a030000/a031100/a031178/GRACE_GLOBAL_7D_SFSM_030_1080p10.webm",,0,146
+94,NASA SVS,svs-erosion-in-the-beaufort-sea-coastline,Erosion in the Beaufort Sea Coastline,,Simple,,https://science.nasa.gov/svs/erosion-in-the-beaufort-sea-coastline/,,0,,,,,https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a015000/a015023/Beaufort_Coastline-_Alaska_-_Hyperwall.mp4,,0,71
+95,NASA SVS,svs-sea-surface-height-anomaly-2026,"Sea Surface Height Anomaly, 2026",,Simple,,https://science.nasa.gov/svs/sea-surface-height-anomaly-2026/,,0,,,,,"https://assets.science.nasa.gov/content/dam/science/cds/svs/a030000/a031300/a031399/sla_nrt_global_allsat_phy_l4_2026_720p15.webm
+https://assets.science.nasa.gov/content/dam/science/cds/svs/a030000/a031300/a031399/sla_nrt_global_allsat_phy_l4_2025-2026_1080p30.mp4",,0,161
+96,NASA SVS,svs-los-angeles-palisades-wildfire-january-2025-black-carbon-weather-and-air-quality,"Los Angeles Palisades Wildfire, January 2025: Black Carbon, Weather, and Air Quality",,Simple,,https://science.nasa.gov/svs/los-angeles-palisades-wildfire-january-2025-black-carbon-weather-and-air-quality/,,0,,,,,https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a005500/a005594/Palisades_Wildfire_Los_Angeles_California-nasa-gmao-geos-analysis-bc-20250114_1080p.mp4,,0,262
+97,NASA Earth Observatory,eo-fire-on-ice-the-arctics-changing-fire-regime,Fire on Ice: The Arctic’s Changing Fire Regime,,Maps + other tools,"Carbon Cycle
+Cryosphere
+Ice & Glaciers
+Land Cover
+Wildfires",https://science.nasa.gov/earth/earth-observatory/fire-on-ice-the-arctics-changing-fire-regime/,"https://www.nature.com/articles/s43247-022-00498-3
+https://www.nature.com/articles/s41561-020-00645-5
+https://tc.copernicus.org/articles/18/363/2024/",6,,,,"https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/articles/images/the-arctic’s-changing-fire-regime/evensk_oli_2019098_1440.jpg?w=1440&h=960&fit=clip
+https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2025/fires-on-the-rise-in-the-far-north/arctic_wildfires_firms_20022012.jpg
+https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2025/fires-on-the-rise-in-the-far-north/arcticwildfires_firms_2012_2024.jpg
+https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/articles/images/the-arctic’s-changing-fire-regime/arctic_ecosystems_graphic_1440.jpg?w=1440&h=705&fit=clip
+https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/90000/90709/greenland_oli_2017215.jpg?w=720&h=480&fit=clip
+https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/articles/images/the-arctic’s-changing-fire-regime/tundra_fieldsampling_lrg.jpg?w=1430&h=1073&fit=clip
+https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/articles/images/the-arctic’s-changing-fire-regime/BorealThermokarst_pho_lrg.jpg?w=799&h=533&fit=clip
+https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/articles/images/the-arctic’s-changing-fire-regime/TundraThermokarst_pho_lrg.jpg?w=2048&h=1911&fit=clip",,"Arctic ecosystems: How are there fires in the Arctic?
+What is changing?
+Peat, permafrost, and zombie fires
+What’s next?
+References & Resources",0,1565
+98,NASA Earth Observatory,eo-tracking-disease-by-satellite,Of Mosquitoes and Models: Tracking Disease by Satellite,,Simple,,https://science.nasa.gov/earth/earth-observatory/tracking-disease-by-satellite/,"https://doi.org/10.4269/ajtmh.12-0721
+https://doi.org/10.1038/s41564-019-0476-8
+https://doi.org/10.1029/2010WR009914
+https://doi.org/10.1038/s41598-018-38034-z
+https://doi.org/10.1016/S2214-109X(18)30230-4
+https://doi.org/10.4269/ajtmh.2007.76.405",13,,,,"https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/content-feature/disease-vector/images/kenya_sheepgoats.jpg?w=720&h=540&fit=clip
+https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/content-feature/disease-vector/images/rvfcomparison_tmo_2006_2015.png?w=720&h=465&fit=clip
+https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/content-feature/disease-vector/images/rvftriptych_tmo_chirps_201159.png?w=720&h=375&fit=clip
+https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/content-feature/disease-vector/images/rvfensochart.png?w=720&h=352&fit=clip
+https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/content-feature/disease-vector/images/rvf_dambo.jpg?w=720&h=480&fit=clip
+https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/content-feature/disease-vector/images/cholera_bacteria.jpg?w=720&h=480&fit=clip
+https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/content-feature/disease-vector/images/yemenpredictedrisk_model_2017181.png?w=720&h=545&fit=clip
+https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/content-feature/disease-vector/images/choleraattack.png?w=720&h=493&fit=clip
+https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/content-feature/disease-vector/images/aedesaegypti.jpg?w=720&h=476&fit=clip
+https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/content-feature/disease-vector/images/chikrisk_model_2020213.png?w=720&h=410&fit=clip
+https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/content-feature/disease-vector/images/dengue_model_2050.png?w=720&h=410&fit=clip
+https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/content-feature/disease-vector/images/yemenpredictedrisk_model_2020201.png?w=720&h=545&fit=clip",https://assets.science.nasa.gov/content/dam/science/esd/eo/content-feature/disease-vector/images/spraying_assaf.mp4,"Tiny Vectors, Big Problems
+Carrying the Water for Cholera
+Checking on Chikungunya
+Changing Models in a Changing Climate
+From Science Daydream to Everyday Reality
+References and Further Reading",0,4454
+99,NASA Earth Observatory,eo-many-shades-of-lake-magadi,Many Shades of Lake Magadi,,Maps + other tools,"Surface Water
+Water Blooms",https://science.nasa.gov/earth/earth-observatory/many-shades-of-lake-magadi/,"https://doi.org/10.1007/0-306-48053-0_6
+https://www.sciencedirect.com/topics/agricultural-and-biological-sciences/alcolapia-grahami
+https://doi.org/10.1038/srep26990
+https://doi.org/10.5194/bg-22-3931-2025
+https://doi.org/10.1016/0016-7037(77)90186-7",8,,,,"https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/many-shades-of-lake-magadi/lakemagadi_oli_20261119.jpg
+https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/many-shades-of-lake-magadi/lakemagadi_oli2_20261213.jpg",,References & Resources,0,595
+100,NASA Earth Observatory,eo-record-heat-in-californias-coastal-waters,Record Heat in California’s Coastal Waters,,Simple,"El Niño - Southern Oscillation
+Ocean Temperature",https://science.nasa.gov/earth/earth-observatory/record-heat-in-californias-coastal-waters/,,7,,,,https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/record-heat-in-california’s-coastal-waters/marineheatwave_mur_20261209.jpg?w=1439&h=1730&fit=clip,,References & Resources,0,764
+101,ESA CCI,cci-amazon-fires-damage-the-forest-far-beyond-the-flames,Amazon fires damage the forest far beyond the flames,Fire-driven ozone reduces the forest's carbon uptake by almost a quarter of what the flames release directly,Simple,,https://climate.esa.int/en/news-events/amazon-fires-damage-the-forest-far-beyond-the-flames/,https://www.nature.com/articles/s43247-026-04047-0,1,,,,https://climate.esa.int/media/images/43247_2026_4047_Fig2_HTML.width-800.png,,"How fires harm trees they never touch
+Two droughts, two outcomes
+A deceptive shield
+A blind spot in the carbon budget
+The role of satellites",0,1261
+102,ESA CCI,cci-new-satellite-records-track-sulphur-dioxide-for-28-years,New satellite records track sulphur dioxide for 28 years,"Global sulphur dioxide maps help better understand the role of SO2 in emission trends, climate and volcanic activity",Simple,,https://climate.esa.int/en/news-events/new-satellite-records-track-sulphur-dioxide-for-28-years/,,0,,,,https://climate.esa.int/media/images/Mount_Etna_at_it_again.width-400.jpg,,"The three version 1.0 Level 3 products provide gridded tropospheric sulphur dioxide column densities:
+Supporting atmospheric and climate research",0,588
+103,ESA CCI,cci-normal-is-becoming-the-exception-for-the-worlds-water,Normal is becoming the exception for the world’s water,"Satellite observations sharpen the global picture of changing rivers, lakes and snow stores",Simple,,https://climate.esa.int/en/news-events/normal-is-becoming-the-exception-for-the-worlds-water/,,0,,,,"https://climate.esa.int/media/images/Lake_water_levels_.width-800.jpg
+https://climate.esa.int/media/images/SWE_March.width-800.jpg",,"Satellite records help fill critical monitoring gaps
+Lake records show contrasting conditions
+Snow stores water for later
+Stronger evidence base for water decisions",0,892
+104,ESA CCI,cci-satellite-lake-temperatures-sharpen-weather-model-checks,Satellite lake temperatures sharpen weather-model checks,ESA satellite records are being used to assess how well models capture water’s influence on local weather.,Simple,,https://climate.esa.int/en/news-events/satellite-lake-temperatures-sharpen-weather-model-checks/,,0,,,,"https://climate.esa.int/media/images/Lake_extent_regional_impact_.width-800.jpg
+https://climate.esa.int/media/images/LakeBench_GYomPcI.width-800.png",,"Why lakes matter for forecasts
+Testing the model against satellite data
+Early results: seasonal lake cover improves simulated temperatures across multiple decades
+Towards water that moves with the weather",0,1038
+105,Copernicus Data Space,cdse-2026-1-19-shark-bays-seagrass-meadows-vital-ecosystems-life-earth,Shark Bay’s seagrass meadows: vital ecosystems for life on Earth,,Simple,"Coastal, Marine",https://dataspace.copernicus.eu/gallery/2026-1-19-shark-bays-seagrass-meadows-vital-ecosystems-life-earth,,0,,,,https://dataspace.copernicus.eu/sites/default/files/media/images/2026-02/sentinel-3_sharkbay-australia_truecolor_19012026_edit-v2.jpg,,"The Seagrass Sanctuaries of Shark Bay
+Carbon
+Dugongs
+Turtles
+A view from above",0,645
+106,Copernicus Data Space,cdse-2026-10-7-kasanka-home-worlds-largest-mammal-migration,Kasanka: home to the world's largest mammal migration,,Simple,"Agriculture, Forestry",https://dataspace.copernicus.eu/gallery/2026-10-7-kasanka-home-worlds-largest-mammal-migration,,0,,,,https://dataspace.copernicus.eu/sites/default/files/media/images/2026-11/vito26-006-kasanka_national_park_zambia_v3_edit_lr.jpg,,,0,265
+107,Copernicus Data Space,cdse-2025-6-5-eruption-home-reef-volcano-tonga,Eruption of Home Reef Volcano in Tonga,,Simple,"Disaster Management, Marine, Natural Hazards",https://dataspace.copernicus.eu/gallery/2025-6-5-eruption-home-reef-volcano-tonga,,0,,,,https://dataspace.copernicus.eu/sites/default/files/media/images/2025-12/sentinel-2_homereefvolcano-tonga_highlightoptimized_05062025_edit.jpg,,"How can Sentinel data support volcanic eruption forecasting and hazard management
+Forecasting volcanic hazards through colour and thermal changes",0,329
+108,Copernicus Data Space,cdse-2026-3-27-beauty-green-transition-solar-panels-hapcheon-lake-south-korea,"The beauty of the green transition: solar panels on Hapcheon Lake, South Korea",,Simple,Urban,https://dataspace.copernicus.eu/gallery/2026-3-27-beauty-green-transition-solar-panels-hapcheon-lake-south-korea,,0,,,,https://dataspace.copernicus.eu/sites/default/files/media/images/2026-04/sentinel-2_lakehapcheon-skorea_truecolor_26032027_edit.jpg,,Solar panels,0,287
+109,NOAA Science On a Sphere,sos-acidifying-oceans-oceans-and-climate-change,Acidifying Oceans: Oceans and Climate Change,,Simple,"Water: Temperature, Human Impact, Chemistry",https://sos.noaa.gov/catalog/datasets/acidifying-oceans-oceans-and-climate-change/,,0,,,,https://sos.noaa.gov/ftp_mirror/extras/acidifying-oceans/media/thumbnail_big.jpg,"https://sos.noaa.gov/videos/acidifying-oceans_400_audio.mp4
+https://sos.noaa.gov/videos-original/acidifying-oceans_400_audio.mov",,0,172
+110,NOAA Science On a Sphere,sos-120-years-earthquakes-tsunamis,120 Years of Earthquakes and Their Tsunamis: 1901-2020,,Simple,"Land: Plate Tectonics
+People: History
+Water: Tsunamis",https://sos.noaa.gov/catalog/datasets/120-years-earthquakes-tsunamis/,,0,,,,https://sos.noaa.gov/ftp_mirror/oceans/tsunami_history/media/thumbnail_big.jpg,"https://sos.noaa.gov/videos/tsunami_history.mp4
+https://sos.noaa.gov/videos-original/tsunami_history.mov
+https://youtu.be/ilFEKSZQv5o",Notable Features,0,403
+111,NOAA Science On a Sphere,sos-a-global-tour-of-precipitation,A Global Tour of Precipitation,,Simple,"Air: Weather
+Snow and Ice: Freshwater
+Water: Freshwater",https://sos.noaa.gov/catalog/datasets/a-global-tour-of-precipitation/,,0,,,,https://sos.noaa.gov/ftp_mirror/extras/precip_tour/media/thumbnail_big.jpg,"https://sos.noaa.gov/videos/precip_tour_audio_400.mp4
+https://sos.noaa.gov/videos-original/precip_tour_audio_400.mov","How to Use in Presentation
+Notable Features
+Data Source",0,273
+112,NOAA Science On a Sphere,sos-aerosols-black-carbon-and-sulfate,Aerosols: Black Carbon and Sulfate,,Simple,"Air: Human Impact, Chemistry",https://sos.noaa.gov/catalog/datasets/aerosols-black-carbon-and-sulfate/,,0,,,,https://sos.noaa.gov/ftp_mirror/atmosphere/aerosol/blackcarbon_and_sulfate/media/thumbnail_big.jpg,"https://sos.noaa.gov/videos/blackcarbon_sulfate1.mp4
+https://sos.noaa.gov/videos-original/blackcarbon_sulfate1.mov","Notable Features
+Data Source",0,309
+113,JAXA Earth-graphy,jaxa-9080,"The Breakup of the World’s Largest Iceberg, “A23a”: The Trajectory of Iceberg A23a Observed by “GCOM-W”, “ALOS-2”, “ALOS-4” and the Latest Satellite, “GOSAT-GW”",,Simple,Meteorology and the Environment,https://earth.jaxa.jp/en/earthview/2025/11/05/9080/index.html,,4,,,,"https://earth.jaxa.jp/en/wp-content/uploads/sites/2/2026/03/tp251105_01a.png
+https://earth.jaxa.jp/en/wp-content/uploads/sites/2/2026/03/tp251105_02a.png",,Reference：,0,1150
+114,JAXA Earth-graphy,jaxa-9311,"[Quick Report] Typhoon No. 6, “JANGMI”, brought heavy rain to Japan. – Results of satellite data analysis –",,Simple,Latest Observation,https://earth.jaxa.jp/en/earthview/2026/06/05/9311/index.html,,3,,,,"https://earth.jaxa.jp/en/wp-content/uploads/sites/2/2026/07/tp260605_01a.png
+https://earth.jaxa.jp/files/earthview/2026/tp260605_02.gif","https://www.youtube.com/embed/hjhtk-cIBe8?si=ItBWe3QJpCbOmhEu
+https://www.youtube.com/embed/js5691WAHKM?si=Ja7w_k5ET1ZdMXGR
+https://www.youtube.com/embed/vGnP1sc9Qx4?si=NR7XuTtu3oXuG_co","■ Formation of a Typhoon—Moving Northward in the Philippine Sea (May 27–June 1)
+■ Typhoon JANGMI approaches Japan (June 2-3)
+■ Typhoon JANGMI passed through the Kanto region (around 2:00 p.m. on June 3)
+Related Website",0,1296
+115,JAXA Earth-graphy,jaxa-9071,ALOS-2 Observations of the Earthquakes in the Philippines (Cebu Island and Mindanao Island),,Simple,Disaster,https://earth.jaxa.jp/en/earthview/2025/10/23/9071/index.html,,0,,,,"https://earth.jaxa.jp/en/wp-content/uploads/sites/2/2025/10/tp251023_01a.png
+https://earth.jaxa.jp/en/wp-content/uploads/sites/2/2025/10/tp251023_02.png",,"September 30, 2025: Earthquake on Cebu Island
+October 10, 2025: Earthquake on Mindanao Island
+<What is Sentinel Asia?>
+<Related Links>",0,579
+116,JAXA Earth-graphy,jaxa-9487,[Quick Report] Global Mean Sea Surface Temperature in November 2026 Reaches the Highest Level for November in the AMSR Record,,Simple,Latest Observation,https://earth.jaxa.jp/en/earthview/2026/12/17/9487/index.html,,0,,,,"https://earth.jaxa.jp/en/wp-content/uploads/sites/2/2026/12/tp261217_01a.png
+https://earth.jaxa.jp/en/wp-content/uploads/sites/2/2026/12/tp261217_02a.png",,,0,128

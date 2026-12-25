@@ -6,6 +6,8 @@ Reads public repos (cloned on first run into --cache):
   ESA-eodashboards/eodashboard-catalog     dataset records behind those stories
   ESA-eodashboards/eodashboard-notebooks   the notebooks the stories link to
   NASA-IMPACT/veda-config (branch main)    VEDA Dashboard stories and datasets, MDX files
+and the pages listed in web_stories.json (NASA Worldview tours, NASA SVS, NASA Earth Observatory, ESA CCI, Copernicus
+Data Space, NOAA Science On a Sphere, JAXA Earth-graphy), saved in --cache/web; --refresh-web downloads them again.
 
 Writes data/stories, views, images, references, components and data_access, as JSON and CSV.
 Standard library only. Nothing is guessed: a value that is not in the sources is left empty.
@@ -19,9 +21,11 @@ Rows added by hand in extra_stories.json have no story file, so their level is l
 
   python harvest.py               # story text itself is not copied (the stories repo states no license)
 """
-import argparse, csv, json, re, subprocess, urllib.request
+import argparse, csv, hashlib, html, json, re, subprocess, urllib.error, urllib.request
+import xml.etree.ElementTree as ET
+from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import unquote, urlparse, parse_qs
+from urllib.parse import quote, unquote, urlparse, parse_qs, parse_qsl, urljoin
 
 HERE = Path(__file__).resolve().parent
 ORG = "https://github.com/ESA-eodashboards/"
@@ -45,8 +49,9 @@ def clone(cache, name, org=ORG, branch=None):
     return path
 
 
-def fetch(url, timeout=60):
-    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "eo-story-harvester"}), timeout=timeout) as f:
+def fetch(url, timeout=60, accept=None):
+    head = {"User-Agent": "eo-story-harvester", **({"Accept": accept} if accept else {})}
+    with urllib.request.urlopen(urllib.request.Request(url, headers=head), timeout=timeout) as f:
         return f.read()
 
 
@@ -178,7 +183,7 @@ def view_layer(layer, cat):
     wms = ", ".join(wms) if isinstance(wms, list) else str(wms)
     when = str(params.get("time") or "") or next(iter(DATE.findall(lid)), "") or next(iter(DATE.findall(unquote(url))), "") or url_date(q)
     return {"dataset_in_map": coll or named, "layer_id": lid, "layer_title": title if title != lid else "", "collection_id": coll, "date": when,
-            "item_id": parts[1] if len(parts) > 2 and not DATE.fullmatch(parts[1]) else "",
+            "stac_item_id": parts[1] if len(parts) > 2 and not DATE.fullmatch(parts[1]) else "",
             "service_type": s.get("type", ""), "tile_url": url, "raster_url": VEDA_RASTER if "openveda.cloud/api/raster" in url else "",
             "wms_layer": wms, "source_file": src}
 
@@ -310,11 +315,71 @@ def references(sid, body):
         rows.append({"story_id": sid, "kind": "Citation in text", "number_in_story": (m[1] or "").strip("[]()") if numbered else "",
                      "as_written": tidy(m[0]),
                      "links_in_story": urls, "doi_in_story": dois})
+    # Citations written as plain text, outside the References section: a paragraph that writes a DOI as "doi:10.…"
+    # (a DOI the rows above do not already hold), and, when the story has no References section, author-year
+    # citations in brackets, such as (Kameda et al, 2005; Kulk et al, 2021). Kept as written; nothing is looked up.
+    held = {d.lower() for r in rows for d in r["doi_in_story"].split("\n") if d}
+    for m in re.finditer(r"^[^\n]*\bdoi:\s*10\.\d{4,9}/[^\n]*$", prose, re.M | re.I):
+        if any(a <= m.start() < b for a, b in spans): continue
+        dois = [d.rstrip(".,;:)") for d in DOI.findall(m[0])]
+        if not dois or all(d.lower() in held for d in dois): continue
+        held.update(d.lower() for d in dois)
+        rows.append({"story_id": sid, "kind": "Citation in text", "number_in_story": "", "as_written": tidy(m[0]),
+                     "links_in_story": "", "doi_in_story": lines(dois)})
+    if not spans:
+        named = set()
+        for m in re.finditer(r"\(([^()\n]*\bet al\b[^()\n]*)\)", prose):
+            for c in re.finditer(r"[A-Z][\w’'\-]+(?:\s+et al\.?|\s+(?:and|&)\s+[A-Z][\w’'\-]+),?\s*(?:19|20)\d\d[a-z]?", m[1]):
+                if c[0] in named: continue
+                named.add(c[0])
+                rows.append({"story_id": sid, "kind": "Citation in text", "number_in_story": "", "as_written": c[0],
+                             "links_in_story": "", "doi_in_story": ""})
     n = {"Reference list": 0, "Citation in text": 0}
     for r in rows:
         n[r["kind"]] += 1
         r["reference_id"] = f"{sid}-{'ref' if r['kind'] == 'Reference list' else 'cite'}-{n[r['kind']]}"
     return rows
+
+
+def catalog_papers(names, cat):
+    """The papers ESA's eodashboard catalog gives for the datasets a story uses: each record's Citation, as written
+    (Citation.Publication: the papers behind the data; Citation and DOI: how to cite the data)."""
+    out = []
+    for n in names:
+        cit = (cat.get(n) or {}).get("Citation") or {}
+        if not isinstance(cit, dict): continue
+        for x in cit.get("Publication") or []:
+            if isinstance(x, dict) and (x.get("Citation") or x.get("DOI")):
+                out.append({"text": x.get("Citation") or "", "doi": str(x.get("DOI") or ""), "dataset": n, "where": "Citation.Publication"})
+        if cit.get("Citation") or cit.get("DOI"):
+            out.append({"text": cit.get("Citation") or "", "doi": str(cit.get("DOI") or ""), "dataset": n, "where": "Citation"})
+    return out
+
+
+PAPER_HEAD = re.compile(r"citation|publication|references?\b|literature|credits", re.I)
+
+
+def veda_papers(ids, ds):
+    """The papers a VEDA dataset file lists for the datasets a story uses: each paragraph or list item that has a
+    year, under a heading such as Key Publications, Source Data Product Citation or Credits."""
+    out = []
+    for d in ids:
+        f = (ds.get(d) or {}).get("file")
+        if not f: continue
+        _, body = front_matter(f.read_text(encoding="utf-8"))
+        text = "\n".join(l.strip() for l in body.split("\n"))
+        heads = list(re.finditer(r"^#{1,6}[ \t]+(.+)$", text, re.M))
+        for i, h in enumerate(heads):
+            if not PAPER_HEAD.search(h[1]): continue
+            part = text[h.end(): heads[i + 1].start() if i + 1 < len(heads) else len(text)]
+            part = re.sub(r"</?(Prose|Block|Figure|Caption)[^>]*>", "\n", part)
+            for item in re.split(r"\n\s*\n|\n(?=\s*(?:\d+\.|[-*])\s)", part):
+                item = re.sub(r"^\s*(?:\d+\.|[-*])\s+", "", item.strip())
+                if not re.search(r"\b(19|20)\d\d\b", item) or len(item.split()) < 6: continue
+                m = DOI.search(item)
+                out.append({"text": re.sub(r"\s+", " ", item), "doi": m[0] if m else "", "dataset": d,
+                            "where": f"{f.parent.name}/{f.name}, under “{tidy(h[1])}”"})
+    return out
 
 
 def parse(path, cat, cache=None, nb_repo=None, known_ids=frozenset()):
@@ -392,7 +457,8 @@ def parse(path, cat, cache=None, nb_repo=None, known_ids=frozenset()):
         "explore_links": lines(u for u in urls if "eodashboard.org/explore" in u),
         "story_outline": lines(h for _, n, h in heads[ti + 1:] if h and h != sub),   # the section headings, in order
         "map_views": str(len({v["step"] for v in views})),
-        "word_count": str(len(clean(prose).split())), "notes": ""}
+        "word_count": str(len(clean(prose).split())),
+        "dataset_papers": catalog_papers(dict.fromkeys(n for n in names if n), cat)}
     comps = eodash_components(sid, body, heads, steps)
     access = eodash_access(sid, row, views, comps, prose, cat, cache, nb_repo, known_ids)
     # collection_id was the catalog name, used above; in the table it is the ID on the STAC server
@@ -572,13 +638,23 @@ def load_veda_datasets(root):
     for f in sorted((root / "datasets").glob("*.mdx")):
         fm, _ = front_matter(f.read_text(encoding="utf-8"))
         if isinstance(fm, dict) and fm.get("id"):
-            out[str(fm["id"])] = {"name": str(fm.get("name", "")), "layers": {str(l.get("id")): l for l in fm.get("layers") or [] if isinstance(l, dict) and l.get("id")}}
+            out[str(fm["id"])] = {"name": str(fm.get("name", "")), "file": f, "layers": {str(l.get("id")): l for l in fm.get("layers") or [] if isinstance(l, dict) and l.get("id")}}
     return out
+
+
+def veda_layer(ds, dataset_id, layer_id):
+    """The settings of the layer a Map or Chapter names. VEDA's site finds a story map's layer by its layer ID alone
+    (useMapLayers in veda-ui looks the ID up among the layers of all datasets), so a map whose datasetId names another
+    dataset, or has a stray space, still shows. Done the same way here, but only when exactly one dataset has that layer."""
+    layer = ds.get(dataset_id, {}).get("layers", {}).get(layer_id)
+    if layer: return layer
+    found = [d["layers"][layer_id] for d in ds.values() if layer_id in d["layers"]]
+    return found[0] if len(found) == 1 else {}
 
 
 def veda_layer_data(ds, dataset_id, layer_id):
     """(VEDA collection, STAC address of it, tile server, layer type, settings sent to the tile server) for a Map or Chapter."""
-    layer = ds.get(dataset_id, {}).get("layers", {}).get(layer_id)
+    layer = veda_layer(ds, dataset_id, layer_id)
     if not layer: return "", "", "", "", ""
     col = str(layer.get("stacCol", "") or "")
     stac = str(layer.get("stacApiEndpoint") or VEDA_STAC).rstrip("/")
@@ -839,9 +915,9 @@ def veda_story(path, root, ds, cache=None, nb_repo=None, known_ids=frozenset()):
             view = {"view_id": f"{sid}-{step}", "story_id": sid, "step": step, "section": section(start), "caption": cap,
                     "lon": c[0] if len(c) > 1 else "", "lat": c[1] if len(c) > 1 else "", "zoom": p.get("zoom", ""), "projection": "",
                     "dataset_in_map": p.get("datasetId", ""), "layer_id": p.get("layerId", ""),
-                    "layer_title": str(ds.get(p.get("datasetId", ""), {}).get("layers", {}).get(p.get("layerId", ""), {}).get("name", "")),
+                    "layer_title": str(veda_layer(ds, p.get("datasetId", ""), p.get("layerId", "")).get("name", "")),
                     "date": p.get("dateTime", "") or p.get("datetime", ""), "compare_date": p.get("compareDateTime", ""),
-                    "item_id": "", "service_type": kind, "tile_url": "", "raster_url": tiles, "wms_layer": "", "source_file": "",
+                    "stac_item_id": "", "service_type": kind, "tile_url": "", "raster_url": tiles, "wms_layer": "", "source_file": "",
                     "collection_id": col if stac else "", "stac_url": split_stac(stac)[0] if stac else ""}
             views.append(view)
             row.update(role="Tour step" if name == "Chapter" else "Map", view=view, params=params,
@@ -916,8 +992,582 @@ def veda_story(path, root, ds, cache=None, nb_repo=None, known_ids=frozenset()):
            "videos": lines(u.replace("&amp;", "&") for u in urls if re.search(r"youtube|youtu\.be|vimeo|\.mp4|\.webm", u)),
            "notebooks": lines(u for u in urls if re.search(r"/notebooks?/|\.ipynb|colab", u)),
            "story_outline": lines(h for _, _, h in heads if h), "map_views": str(len(views)),
-           "word_count": str(len(clean(re.sub(r"<[^>]+>", " ", re.sub(r"\{[^{}]*\}", " ", md))).split())), "notes": ""}
+           "word_count": str(len(clean(re.sub(r"<[^>]+>", " ", re.sub(r"\{[^{}]*\}", " ", md))).split())),
+           "dataset_papers": veda_papers(dict.fromkeys(used + [a["dataset_id"] for a in access if a.get("dataset_id")]), ds)}
     return row, views, imgs, refs, out, access
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Stories from other websites, listed in web_stories.json (one reader per website)
+# ---------------------------------------------------------------------------------------------------------------
+WEB = {"cache": HERE / ".cache", "refresh": False, "got": {}}
+
+
+def web_get(url, accept=None):
+    """A page or file from the web. Each is saved under .cache/web the first time, and later runs read the saved
+    copy, so a run gives the same tables until --refresh-web downloads the pages again. A page that is not there
+    (404) gives None. accept asks for one format (an Accept header); that copy is saved apart."""
+    key = url if not accept else f"{url} {accept}"
+    if key in WEB["got"]: return WEB["got"][key]
+    path = WEB["cache"] / "web" / (hashlib.sha1(key.encode("utf-8")).hexdigest()[:20] + ".bin")
+    if path.exists() and not WEB["refresh"]:
+        data = path.read_bytes()
+    else:
+        try:
+            data = fetch(url, timeout=180, accept=accept)
+        except urllib.error.HTTPError as e:
+            if e.code != 404: raise
+            data = None
+        if data is not None:
+            path.parent.mkdir(parents=True, exist_ok=True); path.write_bytes(data)
+    WEB["got"][key] = data
+    return data
+
+
+VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
+BLOCK = {"address", "article", "aside", "blockquote", "br", "dd", "div", "dl", "dt", "figcaption", "figure", "footer", "h1", "h2",
+         "h3", "h4", "h5", "h6", "header", "li", "main", "nav", "ol", "p", "section", "table", "td", "th", "tr", "ul"}
+HIDDEN = {"script", "style", "noscript", "svg", "template", "button", "form", "select"}
+
+
+class Node:
+    """One element of a web page: its tag, attributes, and what it holds (elements and text), in order."""
+    def __init__(self, tag, attrs, parent):
+        self.tag, self.attrs, self.kids, self.parent = tag, {k: v or "" for k, v in attrs}, [], parent
+
+    def get(self, key):
+        return self.attrs.get(key, "")
+
+    def walk(self):
+        yield self
+        for k in self.kids:
+            if isinstance(k, Node): yield from k.walk()
+
+    def find(self, test):
+        return next((n for n in self.walk() if test(n)), None)
+
+    def up(self, tag):
+        n = self.parent
+        while n is not None and n.tag != tag: n = n.parent
+        return n
+
+    def text(self):
+        out = []
+        def go(n):
+            if isinstance(n, str): out.append(n); return
+            if n.tag in HIDDEN: return
+            gap = " " if n.tag in BLOCK else ""
+            out.append(gap)
+            for k in n.kids: go(k)
+            out.append(gap)
+        go(self)
+        return re.sub(r"\s+", " ", "".join(out)).strip()
+
+
+class Tree(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.root = self.cur = Node("#root", [], None)
+
+    def handle_starttag(self, tag, attrs):
+        n = Node(tag, attrs, self.cur); self.cur.kids.append(n)
+        if tag not in VOID: self.cur = n
+
+    def handle_startendtag(self, tag, attrs):
+        self.cur.kids.append(Node(tag, attrs, self.cur))
+
+    def handle_endtag(self, tag):
+        n = self.cur
+        while n.parent is not None and n.tag != tag: n = n.parent
+        if n.parent is not None: self.cur = n.parent      # a closing tag with no opening one is passed over
+
+    def handle_data(self, d):
+        self.cur.kids.append(d)
+
+
+def dom(text):
+    t = Tree(); t.feed(text); t.close()
+    return t.root
+
+
+def has_class(n, *names):
+    c = n.get("class").split()
+    return any(x in c for x in names)
+
+
+def heading_level(n):
+    return int(n.tag[1]) if re.fullmatch(r"h[1-6]", n.tag) else 0
+
+
+def read_part(root, base, skip=lambda n: False, level=heading_level, block=lambda n: ""):
+    """The parts of the story on a page, in reading order: headings, images (with the caption of their figure),
+    videos, links, interactive blocks, and the words of its text."""
+    P = {"heads": [], "imgs": [], "videos": [], "links": [], "blocks": [], "words": []}
+    sec = [""]
+    def go(n):
+        if isinstance(n, str): P["words"].append(n); return
+        if n.tag in HIDDEN or skip(n): return
+        lvl = level(n)
+        if lvl:
+            t = n.text()
+            if t: P["heads"].append((lvl, t)); sec[0] = t
+        role = block(n)
+        if role: P["blocks"].append({"role": role, "node": n, "section": sec[0]})
+        if n.tag == "img":
+            src = n.get("src") or n.get("data-src")
+            if src and not src.startswith("data:"):
+                fig = n.up("figure")
+                cap = fig.find(lambda x: x.tag == "figcaption") if fig else None
+                if fig is not None and cap is None and fig.parent is not None:   # a caption placed just after its </figure>
+                    after = fig.parent.kids[fig.parent.kids.index(fig) + 1:]
+                    cap = next((k for k in after if isinstance(k, Node) and k.tag in ("figcaption", "figure", "img")), None)
+                    cap = cap if cap is not None and cap.tag == "figcaption" else None
+                P["imgs"].append({"url": urljoin(base, src.strip()), "alt": n.get("alt"), "caption": cap.text() if cap else "", "section": sec[0]})
+        if n.tag == "source" and n.parent is not None and n.parent.tag == "video" and n.get("src"):
+            P["videos"].append(urljoin(base, n.get("src").strip()))
+        if n.tag == "video" and n.get("src"):
+            P["videos"].append(urljoin(base, n.get("src").strip()))
+        if n.tag == "iframe" and VIDEO.search(n.get("src")):
+            P["videos"].append(urljoin(base, n.get("src").strip()))
+        if n.tag == "a" and n.get("href").strip() and not n.get("href").strip().startswith(("#", "mailto:", "javascript:")):
+            P["links"].append({"url": urljoin(base, n.get("href").strip()), "text": n.text(), "section": sec[0], "node": n})
+        gap = " " if n.tag in BLOCK else ""
+        P["words"].append(gap)
+        for k in n.kids: go(k)
+        P["words"].append(gap)
+    go(root)
+    P["text"] = re.sub(r"\s+", " ", "".join(P.pop("words"))).strip()
+    return P
+
+
+def items_after(root, pattern, stop_level=6):
+    """The list items (or paragraphs) under the heading whose text matches pattern, up to the next heading."""
+    out, on, taken = [], False, set()
+    for n in root.walk():
+        lvl = heading_level(n)
+        if lvl and on and lvl <= stop_level: break
+        if lvl and re.search(pattern, n.text(), re.I): on = True; continue
+        if on and n.tag in ("li", "p") and not any(id(a) in taken for a in ancestors(n)) and n.text():
+            out.append(n); taken.add(id(n))
+    return out
+
+
+def ancestors(n):
+    n = n.parent
+    while n is not None:
+        yield n; n = n.parent
+
+
+REF_WORDS = r"^(References?|Bibliography|Literature cited|Further reading)\b"
+DATA_LINK = re.compile(r"^ftp://|^https?://(?:www\.)?(?:catalogue\.ceda\.ac\.uk|data\.ceda\.ac\.uk|cds\.climate\.copernicus\.eu|"
+    r"link\.dataspace\.copernicus\.eu|browser\.dataspace\.copernicus\.eu|search\.earthdata\.nasa\.gov|cmr\.earthdata\.nasa\.gov|"
+    r"worldview\.earthdata\.nasa\.gov|firms\.modaps\.eosdis\.nasa\.gov|earthexplorer\.usgs\.gov|gportal\.jaxa\.jp|data\.earth\.jaxa\.jp|"
+    r"climate\.esa\.int/en/(?:catalogue|projects|Cross_ECV_Projects|data)/)|doi\.org/10\.5285/", re.I)   # data portals; 10.5285 is CEDA's DOI prefix
+
+
+def ref_item(el):
+    """A reference written as a list item or paragraph: its number (*1., [1], 1.), text and links."""
+    t = el.text()
+    m = re.match(r"^\*?\s*(?:\[(\d+)\]|(\d+)[.)])\s*", t)
+    links = [urljoin("", a.get("href").strip()) for a in el.walk() if a.tag == "a" and a.get("href").startswith(("http", "ftp"))]
+    return {"number": (m[1] or m[2]) if m else "", "text": t, "links": links}
+
+
+def web_story(source, sid, url, d):
+    """The rows of one story from another website. d holds what its reader found: title, subtitle, theme, outline,
+    parts (P), references, and optional cover, map views, components and data access."""
+    P = d["P"]
+    imgs, seen = [], set()
+    def add(u, alt, cap, sec, role):
+        key = (role == "Cover", u.split("?")[0])      # a cover also shown in the story keeps its In story row
+        if not u.startswith("http"): return
+        if key in seen:                                # the same image again (often in another size): keep its caption if
+            first = next(i for i in imgs if (i["role"] == "Cover", i["image_url"].split("?")[0]) == key)   # the first copy had none
+            if role != "Cover" and first["role"] != "Cover" and not first["caption"] and cap:
+                first["caption"], first["alt_text"] = tidy(cap)[:300], first["alt_text"] or tidy(alt)
+            return
+        seen.add(key)
+        imgs.append({"story_id": sid, "role": "Logo" if role != "Cover" and re.search(r"logo", u, re.I) else role, "image_url": u,
+                     "alt_text": tidy(alt), "caption": tidy(cap)[:300] if role != "Cover" else "", "section": sec if role != "Cover" else ""})
+    if d.get("cover"): add(d["cover"], d.get("cover_alt", ""), "", "", "Cover")
+    for i in P["imgs"]: add(i["url"], i["alt"], i["caption"], i["section"], "In story")
+    for n, i in enumerate(imgs, 1): i["image_id"] = f"{sid}-img-{n}"
+    links = [l["url"] for l in P["links"]]
+    refs, listed = [], set()
+    for it in d.get("refs", []):
+        listed.update(it["links"])
+        refs.append({"story_id": sid, "kind": "Reference list", "number_in_story": it["number"], "as_written": tidy(it["text"]),
+                     "links_in_story": lines(it["links"]), "doi_in_story": lines(DOI.findall(" ".join([it["text"]] + it["links"])))})
+    cited = set()
+    for l in P["links"]:
+        if host_is(l["url"], PAPER_HOSTS) and l["url"] not in listed and l["url"] not in cited:
+            cited.add(l["url"])
+            refs.append({"story_id": sid, "kind": "Citation in text", "number_in_story": "", "as_written": tidy(l["text"]),
+                         "links_in_story": l["url"], "doi_in_story": lines(DOI.findall(l["url"]))})
+    n = {"Reference list": 0, "Citation in text": 0}
+    for r in refs:
+        n[r["kind"]] += 1
+        r["reference_id"] = f"{sid}-{'ref' if r['kind'] == 'Reference list' else 'cite'}-{n[r['kind']]}"
+    comps = d.get("comps", [])
+    for k, c in enumerate(comps, 1): c["component_id"] = f"{sid}-comp-{k}"
+    out = [{"component_id": c["component_id"], "story_id": sid, "section": c.get("section", ""), "role": c["role"], "component": c["component"],
+            "parent_id": comps[c["parent"]]["component_id"] if c.get("parent") is not None else "", "view_id": lines(c.get("view_ids", [])),
+            "data_url": c.get("data_url", ""), "layer_settings": c.get("layer_settings", ""),
+            "settings": json.dumps(c.get("settings", {}), ensure_ascii=False)} for c in comps]
+    access = []
+    for a in d.get("access", []):
+        access.append({"story_id": sid, "source": source, **a, "used_by": lines(out[i]["component_id"] for i in a.get("used_by", []))})
+    got = {a.get("url") for a in access}
+    for l in P["links"]:
+        if DATA_LINK.search(l["url"]) and l["url"] not in got:
+            got.add(l["url"])
+            access.append({"story_id": sid, "source": source, "kind": "Data link", "as_written": tidy(l["text"]), "url": l["url"], "used_by": ""})
+    views = d.get("views", [])
+    row = {"source": source, "story_id": sid, "title": d["title"], "subtitle": d.get("subtitle", ""), "theme": lines(d.get("theme", [])),
+           "story_url": url, "papers_in_story": lines(u for u in links + [x for it in d.get("refs", []) for x in it["links"]] if host_is(u, PAPER_HOSTS)),
+           "reference_count": str(len(refs)), **dict(zip(("stac_url", "collection_ids"), pair_cols(pairs_of(views)))), "raster_url": "",
+           "images": lines(i["image_url"] for i in imgs if i["role"] == "In story"),
+           "videos": lines(P["videos"] + [u for u in links if re.search(r"youtube|youtu\.be|vimeo|\.mp4|\.webm", u)]),
+           "notebooks": lines(u for u in links if re.search(r"/notebooks?/|\.ipynb|colab", u)), "explore_links": "",
+           "story_outline": lines(d.get("outline", [])), "map_views": str(len({v["step"] for v in views})),
+           "word_count": str(d.get("words", len(P["text"].split())))}
+    return row, views, imgs, refs, out, access
+
+
+# NASA Worldview tours: the tour files in Worldview's code (GitHub), map layers looked up in GIBS's own layer lists
+WV_SITE = "https://worldview.earthdata.nasa.gov"
+WV_RAW = "https://raw.githubusercontent.com/nasa-gibs/worldview/main/"
+WV_TREE = "https://api.github.com/repos/nasa-gibs/worldview/git/trees/main?recursive=1"
+GIBS_CAPS = "https://gibs.earthdata.nasa.gov/wmts/{}/best/wmts.cgi?SERVICE=WMTS&REQUEST=GetCapabilities"
+WV_EPSG = {"geographic": "epsg4326", "arctic": "epsg3413", "antarctic": "epsg3031"}
+GIBS = {}
+
+
+def gibs_layers(proj):
+    """GIBS's list of layers for one map projection (its WMTS GetCapabilities): layer ID -> (title, tile address)."""
+    if proj not in GIBS:
+        w, o = "{http://www.opengis.net/wmts/1.0}", "{http://www.opengis.net/ows/1.1}"
+        found = {}
+        if proj in WV_EPSG:
+            for l in ET.fromstring(web_get(GIBS_CAPS.format(WV_EPSG[proj]))).iter(w + "Layer"):
+                tile = next((r.get("template") for r in l.findall(w + "ResourceURL") if r.get("resourceType") == "tile"), "")
+                found[l.findtext(o + "Identifier", "")] = (l.findtext(o + "Title", "").strip(), tile)
+        GIBS[proj] = found
+    return GIBS[proj]
+
+
+GIBS_META = "https://gibs.earthdata.nasa.gov/layer-metadata/v1.0/{}.json"
+CMR_STAC = "https://cmr.earthdata.nasa.gov/stac/{}"
+
+
+def gibs_meta(lid):
+    """GIBS's description of one layer, the one Worldview shows: title, subtitle, and the NASA CMR collections it is
+    made from (conceptIds). Each collection is given on CMR STAC ({provider}/collections/{short name}_{version}) only
+    when that address opens and holds that ID."""
+    raw = web_get(GIBS_META.format(urllib.parse.quote(lid))) if lid else None
+    m = json.loads(raw) if raw else {}
+    pairs = []
+    for c in m.get("conceptIds") or []:
+        prov, cid = str(c.get("value", "")).rsplit("-", 1)[-1], f"{c.get('shortName', '')}_{c.get('version', '')}"
+        if not prov or not c.get("shortName"): continue
+        try:
+            got = web_get(CMR_STAC.format(prov) + "/collections/" + urllib.parse.quote(cid))
+        except urllib.error.HTTPError:
+            got = None
+        if got and json.loads(got).get("id") == cid: pairs.append((CMR_STAC.format(prov), cid))
+    title = " — ".join(x for x in (str(m.get("title", "")).strip(), str(m.get("subtitle", "")).strip()) if x)
+    return title, pairs
+
+
+CMR_SEARCH = "https://cmr.earthdata.nasa.gov/search/collections.json?concept_id={}"
+WV_SOURCES = "config/default/release/config/wv.json/sources.json"
+
+
+def wv_layer_file(paths, lid):
+    """Worldview's own file for a layer GIBS does not describe (such as one drawn by a titiler server): its title
+    and subtitle, its layer type and server address as Worldview writes them, and its NASA CMR collection, given on
+    CMR STAC only when that address opens and holds that ID."""
+    f = next((p for p in paths if re.fullmatch(r"config/default/common/config/wv\.json/layers/.+/" + re.escape(lid) + r"\.json", p)), None)
+    L = json.loads(web_get(WV_RAW + f)).get("layers", {}).get(lid, {}) if f else {}
+    title = " — ".join(x for x in (str(L.get("title", "")).strip(), str(L.get("subtitle", "")).strip()) if x)
+    src = {(o or {}).get("source") for o in (L.get("projections") or {}).values()} - {None}
+    url = json.loads(web_get(WV_RAW + WV_SOURCES))["sources"].get(src.pop(), {}).get("url", "") if len(src) == 1 else ""
+    pairs = []
+    if L.get("collectionConceptID"):
+        cid = L["collectionConceptID"]
+        e = (json.loads(web_get(CMR_SEARCH.format(urllib.parse.quote(cid)))).get("feed", {}).get("entry") or [{}])[0]
+        prov, name = cid.rsplit("-", 1)[-1], f"{e.get('short_name', '')}_{e.get('version_id', '')}"
+        if e.get("id") == cid and e.get("short_name"):
+            try:
+                got = web_get(CMR_STAC.format(prov) + "/collections/" + urllib.parse.quote(name))
+            except urllib.error.HTTPError:
+                got = None
+            if got and json.loads(got).get("id") == name: pairs.append((CMR_STAC.format(prov), name))
+    return title, str(L.get("type", "")) if url else "", url, pairs
+
+
+def wv_layers(s):
+    """A Worldview layer list, l=A,B(hidden),C(opacity=0.5,palette=x): [(layer ID, {option: value})]."""
+    out = []
+    for m in re.finditer(r"([^,()]+)(?:\(([^)]*)\))?", s):
+        opts = {}
+        for o in (m[2] or "").split(","):
+            if o:
+                k, eq, v = o.partition("=")
+                opts[k] = v if eq else True
+        out.append((m[1].strip(), opts))
+    return out
+
+
+def md_part(texts):
+    """The parts of Worldview step texts, which mix Markdown and HTML."""
+    P = {"heads": [], "imgs": [], "videos": [], "links": [], "blocks": [], "text": " ".join(clean(t) for t in texts).strip()}
+    for t in texts:
+        for m in re.finditer(r"(!?)\[([^\]]*)\]\(\s*(\S+?)\s*\)", t):
+            if m[1]: P["imgs"].append({"url": urljoin(WV_SITE + "/", m[3]), "alt": m[2], "caption": "", "section": ""})
+            else: P["links"].append({"url": m[3], "text": clean(m[2]), "section": ""})
+        h = read_part(dom(t), WV_SITE + "/")
+        P["imgs"] += h["imgs"]; P["videos"] += h["videos"]; P["links"] += h["links"]
+    return P
+
+
+def wv_story(url):
+    tid = parse_qs(urlparse(url).query)["tr"][0]
+    tree = json.loads(web_get(WV_TREE))
+    if tree.get("truncated"): raise SystemExit("GitHub sent only part of Worldview's file list")
+    paths = [t["path"] for t in tree["tree"]]
+    f = next(p for p in paths if re.fullmatch(r"config/default/common/config/wv\.json/stories/[^/]+/" + re.escape(tid) + r"\.json", p))
+    s = json.loads(web_get(WV_RAW + f))["stories"][tid]
+    reference = {p.rsplit("/", 1)[-1].rsplit(".", 1)[0] for p in paths if "/layers/reference/" in p}   # coastlines, place labels
+    sid = "wv-" + tid
+    texts = []
+    for st in s["steps"]:
+        md = web_get(WV_RAW + f"config/default/common/config/metadata/stories/{tid}/" + re.sub(r"\.html$", ".md", st["description"]))
+        texts.append(md.decode("utf-8") if md else "")
+    comps = [{"role": "Map tour", "component": "Worldview tour", "settings": {"tr": tid}}]
+    views, svc = [], {}
+    for n, st in enumerate(s["steps"], 1):
+        q = dict(parse_qsl(st["stepLink"]))
+        proj = q.get("p", "")
+        gibs = gibs_layers(proj or "geographic")           # Worldview's map projection when the link names none
+        both = wv_layers(q.get("l", "")) + wv_layers(q.get("l1", ""))
+        shown = list(dict.fromkeys(i for i, o in both if "hidden" not in o and i not in reference))
+        v = q.get("v", "").split(",")
+        lon = lat = ""
+        if len(v) == 4 and (proj or "geographic") == "geographic":   # the middle of the map area; elsewhere v is in metres
+            lon, lat = (f"{(float(v[0]) + float(v[2])) / 2:.4f}", f"{(float(v[1]) + float(v[3])) / 2:.4f}")
+        ids = []
+        for k, lid in enumerate(shown or [""], 1):
+            title, tile = gibs.get(lid, ("", "")) if lid else ("Background map only", "")
+            shown_title, pairs = gibs_meta(lid) if lid else ("", [])
+            title = shown_title or title                    # as Worldview shows it; else GIBS's WMTS title
+            kind = "WMTS" if tile else ""
+            if lid and not title:                           # not a GIBS layer: Worldview's own layer file
+                title, kind, tile, pairs = wv_layer_file(paths, lid)
+            su, si = pair_cols(pairs)
+            views.append({"view_id": f"{sid}-{n}" + (f"-{k}" if len(shown) > 1 else ""), "story_id": sid, "step": n, "section": "", "caption": "",
+                          "lon": lon, "lat": lat, "zoom": "", "projection": proj, "dataset_in_map": "", "layer_id": lid, "layer_title": title,
+                          "date": q.get("t", ""), "stac_item_id": "", "service_type": kind, "tile_url": tile, "raster_url": "",
+                          "wms_layer": "", "source_file": "", "collection_id": si, "stac_url": su, "compare_date": q.get("t1", "") if "l1" in q else ""})
+            ids.append(views[-1]["view_id"])
+            if tile: svc.setdefault(lid, {"kind": "Map service", "as_written": title or lid, "url": tile, "dataset_id": lid, "stac_url": su,
+                                          "collection_id": si, "used_by": []})["used_by"].append(len(comps))
+        opts = {i: o for i, o in both if o and i in shown}
+        settings = {"stepLink": st["stepLink"]}
+        if any((st.get("transition") or {}).values()): settings["transition"] = st["transition"]
+        comps.append({"role": "Tour step", "component": "Worldview step", "parent": 0, "view_ids": ids,
+                      "layer_settings": json.dumps(opts, ensure_ascii=False) if opts else "", "settings": settings})
+    for a in svc.values(): a["used_by"] = list(dict.fromkeys(a["used_by"]))
+    refs = [{"number": "", "text": r.get("title", ""), "links": [r["link"]] if r.get("link") else []} for r in s.get("readMoreLinks") or []]
+    cover = f"{WV_SITE}/config/metadata/stories/{tid}/{s['backgroundImage']}" if s.get("backgroundImage") else ""
+    return sid, {"title": s.get("title", ""), "subtitle": s.get("description", ""), "theme": [s["type"]] if s.get("type") not in (None, "", "default") else [],
+                 "outline": [], "P": md_part(texts), "refs": refs, "cover": cover, "views": views, "comps": comps, "access": list(svc.values())}
+
+
+# NASA SVS and NASA Earth Observatory: both are pages of science.nasa.gov, read through its WordPress data feed
+WP_API = "https://science.nasa.gov/wp-json/wp/v2/"
+NASA_SKIP = ("usa-breadcrumb", "usa-nav", "hds-secondary-navigation", "smd-downloads-modal", "vjs-no-js", "hds-featured-file-list", "label")
+
+
+def wp_post(url):
+    """The page's WordPress record, and its topics: categories that are topics on science.nasa.gov (their address is under
+    /category/), not site sections, centres or missions."""
+    slug = urlparse(url).path.rstrip("/").rsplit("/", 1)[-1]
+    found = [p for p in json.loads(web_get(WP_API + "posts?slug=" + slug)) if p.get("link") == url]
+    if len(found) != 1: raise SystemExit(f"science.nasa.gov has no single page at {url}")
+    p = found[0]
+    cats = json.loads(web_get(WP_API + "categories?per_page=100&include=" + ",".join(map(str, sorted(p["categories"]))))) if p["categories"] else []
+    return p, sorted(html.unescape(c["name"]) for c in cats if "/category/" in c.get("link", ""))
+
+
+def nasa_skip(n):
+    return has_class(n, *NASA_SKIP) or (n.tag == "a" and n.get("href").startswith("#"))
+
+
+def svs_story(url):
+    p, topics = wp_post(url)
+    c = p["content"]["rendered"]
+    end = re.search(r'<h2[^>]*class="[^"]*section-heading-sm', c)            # "You may also like…"
+    c = c[:end.start()] if end else c
+    cut = re.search(r"<h2[^>]*>\s*Credits\s*</h2>", c)                        # the visualization, then Credits, Missions, Datasets
+    story, meta = (c[:cut.start()], c[cut.start():]) if cut else (c, "")
+    P = read_part(dom(story), url, nasa_skip)
+    M = dom(meta)
+    access = [{"kind": "Data source", "as_written": li.text(), "url": next((a.get("href") for a in li.walk() if a.tag == "a" and a.get("href").startswith("http")), "")}
+              for li in items_after(M, r"^Datasets$", 2) if li.tag == "li"]
+    refs = [ref_item(x) for x in items_after(M, r"^Papers$", 2) if x.tag == "li"]
+    return "svs-" + p["slug"], {"title": html.unescape(p["title"]["rendered"]), "theme": topics, "P": P, "refs": refs,
+                                "outline": [t for l, t in P["heads"] if l > 1], "access": access}
+
+
+def eo_story(url):
+    p, topics = wp_post(url)
+    c = p["content"]["rendered"]
+    end = re.search(r'<h2 class="heading-14"|<div[^>]*class="[^"]*hds-content-lists', c)   # Share, Details, related stories
+    root = dom(c[:end.start()] if end else c)
+    P = read_part(root, url, nasa_skip, block=lambda n: "Image compare" if has_class(n, "wp-block-nasa-blocks-image-before-after") else "")
+    comps = []
+    for b in P["blocks"]:
+        srcs, got = [], set()
+        for i in b["node"].walk():                     # each image once (the page also gives it in other sizes, ?w=...)
+            u = urljoin(url, i.get("src")) if i.tag == "img" and i.get("src") else ""
+            if u and u.split("?")[0] not in got: got.add(u.split("?")[0]); srcs.append(u)
+        srcs = lines(srcs)
+        comps.append({"role": b["role"], "component": "image-before-after", "section": b["section"], "data_url": srcs, "settings": {}})
+    refs = [ref_item(x) for x in items_after(root, REF_WORDS, 2) if x.tag == "li"]
+    credit = [x for x in root.walk() if x.tag == "p" and re.match(r"NASA Earth Observatory (?:image|images|map|maps|animation|video)s? by", x.text())]
+    access = [{"kind": "Data source", "as_written": x.text(), "url": lines(a.get("href") for a in x.walk() if a.tag == "a" and a.get("href").startswith("http"))} for x in credit]
+    return "eo-" + p["slug"], {"title": html.unescape(p["title"]["rendered"]), "theme": topics, "P": P, "refs": refs, "comps": comps,
+                               "outline": [t for l, t in P["heads"] if l > 1], "access": access}
+
+
+def page_slice(url, start, end):
+    t = web_get(url).decode("utf-8", errors="replace")
+    i = t.find(start)
+    j = t.find(end, i + 1) if i >= 0 else -1
+    if i < 0 or j < 0: raise SystemExit(f"the page layout of {url} has changed: {start!r} or {end!r} not found")
+    return t, t[i:j]
+
+
+def cci_story(url):
+    """ESA Climate Change Initiative news: section headings are written as paragraphs that are bold throughout
+    (a bold paragraph that ends like a sentence, with . : or ;, is text, not a heading)."""
+    _, part = page_slice(url, "<h1", "</main>")
+    root = dom(part)
+    def bold(n):
+        if heading_level(n): return heading_level(n)
+        if n.tag != "p": return 0
+        b = [k for k in n.kids if isinstance(k, Node) and k.tag in ("b", "strong")]
+        rest = "".join(k for k in n.kids if isinstance(k, str)).strip()
+        return 2 if len(b) == 1 and not rest and len(n.kids) == 1 and b[0].text() and not b[0].text().endswith((".", ":", ";")) else 0   # a bold sentence is not a heading
+    P = read_part(root, url, level=bold)
+    lead = root.find(lambda n: n.tag == "p" and has_class(n, "lead"))
+    slug = urlparse(url).path.rstrip("/").rsplit("/", 1)[-1]
+    return "cci-" + slug, {"title": root.find(lambda n: n.tag == "h1").text(), "subtitle": lead.text() if lead else "", "P": P,
+                           "outline": [t for l, t in P["heads"] if l > 1]}
+
+
+def cdse_story(url):
+    """Copernicus Data Space Ecosystem gallery: details (sensing date, country, category, sensor), the image by date,
+    and the story text."""
+    _, part = page_slice(url, "<h1", "Share this image")
+    root = dom(part)
+    props = {}
+    for li in root.walk():
+        lab = next((k for k in li.kids if isinstance(k, Node) and has_class(k, "node-header__property-label")), None) if li.tag == "li" else None
+        val = next((k for k in li.kids if isinstance(k, Node) and has_class(k, "node-header__property-value")), None) if lab else None
+        if lab and val: props[lab.text()] = val.text()
+    skip = lambda n: has_class(n, "gallery-items__wrapper", "node-header__property", "media-download")   # image picker, details, download box
+    P = read_part(root, url, skip)
+    full = [a for a in root.walk() if a.tag == "a" and has_class(a, "gallery-items__media")]   # the image at each date, full size
+    P["imgs"] = [{"url": urljoin(url, a.get("href")), "alt": (a.find(lambda x: x.tag == "img") or Node("img", [], None)).get("alt"),
+                  "caption": "", "section": ""} for a in full] + P["imgs"]
+    P["links"] += [{"url": a.get("href"), "text": a.text(), "section": ""} for a in root.walk()
+                   if a.tag == "a" and a.up("div") is not None and has_class(a.up("div"), "form-actions")]
+    slug = urlparse(url).path.rstrip("/").rsplit("/", 1)[-1]
+    return "cdse-" + slug, {"title": root.find(lambda n: n.tag == "h1").text(), "theme": [props["Category"]] if props.get("Category") else [],
+                            "P": P, "outline": [t for l, t in P["heads"] if l > 1]}
+
+
+def sos_description(root, url):
+    """The Description part of a Science On a Sphere page: its own headings (such as Notable Features), and the
+    data sources it lists after a "Sources:" line, each with the link the page gives it."""
+    heads, src, on, listed = [], [], False, False
+    for n in root.walk():
+        lvl = heading_level(n)
+        if lvl:
+            if on and lvl <= 2: break
+            if on: heads.append(n.text())
+            on, listed = on or (lvl == 2 and n.text() == "Description"), False
+        elif on and n.tag == "p" and n.text():
+            listed = bool(re.fullmatch(r"(data )?sources?\s*:?", n.text(), re.I))
+        elif on and listed and n.tag == "li":
+            a = n.find(lambda x: x.tag == "a")
+            src.append({"kind": "Data source", "as_written": n.text(), "url": urljoin(url, a.get("href")) if a is not None else ""})
+    return heads, src
+
+
+def sos_story(url):
+    """NOAA Science On a Sphere catalog: the dataset's details, description, files and data sources. Its main
+    headings (Details, Description, Contacts) are the same on every page, so the outline has only the
+    Description's own headings."""
+    _, part = page_slice(url, "<h1", 'id="related-datasets"')
+    root = dom(part)
+    det = {}
+    for dt in root.walk():
+        if dt.tag == "dt":
+            vals, n = [], dt.parent.kids.index(dt) + 1
+            for k in dt.parent.kids[n:]:
+                if isinstance(k, Node) and k.tag == "dt": break
+                if isinstance(k, Node) and k.tag == "dd": vals.append(k)
+            det[dt.text()] = vals
+    P = read_part(root, url)
+    desc = items_after(root, r"^Description$", 2)
+    src = items_after(root, r"^Data Source$", 3)
+    access = [{"kind": "Data source", "as_written": x.text(), "url": ""} for x in src if x.tag == "p"]
+    heads, listed = sos_description(root, url)
+    for dd in det.get("Download", []):
+        a = dd.find(lambda x: x.tag == "a")
+        if a is not None and re.search(r"dataset files", dd.text(), re.I):
+            access.append({"kind": "Data link", "as_written": dd.text(), "url": urljoin(url, a.get("href"))})
+    for dd in det.get("Download", []):
+        a = dd.find(lambda x: x.tag == "a")
+        if a is not None and re.search(r"^video", dd.text(), re.I): P["videos"].append(urljoin(url, a.get("href")))
+    access += listed
+    slug = urlparse(url).path.rstrip("/").rsplit("/", 1)[-1]
+    return "sos-" + slug, {"title": root.find(lambda n: n.tag == "h1").text(), "theme": [x.text() for x in det.get("Categories", [])],
+                           "P": P, "access": access, "outline": heads, "words": sum(len(x.text().split()) for x in desc if x.tag == "p")}
+
+
+def jaxa_story(url):
+    """JAXA Earth-graphy: the article, its category, and its references: the Reference list, and numbered notes
+    (*1. …) wherever the article puts them."""
+    t, part = page_slice(url, "<h1", "postarea__mainContent--share")
+    root = dom(part)
+    cat = re.search(r'class="postTtl__cat[^"]*"[^>]*>(.*?)</', t, re.S)
+    mv = re.search(r'<img[^>]*class="[^"]*wp-post-image[^"]*"[^>]*>', t[t.find("postMV"):]) if "postMV" in t else None
+    P = read_part(root, url)
+    listed = [x for x in items_after(root, r"^References?\b", 2) if x.tag == "p"]
+    notes = [n for n in root.walk() if n.tag == "p" and re.match(r"\*\d+\.\s", n.text()) and all(n is not x for x in listed)]
+    refs = [ref_item(x) for x in listed + notes]        # also numbered notes (*1. …) under another heading
+    m = re.search(r"/(\d+)/index\.html$", url)
+    return "jaxa-" + m[1], {"title": root.find(lambda n: n.tag == "h1").text(), "theme": [tidy(html.unescape(cat[1]))] if cat else [],
+                            "P": P, "refs": refs, "cover": urljoin(url, attr(mv[0], "src")) if mv else "",
+                            "outline": [t for l, t in P["heads"] if l > 1]}
+
+
+WEB_READERS = {"NASA Worldview": wv_story, "NASA SVS": svs_story, "NASA Earth Observatory": eo_story, "ESA CCI": cci_story,
+               "Copernicus Data Space": cdse_story, "NOAA Science On a Sphere": sos_story, "JAXA Earth-graphy": jaxa_story}
+
+
+def web_stories():
+    """Every story listed in web_stories.json, read by the reader for its website."""
+    listed = HERE / "web_stories.json"
+    out = []
+    for w in (json.loads(listed.read_text(encoding="utf-8")) if listed.exists() else []):
+        sid, d = WEB_READERS[w["source"]](w["url"])
+        out.append(web_story(w["source"], sid, w["url"], d))
+    return out
 
 
 LEVELS = {1: "Simple", 2: "Interactive maps", 3: "Maps + other tools"}   # defined in the docstring above
@@ -933,11 +1583,80 @@ def complexity(comps):
     return LEVELS[1]
 
 
+DOI_HANDLE = "https://doi.org/api/handles/{}"
+
+
+def doi_registered(doi):
+    """True when doi.org holds this DOI (its handle record says responseCode 1); the answer is saved like a web page."""
+    data = web_get(DOI_HANDLE.format(quote(doi, safe="/")))
+    return bool(data) and json.loads(data).get("responseCode") == 1
+
+
+def doi_title(doi):
+    """The title the DOI's registry holds for it (doi.org, asked for citation JSON), or "" if it gives none."""
+    data = web_get("https://doi.org/" + quote(doi, safe="/"), accept="application/vnd.citationstyles.csl+json")
+    title = (json.loads(data).get("title") if data else "") or ""
+    return clean(title[0] if isinstance(title, list) and title else str(title))
+
+
+def title_in(title, text):
+    """True when at least two thirds of the words of a title (4 or more letters) are in the citation text
+    (spaces and hyphens aside, so "data set" is found in "dataset")."""
+    words = set(re.findall(r"[^\W\d_]{4,}", title.lower()))
+    have = re.sub(r"[\W_]+", "", text.lower())
+    return bool(words) and 3 * sum(w in have for w in words) >= 2 * len(words)
+
+
+def dataset_papers(stories, refs, listed, matches):
+    """For a story with no reference list that gives no paper with a DOI, the papers its data sources list for the datasets it uses
+    (eodashboard: ESA's catalog record; VEDA: the dataset's page file), as rows of kind "Dataset paper", after the
+    story's own references. The story itself does not cite them; match_note says where each was found. A DOI is
+    kept in matched_doi only if doi.org has it registered and its registered title matches the citation, or a
+    check by hand in doi_matches.json confirms it (for a registered title in another language)."""
+    own = {}
+    for r in refs: own.setdefault(r["story_id"], []).append(r)
+    out = []
+    for s in stories:
+        sid, rows = s["story_id"], own.get(s["story_id"], [])
+        out += rows
+        have = {d.lower() for r in rows for d in (r["doi_in_story"].split("\n") + [r["matched_doi"]]) if d}
+        if have or DOI.search(s.get("papers_in_story", "")) or any(r["kind"] == "Reference list" for r in rows) or not listed.get(sid): continue
+        seen, n = set(), 0
+        for x in listed[sid]:
+            m = DOI.search(x["doi"]) or DOI.search(x["text"])
+            doi = re.split(r"\)?\[|\]", m[0])[0].rstrip(".,;:)") if m else ""   # a Markdown link ends at ")[" or "]"
+            key = doi.lower() or re.sub(r"\W+", " ", x["text"]).lower().strip()
+            if not key or key in seen: continue
+            seen.add(key)
+            ok = bool(doi) and doi_registered(doi)
+            title = doi_title(doi) if ok else ""
+            fits = ok and title_in(title, x["text"] or title)
+            rid = f"{sid}-dataset-{n + 1}"
+            hand = matches.get(rid) if ok and not fits else None
+            hand = hand if hand and hand.get("as_written") == (x["text"] or doi) and hand.get("doi") == doi else None
+            where = (f"ESA eodashboard catalog, collections/{x['dataset']}.json, field {x['where']}" if not x["where"].startswith("datasets/")
+                     else f"VEDA dataset file {x['where']}")
+            note = (f"Listed for the dataset {x['dataset']} in the {where}. The story itself does not cite it."
+                    + (f" The DOI is registered at doi.org, for “{title}”." if fits
+                       else f" The DOI is registered at doi.org. {hand['evidence']}" if hand
+                       else f" The DOI given with it, {doi}, is registered at doi.org for “{title}”, which does not match this citation, so it is left out." if ok
+                       else f" The DOI as written, {doi}, is not registered at doi.org, so it is left out." if doi else ""))
+            n += 1
+            out.append({"story_id": sid, "kind": "Dataset paper", "number_in_story": "", "as_written": x["text"] or doi,
+                        "links_in_story": "", "doi_in_story": "", "reference_id": rid,
+                        "matched_doi": doi if fits or hand else "", "match": "Listed for its data", "match_note": note})
+        s["reference_count"] = str(len(rows) + n)
+    assert sum(r["kind"] != "Dataset paper" for r in out) == len(refs)
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--cache", type=Path, default=HERE / ".cache")
     ap.add_argument("--out", type=Path, default=HERE / "data")
+    ap.add_argument("--refresh-web", action="store_true", help="download the pages in web_stories.json again instead of using the saved copies")
     a = ap.parse_args()
+    WEB["cache"], WEB["refresh"] = a.cache, a.refresh_web
     cat = load_catalog(clone(a.cache, "eodashboard-catalog")); load_published(a.cache)
     nb_repo = clone(a.cache, "eodashboard-notebooks"); load_notebook_pages(a.cache)
     veda_root = clone(a.cache, VEDA_REPO, VEDA_ORG, VEDA_BRANCH)
@@ -951,6 +1670,8 @@ def main():
     for p in sorted((veda_root / "stories").glob("*.mdx")):
         r, v, i, f, c, d = veda_story(p, veda_root, ds, a.cache, nb_repo, known_ids)
         stories.append({k: r.get(k, "") for k in stories[0]}); views += v; images += i; refs += f; comps += c; access += d
+    for r, v, i, f, c, d in web_stories():         # stories from the other websites in web_stories.json
+        stories.append({k: r.get(k, "") for k in stories[0]}); views += v; images += i; refs += f; comps += c; access += d
     ids = [s["story_id"] for s in stories]
     clash = sorted({x for x in ids if ids.count(x) > 1})
     if clash: raise SystemExit(f"story IDs used by more than one story: {clash}")   # edits are stored by story ID
@@ -958,6 +1679,16 @@ def main():
     if extra.exists():
         stories = [{k: x.get(k, "") for k in stories[0]} for x in json.loads(extra.read_text(encoding="utf-8"))] + stories
     for n, s in enumerate(stories, 1): s["sn"] = str(n)
+    listed = {s["story_id"]: s.pop("dataset_papers", None) or [] for s in stories}
+    # eodashboard.org data that NASA hosts is given on VEDA: its VEDA dataset file's papers count as well
+    on_veda = {}
+    for d, x in ds.items():
+        for l in x["layers"].values():
+            if l.get("stacCol"): on_veda.setdefault(str(l["stacCol"]), []).append(d)
+    for s in stories:
+        if s["source"] == "eodashboard.org":
+            got = [d for u, c in zip(s["stac_url"].split("\n"), s["collection_ids"].split("\n")) if u == VEDA_STAC for d in on_veda.get(c, [])]
+            listed[s["story_id"]] += veda_papers(dict.fromkeys(got), ds)
     by_comp = {}
     for c in comps: by_comp.setdefault(c["story_id"], []).append(c)
     # notebooks and explore_links were needed only to build data_access, which holds them in full
@@ -977,6 +1708,7 @@ def main():
         r["matched_doi"] = m["doi"] if ok else ""
         r["match"] = m["match"] if ok else ""
         r["match_note"] = " ".join(x for x in (m.get("evidence", ""), m.get("note", ""), m.get("rechecked", "")) if x) if ok else ""
+    refs = dataset_papers(stories, refs, listed, matches)
     # Each story's DOIs: those the story writes, then checked matches for its plain-text references (which ones were
     # matched, and how, stays in the References tab: matched_doi, match, match_note)
     by_story = {}

@@ -1,4 +1,4 @@
-﻿view_id,story_id,section,caption,lon,lat,zoom,projection,dataset_in_map,layer_id,layer_title,date,item_id,service_type,tile_url,raster_url,wms_layer,source_file,collection_id,stac_url,compare_date
+﻿view_id,story_id,section,caption,lon,lat,zoom,projection,dataset_in_map,layer_id,layer_title,date,stac_item_id,service_type,tile_url,raster_url,wms_layer,source_file,collection_id,stac_url,compare_date
 ElNinoPart4-1,ElNinoPart4,Flooding monitoring in Beledweyne,Beledweyne: image from 26 October 2023,45.186886414511534,4.739628155214561,13.901362010349746,,Lakes_S2L2A,Balaton;:;2023-06-01T00:00:00Z;:;Lakes_S2L2A;:;EPSG:3857,Lakes_S2L2A,2023-09-26T00:00:00Z/2023-09-26T23:59:59Z,,TileWMS,https://services.sentinel-hub.com/ogc/wms/0635c213-17a1-48ee-aef7-9d1731695a54,,SENTINEL-2-L2A-TRUE-COLOR,,Lakes_S2L2A,https://esa-eodashboards.github.io/eodashboard-catalog/trilateral,
 ElNinoPart4-2,ElNinoPart4,Flooding monitoring in Beledweyne,20 November 2023: Flooded Landscapes of Beledweyne,45.186886414511534,4.739628155214561,13.901362010349746,,Lakes_S2L2A,Balaton;:;2023-06-01T00:00:00Z;:;Lakes_S2L2A;:;EPSG:3857,Lakes_S2L2A,2023-11-20T00:00:00Z/2023-11-20T23:59:59Z,,TileWMS,https://services.sentinel-hub.com/ogc/wms/0635c213-17a1-48ee-aef7-9d1731695a54,,SENTINEL-2-L2A-TRUE-COLOR,,Lakes_S2L2A,https://esa-eodashboards.github.io/eodashboard-catalog/trilateral,
 ElNinoPart4-3,ElNinoPart4,Flooding monitoring in Beledweyne,The impacts of extensive floods,45.13806578136379,4.696772861425785,11.899126433739314,,Lakes_S2L2A,Balaton;:;2023-06-01T00:00:00Z;:;Lakes_S2L2A;:;EPSG:3857,Lakes_S2L2A,2023-11-20T00:00:00Z/2023-11-20T23:59:59Z,,TileWMS,https://services.sentinel-hub.com/ogc/wms/0635c213-17a1-48ee-aef7-9d1731695a54,,SENTINEL-2-L2A-TRUE-COLOR,,Lakes_S2L2A,https://esa-eodashboards.github.io/eodashboard-catalog/trilateral,
@@ -255,7 +255,7 @@ delta-disasters-1,delta-disasters,Agricultural Loss in the Delta,"HLS False Colo
 delta-disasters-2,delta-disasters,Soil Moisture and Groundwater Disruption,FLDAS surface soil moisture anomalies were positive for much of the Lower Mississippi River Valley in late May 2019.,-91,34,4.5,,fldas-soil-moisture-anomalies,SoilMoi00_10cm_tavg,FLDAS Surface Soil Moisture Anomalies,2019-05-27,,raster,,https://openveda.cloud/api/raster,,,fldas-soil-moisture-anomalies,https://openveda.cloud/api/stac,
 delta-disasters-3,delta-disasters,Soil Moisture and Groundwater Disruption,NASA LIS subsurface runoff shows heightened values in the Lower Mississippi River Valley in the spring of 2019.,-90.88,32.84,5,,global-reanalysis-da,lis-global-da-qsb,Subsurface runoff,2019-04-17,,raster,,https://openveda.cloud/api/raster,,,lis-global-da-qsb,https://openveda.cloud/api/stac,
 delta-disasters-4,delta-disasters,Rolling Fork: Disaster Returns,"False color composite (FCC) commerical satellite imagery from Planet Labs shows the Rolling Fork, MS area being impacted by flooding in 2019 and a violent tornado in 2023.",-90.8785,32.9069,11.4,,planetscope,delta-disasters-planet-flood,Planet TrueColor Satellite Imagery (2019 MS Delta Flood),2019-05-23,,raster,,https://openveda.cloud/api/raster,,,delta-disasters-planet-flood,https://openveda.cloud/api/stac,2023-03-25
-delta-disasters-5,delta-disasters,Rolling Fork: Disaster Returns,"NASA’s high-definition Black Marble nighttime lights dataset shows a drastic 75% reduction in nighttime light emissions from Rolling Fork after the tornado strike, illuminating the extensive infrastructure damage across the region. Recurring disasters only made matters worse by increasing the strain on infrastructure within the impacted areas, resulting in progressively slower recovery timelines after each event.",-90.8785,32.9069,12.5,,planetscope,delta-disasters-hd-blackmarble-nightlights,,2023-03-15,,,,,,,,,2023-03-25
+delta-disasters-5,delta-disasters,Rolling Fork: Disaster Returns,"NASA’s high-definition Black Marble nighttime lights dataset shows a drastic 75% reduction in nighttime light emissions from Rolling Fork after the tornado strike, illuminating the extensive infrastructure damage across the region. Recurring disasters only made matters worse by increasing the strain on infrastructure within the impacted areas, resulting in progressively slower recovery timelines after each event.",-90.8785,32.9069,12.5,,planetscope,delta-disasters-hd-blackmarble-nightlights,High Definition Black Marble Nightlights (2023 Rolling Fork Tornado),2023-03-15,,raster,,https://openveda.cloud/api/raster,,,delta-disasters-hd-blackmarble-nightlights,https://openveda.cloud/api/stac,2023-03-25
 derecho-impacts-1,derecho-impacts,Meteorological Setup and Secondary Severe Events,Drought Conditions Prior to Derecho Formation,-108.5,40,4.7,,wldas-derecho-sm,wldas-derecho-sm,0-10 cm Soil Moisture,2022-05-11,,raster,,https://openveda.cloud/api/raster,,,wldas-derecho-sm,https://openveda.cloud/api/stac,
 derecho-impacts-2,derecho-impacts,Drought Conditions Prior to Derecho Formation,Nebraska,-97.272,42.635,15,,planetscope,derecho-planet-hartington,Planet TrueColor Satellite Imagery (Hartington NE Derecho Damage),2022-05-13,,raster,,https://openveda.cloud/api/raster,,,derecho-planet-hartington,https://openveda.cloud/api/stac,
 derecho-impacts-3,derecho-impacts,The First Derecho Forms,Nebraska,-97.29,42.745,10.5,,modis-aod,modis-derecho,"MODIS AOD - May 12th, 2022",2022-05-12,,raster,,https://openveda.cloud/api/raster,,,modis-derecho,https://openveda.cloud/api/stac,
@@ -270,7 +270,7 @@ derecho-impacts-11,derecho-impacts,Straight-line Winds Batter Infrastructure,Min
 derecho-impacts-12,derecho-impacts,Tornadoes Track Along With the Derecho,Minnesota,-95.555,45.6792,13,,tornado-tracks-derecho,tornado-tracks-derecho,May 12th 2022 Tornadoes (Paths),2022-05-12,,raster,,https://openveda.cloud/api/raster,,,tornado-tracks-derecho,https://openveda.cloud/api/stac,
 derecho-impacts-13,derecho-impacts,Tornadoes Continue to Track Along With the Derecho,North Dakota,-97.5,46.1,8,,windgusts-derecho,windgusts-derecho,"Interpolated NCEI Wind Gust Reports for the Derecho of May 12th, 2022",2022-05-12,,raster,,https://openveda.cloud/api/raster,,,windgusts-derecho,https://openveda.cloud/api/stac,
 derecho-impacts-14,derecho-impacts,Intense Wind Gusts Persist,North Dakota/Minnesota Border,-98.9,46.8,6,,GPM_3IMERGDF.v07,GPM_3IMERGDF.v07,GPM IMERG Final Precipitation L3 1 day 0.1 degree x 0.1 degree,2022-05-12,,cmr,,https://staging.openveda.cloud/api/titiler-cmr/WebMercatorQuad/tilejson.json,,,GPM_3IMERGDF,https://openveda.cloud/api/stac,
-dust-deposition-1,dust-deposition,"Understanding the Way Dust Connects Land, Ocean, and Life Through NASA Earth Observing Tools","Map 2: Interactive slider map showing an increase in chloropyll-a east of the Caribbean Sea after several large dust storms (April 13, 2025 to July 1, 2025).",-50,17,3,, OCI_PACE_Chlorophyll_a,OCI_PACE_Chlorophyll_a,,2025-04-13,,,,,,,,,2025-07-01
+dust-deposition-1,dust-deposition,"Understanding the Way Dust Connects Land, Ocean, and Life Through NASA Earth Observing Tools","Map 2: Interactive slider map showing an increase in chloropyll-a east of the Caribbean Sea after several large dust storms (April 13, 2025 to July 1, 2025).",-50,17,3,, OCI_PACE_Chlorophyll_a,OCI_PACE_Chlorophyll_a,Chlorophyll a (L2) (from Worldview/GIBS),2025-04-13,,wmts,,,,,OCI_PACE_Chlorophyll_a,https://dev.openveda.cloud/api/stac,2025-07-01
 ercot-sustainability-1,ercot-sustainability,February 2021 Deep Freeze,"Figure 4. Comparison of artificial light emissions in Houston, Texas before and during the 2021 Deep Freeze on February 10 and 16, 2021.",-95.3834,29.8286,8.5,,nighttime-lights,ercot-houston-nightlights-freeze,Nightlights For 2021 Texas Deep Freeze,2021-02-10,,raster,,https://openveda.cloud/api/raster,,,ercot-houston-nightlights-freeze,https://openveda.cloud/api/stac,2021-02-16
 ercot-sustainability-2,ercot-sustainability,February 2021 Deep Freeze,"Figure 6. This interactive map displays MODIS Land Surface Temperatures for Texas on June 23, 2023 during the 2023 Heatwave.",-97.8728,30.989,4,,ercot-heatwave,ERCOT-MODIS,Texas LST Day During the 2023 Heatwave,2023-06-23,,raster,,https://openveda.cloud/api/raster,,,ERCOT-MODIS,https://openveda.cloud/api/stac,
 fire-life-cycle-1,fire-life-cycle,Intensifying Fire Severity and Increasing Burned Area,Burn severity maps from MTBS for the years 2016 and 2020. Zoom in for a closer look at these burned areas.,-116,45,4,,mtbs-burn-severity,mtbs-burn-severity,MTBS Burn Severity,2020-01-01,,raster,,https://openveda.cloud/api/raster,,,mtbs-burn-severity,https://openveda.cloud/api/stac,2016-01-01
@@ -280,7 +280,7 @@ fire-life-cycle-4,fire-life-cycle,2017 Preacher Fire in Nevada,2018 Natchez Fire
 fire-life-cycle-5,fire-life-cycle,2018 Natchez Fire in Northern California,2017 Thomas Fire in Southern California,-119.6722,34.4228,9,,mtbs-burn-severity,mtbs-burn-severity,MTBS Burn Severity,2017-01-01,,raster,,https://openveda.cloud/api/raster,,,mtbs-burn-severity,https://openveda.cloud/api/stac,
 fire-life-cycle-6,fire-life-cycle,2017 Thomas Fire in Southern California,Ecosystem response to fires is complex!,-118,42,4,,mtbs-burn-severity,mtbs-burn-severity,MTBS Burn Severity,2020-01-01,,raster,,https://openveda.cloud/api/raster,,,mtbs-burn-severity,https://openveda.cloud/api/stac,
 fire-life-cycle-7,fire-life-cycle,Modeling Post-fire Vegetation Response,Standardized ET anomalies modeled with NASA-LIS (left) compared with MTBS severity maps for 2020 fire season. Zoom in for a closer look at these burned areas.,-116,45,4,,lis-etsuppression,lis-etsuppression,Evapotranspiration (ET) Anomalies,2020-01-01,,raster,,https://openveda.cloud/api/raster,,,lis-etsuppression,https://openveda.cloud/api/stac,2020-01-01
-fire-life-cycle-8,fire-life-cycle,Modeling Post-fire Vegetation Response,Standardized transpiration anomalies modeled with NASA-LIS (left) compared with MTBS severity maps for 2020 fire season. Zoom in for a closer look at these burned areas.,-116,45,4,,lis-tvegsuppression,lis-tvegsuppression,,2020-01-01,,,,,,,,,2020-01-01
+fire-life-cycle-8,fire-life-cycle,Modeling Post-fire Vegetation Response,Standardized transpiration anomalies modeled with NASA-LIS (left) compared with MTBS severity maps for 2020 fire season. Zoom in for a closer look at these burned areas.,-116,45,4,,lis-tvegsuppression,lis-tvegsuppression,Transpiration Anomalies,2020-01-01,,raster,,https://openveda.cloud/api/raster,,,lis-tvegsuppression,https://openveda.cloud/api/stac,2020-01-01
 fire-life-cycle-9,fire-life-cycle,Downstream Effects of Fire on Debris Flow Risk,Maximum Fire Radiative Power per 12hr fire line segment (left) and Burn Area Reflectance Classification (BARC) for the Thomas Fire of 2017,-119.7,34.2,4,,thomasfire,frp-max-thomasfire,Maximum Fire Radiative Power for Thomas Fire,2017-12-01,,raster,,https://openveda.cloud/api/raster,,,frp-max-thomasfire,https://openveda.cloud/api/stac,2017-12-01
 heat_cattle-1,heat_cattle,Livestock in Harsh Winters,"Nearest neighbor interpolation of NCEI Storm Events Database confirmed blizzard reports from 1950-2021 in the United States, clipped to the Northern Plains, Midwest, and Northeast.",-100.062344,44.985346,5,,blizzard-count,blizzard-count,Blizzard Count 1950-2021,2021-12-31,,raster,,https://openveda.cloud/api/raster,,,blizzard-count,https://openveda.cloud/api/stac,
 heat_cattle-2,heat_cattle,Climate Drivers: The Slow Aggravators,SMAP Soil Moisture Estimates During the Kansas Heatwave of Summer 2022,-97.8702,38.67,6,,cattle-grasslands-pasture,smap-L3-soil-moisture-AM-v1,SMAP L3 Soil Moisture AM passes (cm3/cm3),2022-06-09,,raster,,https://openveda.cloud/api/raster,,,smap-L3-soil-moisture-AM-v1,https://openveda.cloud/api/stac,2022-06-12
@@ -340,12 +340,12 @@ landslides-helene-21,landslides-helene,"Erwin, TN","Embreeville, TN",-82.530,36.
 nldas-1,nldas,Precipitation Data Updates,,-90,39,6,,nldas3,nldas3,Precipitation,2017-08,,raster,,https://openveda.cloud/api/raster,,,nldas3,https://openveda.cloud/api/stac,2017-08
 no2-and-so2-1,no2-and-so2,China,Comparison of total column SO2 for China for 2006 and 2021,117.22,35.66,4,,so2,OMSO2PCA-COG,Sulfur Dioxide,2006-01-01,,raster,,https://openveda.cloud/api/raster,,,OMSO2PCA-COG,https://openveda.cloud/api/stac,2021-01-01
 no2-and-so2-2,no2-and-so2,India,Comparison of total column SO2 for India for 2005 and 2021,77.63,24.27,4,,so2,OMSO2PCA-COG,Sulfur Dioxide,2005-01-01,,raster,,https://openveda.cloud/api/raster,,,OMSO2PCA-COG,https://openveda.cloud/api/stac,2021-01-01
-eis-snow-projections-1,eis-snow-projections,Climate change projections,Median projected changes to end-of-century winter air temperature from a 23-member ensemble of CMIP6 models (SSP2-4.5).,-113,40,4.0,,CMIP-winter-median-ta,CMIP245-winter-median-ta,,2085-01-01,,,,,,,,,2099-01-01
+eis-snow-projections-1,eis-snow-projections,Climate change projections,Median projected changes to end-of-century winter air temperature from a 23-member ensemble of CMIP6 models (SSP2-4.5).,-113,40,4.0,,CMIP-winter-median-ta,CMIP245-winter-median-ta,"SSP2-4.5, Change to winter average air temperature",2085-01-01,,raster,,https://openveda.cloud/api/raster,,,CMIP245-winter-median-ta,https://openveda.cloud/api/stac,2099-01-01
 eis-snow-projections-2,eis-snow-projections,Climate change projections,Median projected percent-changes to end-of-century total winter precipitation from a 23-member ensemble of CMIP6 models (SSP2-4.5).,-113,40,4.0,,CMIP-winter-median-pr,CMIP245-winter-median-pr,"Percent-change to winter cumulative precipitation, SSP2-4.5",2085-01-01,,raster,,https://openveda.cloud/api/raster,,,CMIP245-winter-median-pr,https://openveda.cloud/api/stac,2099-01-01
 eis-snow-projections-3,eis-snow-projections,Climate change projections,The Washington Cascades,-119.70,48.40,7.5,,snow-projections-diff,snow-projections-diff-scenario-245,"SWE Losses, SSP2-4.5",2077-04-01,,raster,,https://openveda.cloud/api/raster,,,snow-projections-diff-245,https://openveda.cloud/api/stac,
 eis-snow-projections-4,eis-snow-projections,The Washington Cascades,Northern Rocky Mountains,-114.80,47.40,6.5,,snow-projections-diff,snow-projections-diff-scenario-245,"SWE Losses, SSP2-4.5",2077-04-01,,raster,,https://openveda.cloud/api/raster,,,snow-projections-diff-245,https://openveda.cloud/api/stac,
 eis-snow-projections-5,eis-snow-projections,Northern Rocky Mountains,Central and Southern Rocky Mountains,-108.90,40.70,5.5,,snow-projections-diff,snow-projections-diff-scenario-245,"SWE Losses, SSP2-4.5",2077-04-01,,raster,,https://openveda.cloud/api/raster,,,snow-projections-diff-245,https://openveda.cloud/api/stac,
-2024-tornadoes-1,2024-tornadoes,Overview,This interactive map displays all official NWS-surveyed tornado tracks in the United States from March - May 2024. Zoom and pan on the map to see individual tracks across the country.,-94.5,41.25,8.3,,tornadoes-2024-paths,tornadoes-2024-paths,,2024-05-31,,,,,,,,,
+2024-tornadoes-1,2024-tornadoes,Overview,This interactive map displays all official NWS-surveyed tornado tracks in the United States from March - May 2024. Zoom and pan on the map to see individual tracks across the country.,-94.5,41.25,8.3,,tornadoes-2024-paths,tornadoes-2024-paths,Spring 2024 Tornadoes (Paths),2024-05-31,,raster,,https://openveda.cloud/api/raster,,,tornadoes-2024-paths,https://openveda.cloud/api/stac,
 2024-tornadoes-2,2024-tornadoes,March 14,"Winchester, Indiana EF-3",-85.2053,40.1638,9.2,,tornadoes-2024-tracks,tornadoes-2024-paths,Spring 2024 Tornadoes (Paths),2024-05-31,,raster,,https://openveda.cloud/api/raster,,,tornadoes-2024-paths,https://openveda.cloud/api/stac,
 2024-tornadoes-3,2024-tornadoes,"Winchester, Indiana EF-3",,-85.1394,40.1787,14,,tornadoes-2024-tracks,tornadoes-2024-paths,Spring 2024 Tornadoes (Paths),2024-05-31,,raster,,https://openveda.cloud/api/raster,,,tornadoes-2024-paths,https://openveda.cloud/api/stac,
 2024-tornadoes-4,2024-tornadoes,"Winchester, Indiana EF-3",,-85.0005,40.1645,13.7,,planetscope,ps-lakeview-winchester-tornadoes-2024,"Planet TrueColor Satellite Imagery (Winchester IN, Lakeview OH Tornado Damage)",2024-03-16,,raster,,https://openveda.cloud/api/raster,,,ps-lakeview-winchester-tornadoes-2024,https://openveda.cloud/api/stac,
@@ -360,10 +360,10 @@ eis-snow-projections-5,eis-snow-projections,Northern Rocky Mountains,Central and
 2024-tornadoes-13,2024-tornadoes,"Lakeview, Ohio EF-3",,-83.76548,40.43860,11,,tornadoes-2024-tracks,tornadoes-2024-polygons,Spring 2024 Tornadoes (Polygons),2024-05-31,,raster,,https://openveda.cloud/api/raster,,,tornadoes-2024-polygons,https://openveda.cloud/api/stac,
 2024-tornadoes-14,2024-tornadoes,"Lakeview, Ohio EF-3",,-83.9388,40.49860,12.2,,nighttime-lights-SE,lakeview-nightlights-tornadoes-2024,Black Marble Night Lights (Lakeview OH Tornado Damage; Difference),2024-03-14,,raster,,https://openveda.cloud/api/raster,,,lakeview-nightlights-tornadoes-2024,https://openveda.cloud/api/stac,
 2024-tornadoes-15,2024-tornadoes,"Minden-Harlan, IA EF-3","Comparison of DOW-collected reflectivity and velocity values from the Minden-Harlan, Iowa EF-3 tornado on April 26, 2024 as it passed northwest of Harlan. Negative velocity values indicate the wind is moving towards the radar, while positive values indicate the wind is moving away from the radar.",-95.3742193,41.6605688,13.1,,tornadoes-2024-dow,tornadoes-2024-dow-refl-harlan,"DOW7 Reflectivity (Harlan, IA)",2024-04-26,,raster,,https://openveda.cloud/api/raster,,,tornadoes-2024-dow-refl-harlan,https://openveda.cloud/api/stac,2024-04-26
-2024-tornadoes-16,2024-tornadoes,May 6-8,"Planet TrueColor satellite imagery of tornado damage at Barnsdall, Oklahoma after an EF-4 struck the town on May 6, 2024.",-96.1623,36.5612,13,,ps-barnsdall-tornadoes-2024,ps-barnsdall-tornadoes-2024,,2024-05-07,,,,,,,,,
-2024-tornadoes-17,2024-tornadoes,May 7: Michigan and Ohio Significant Tornadoes,"Planet TrueColor satellite imagery of tornado damage at Portage, Michigan after an EF-2 struck the town on May 7, 2024.",-85.6228,42.2018,12.7,,ps-portage-tornadoes-2024,ps-portage-tornadoes-2024,,2024-05-13,,,,,,,,,
+2024-tornadoes-16,2024-tornadoes,May 6-8,"Planet TrueColor satellite imagery of tornado damage at Barnsdall, Oklahoma after an EF-4 struck the town on May 6, 2024.",-96.1623,36.5612,13,,ps-barnsdall-tornadoes-2024,ps-barnsdall-tornadoes-2024,Planet TrueColor Satellite Imagery (Barnsdall OK Tornado Damage),2024-05-07,,raster,,https://openveda.cloud/api/raster,,,ps-barnsdall-tornadoes-2024,https://openveda.cloud/api/stac,
+2024-tornadoes-17,2024-tornadoes,May 7: Michigan and Ohio Significant Tornadoes,"Planet TrueColor satellite imagery of tornado damage at Portage, Michigan after an EF-2 struck the town on May 7, 2024.",-85.6228,42.2018,12.7,,ps-portage-tornadoes-2024,ps-portage-tornadoes-2024,Planet TrueColor Satellite Imagery (Portage MI Tornado Damage),2024-05-13,,raster,,https://openveda.cloud/api/raster,,,ps-portage-tornadoes-2024,https://openveda.cloud/api/stac,
 2024-tornadoes-18,2024-tornadoes,May 7: Michigan and Ohio Significant Tornadoes,"Comparison of artificial light emissions in Greenville, Ohio before and after a tornado strike on May 7, 2024.",-84.621,40.107,11,,nighttime-lights-SE,greenville-nightlights-tornadoes-2024,Black Marble Night Lights (Greenville OH Tornado Damage),2024-05-07,,raster,,https://openveda.cloud/api/raster,,,greenville-nightlights-tornadoes-2024,https://openveda.cloud/api/stac,2024-05-08
-2024-tornadoes-19,2024-tornadoes,May 21,"Planet satellite imagery Greenfield, Iowa before and after a deadly EF-4 struck the town.",-94.4604,41.3050,13,,ps-greenfield-pre-tornadoes-2024,ps-greenfield-pre-tornadoes-2024,,2024-05-20,,,,,,,,,2024-05-22
+2024-tornadoes-19,2024-tornadoes,May 21,"Planet satellite imagery Greenfield, Iowa before and after a deadly EF-4 struck the town.",-94.4604,41.3050,13,,ps-greenfield-pre-tornadoes-2024,ps-greenfield-pre-tornadoes-2024,Planet TrueColor Satellite Imagery (Greenfield IA Tornado Damage - Pre),2024-05-20,,raster,,https://openveda.cloud/api/raster,,,ps-greenfield-pre-tornadoes-2024,https://openveda.cloud/api/stac,2024-05-22
 2024-tornadoes-20,2024-tornadoes,"Greenfield, IA EF-4",Difference in satellite imagery before vs. after a tornado strike over Greenfield via Planet compared to derived maximum velocities as measured by a nearby DOW vehicle.,-94.4604,41.3050,13.3,,planetscope,ps-tornadoes-2024-difference,Planet TrueColor Satellite Imagery Difference (Greenfield IA Tornado Damage),2024-05-21,,raster,,https://openveda.cloud/api/raster,,,ps-tornadoes-2024-difference,https://openveda.cloud/api/stac,2024-05-21
 2024-tornadoes-21,2024-tornadoes,"Greenfield, IA EF-4","Comparison of DOW-collected ground-based velocities and correlation coefficient values from the Greenfield, Iowa EF-4 tornado on May 21, 2024. Negative velocity values indicate the wind is moving towards the radar, while positive values indicate the wind is moving away from the radar. Lower values of correlation coefficient indicate the the radar beam is being returned by non-meteorological targets (not precipitiation), which in this case is debris being thrown into the air by the violent tornado.",-94.4604,41.3050,13.3,,tornadoes-2024-dow,tornadoes-2024-dow-vg-greenfield,"DOW7 Velocity (Ground; Greenfield, IA)",2024-05-21,,raster,,https://openveda.cloud/api/raster,,,tornadoes-2024-dow-vg-greenfield,https://openveda.cloud/api/stac,2024-05-21
 tws-trends-1,tws-trends,Introduction,Freshwater is depleting,77.63,24.27,2,,lis-global-da-trends,lis-global-da-tws-trend,LIS DA TWS Trend,2003-01-01,,raster,,https://openveda.cloud/api/raster,,,lis-global-da-tws-trend,https://openveda.cloud/api/stac,
@@ -385,7 +385,7 @@ tx-flood-11,tx-flood,Inundation at Ingram,Numerous Water Rescues at Kerrville,-9
 tx-flood-12,tx-flood,Numerous Water Rescues at Kerrville,Torrents Enter Kendall County,-99.0977522,29.9675698,14.5,,tx-flood-maxar,tx-flood-maxar-post,MAXAR Commercial Satellite Imagery (2025 Texas Flood - Post) - © 2025 MAXAR,2025-07-08,,raster,,https://openveda.cloud/api/raster,,,tx-flood-maxar,https://openveda.cloud/api/stac,
 tx-flood-13,tx-flood,Torrents Enter Kendall County,Reflections and the Road Ahead,-99.59549093181992,29.989120337371013,9.75,,HLS_2.0,HLSS30_2.0_true_color,HLS Sentinel-2 True Color Composite,2025-06-29,,cmr,,https://staging.openveda.cloud/api/titiler-cmr/WebMercatorQuad/tilejson.json,,,HLSS30_2.0,https://cmr.earthdata.nasa.gov/stac/LPCLOUD,
 urban-effects-1,urban-effects,Introduction,Map 1: Slider showing the change in land use over the MMR 2001 to 2021 (NLCD),-80.2071,26.187,7,,nlcd-annual-conus,nlcd-annual-conus,NLCD Land Use - Land Cover Classification,2001-01-01,,wms,,https://dev.ghg.center/api/raster,,,nlcd-annual-conus-v2,https://dev.ghg.center/api/stac,2021-01-01
-urban-effects-2,urban-effects,Data Used,"Map 3: Cumulus clouds over the MMR on August 20, 2025 (Landsat 8/9)",-80.2071,26.187,7,,HLSL30_2.0_true_color,HLSL30_2.0_true_color,,2025-08-20,,,,,,,,,
+urban-effects-2,urban-effects,Data Used,"Map 3: Cumulus clouds over the MMR on August 20, 2025 (Landsat 8/9)",-80.2071,26.187,7,,HLSL30_2.0_true_color,HLSL30_2.0_true_color,HLS Landsat 8/9 True Color Composite,2025-08-20,,cmr,,https://staging.openveda.cloud/api/titiler-cmr/WebMercatorQuad/tilejson.json,,,HLSL30_2.0,https://cmr.earthdata.nasa.gov/stac/LPCLOUD,
 urban-effects-3,urban-effects,Data Used,Map 3: New Urbanization over the MMR from 2001 through 2024 (NLCD),-80.2071,26.187,7,,nlcd-annual-conus,nlcd-new-urbanization,Urbanization,2001-01-01,,raster,,https://openveda.cloud/api/raster,,,nlcd-new-urbanization,https://openveda.cloud/api/stac,
 urban-heating-1,urban-heating,Implications for Heat Stress,"Figure 1. NLCD land cover classifications for 2001 and 2019 show urban growth in the Houston metro area. For a full list of land cover classes, see the class legend and descriptions here.",-95.35,29.8,8.75,,nlcd-annual-conus,nlcd-annual-conus,NLCD Land Use - Land Cover Classification,2001-01-01,,wms,,https://dev.ghg.center/api/raster,,,nlcd-annual-conus-v2,https://dev.ghg.center/api/stac,2019-01-01
 urban-heating-2,urban-heating,Utilizing Land Cover Maps,Comparison of decadally-averaged daytime land surface temperature (LST) between 2000-2009 and 2010-2019 showing urban heating in the Houston metropolitan area.,-95.35,29.8,8.75,,urban-heating,houston-lst-day,Houston LST Day,2000-01-01,,raster,,https://openveda.cloud/api/raster,,,houston-lst-day,https://openveda.cloud/api/stac,2010-01-01
@@ -397,3 +397,265 @@ wq-models-2,wq-models,A New NASA Model Brings Open Science to Target Water Quali
 wq-models-3,wq-models,A New NASA Model Brings Open Science to Target Water Quality Problems,,-87.693,38.727,14,,conus-reach,conus-reach,Stream network across the Contiguous United States,2020-01-01,,raster,,https://openveda.cloud/api/raster,,,conus-reach,https://openveda.cloud/api/stac,
 wq-models-4,wq-models,A New NASA Model Brings Open Science to Target Water Quality Problems,,-87.608,40.107,14,,conus-reach,conus-reach,Stream network across the Contiguous United States,2020-01-01,,raster,,https://openveda.cloud/api/raster,,,conus-reach,https://openveda.cloud/api/stac,
 wq-models-5,wq-models,A New NASA Model Brings Open Science to Target Water Quality Problems,,-91.4385,38.7098,14,,conus-reach,conus-reach,Stream network across the Contiguous United States,2020-01-01,,raster,,https://openveda.cloud/api/raster,,,conus-reach,https://openveda.cloud/api/stac,
+wv-atmospheric_rivers-1,wv-atmospheric_rivers,,,-123.5781,34.4765,,,,VIIRS_SNPP_CorrectedReflectance_TrueColor,Corrected Reflectance (True Color) — Suomi NPP / VIIRS,2023-02-24-T10:00:00Z,,WMTS,https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/VIIRS_SNPP_CorrectedReflectance_TrueColor/default/{Time}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.jpeg,,,,"VNP02IMG_NRT_2
+VNP03IMG_NRT_2
+VNP02MOD_NRT_2
+VNP03MOD_NRT_2","https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS",
+wv-atmospheric_rivers-2-1,wv-atmospheric_rivers,,,-123.5781,34.4765,,,,IMERG_Precipitation_Rate,Precipitation Rate — IMERG,2023-02-24-T10:00:00Z,,WMTS,https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/IMERG_Precipitation_Rate/default/{Time}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.png,,,,"GPM_3IMERGHH_07
+GPM_3IMERGHHE_07","https://cmr.earthdata.nasa.gov/stac/GES_DISC
+https://cmr.earthdata.nasa.gov/stac/GES_DISC",
+wv-atmospheric_rivers-2-2,wv-atmospheric_rivers,,,-123.5781,34.4765,,,,VIIRS_SNPP_CorrectedReflectance_TrueColor,Corrected Reflectance (True Color) — Suomi NPP / VIIRS,2023-02-24-T10:00:00Z,,WMTS,https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/VIIRS_SNPP_CorrectedReflectance_TrueColor/default/{Time}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.jpeg,,,,"VNP02IMG_NRT_2
+VNP03IMG_NRT_2
+VNP02MOD_NRT_2
+VNP03MOD_NRT_2","https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS",
+wv-atmospheric_rivers-3,wv-atmospheric_rivers,,,-124.4941,35.4572,,,,GOES-West_ABI_GeoColor,"GeoColor (True Color (Day), Multispectral IR (Night)) — GOES-West/ABI",2023-02-24-T19:00:00Z,,WMTS,https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/GOES-West_ABI_GeoColor/default/{Time}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.png,,,,,,
+wv-atmospheric_rivers-4,wv-atmospheric_rivers,,,-119.7497,38.1082,,,,MODIS_Terra_CorrectedReflectance_TrueColor,Corrected Reflectance (True Color) — Terra / MODIS,2023-02-15-T05:35:22Z,,WMTS,https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/{Time}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.jpeg,,,,"MOD021KM_6.1NRT
+MOD02HKM_6.1NRT
+MOD02QKM_6.1NRT
+MOD03_6.1NRT
+MOD02QKM_6.1
+MOD02HKM_6.1
+MOD021KM_6.1","https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LAADS
+https://cmr.earthdata.nasa.gov/stac/LAADS
+https://cmr.earthdata.nasa.gov/stac/LAADS",2023-03-02-T05:35:22Z
+wv-atmospheric_rivers-5-1,wv-atmospheric_rivers,,,-119.7497,38.1082,,,,MODIS_Terra_CorrectedReflectance_Bands721,Corrected Reflectance (Bands 7-2-1) — Terra / MODIS,2023-02-15-T05:35:22Z,,WMTS,https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/MODIS_Terra_CorrectedReflectance_Bands721/default/{Time}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.jpeg,,,,"MOD021KM_6.1NRT
+MOD02HKM_6.1NRT
+MOD02QKM_6.1NRT
+MOD03_6.1NRT
+MOD02QKM_6.1
+MOD02HKM_6.1
+MOD021KM_6.1","https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LAADS
+https://cmr.earthdata.nasa.gov/stac/LAADS
+https://cmr.earthdata.nasa.gov/stac/LAADS",2023-03-02-T05:35:22Z
+wv-atmospheric_rivers-5-2,wv-atmospheric_rivers,,,-119.7497,38.1082,,,,MODIS_Terra_CorrectedReflectance_TrueColor,Corrected Reflectance (True Color) — Terra / MODIS,2023-02-15-T05:35:22Z,,WMTS,https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/{Time}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.jpeg,,,,"MOD021KM_6.1NRT
+MOD02HKM_6.1NRT
+MOD02QKM_6.1NRT
+MOD03_6.1NRT
+MOD02QKM_6.1
+MOD02HKM_6.1
+MOD021KM_6.1","https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LAADS
+https://cmr.earthdata.nasa.gov/stac/LAADS
+https://cmr.earthdata.nasa.gov/stac/LAADS",2023-03-02-T05:35:22Z
+wv-atmospheric_rivers-6,wv-atmospheric_rivers,,,-119.7497,38.1082,,,,SMAP_L4_Snow_Mass,"Snow Mass 9 km (L4, 12z-3z Average) — SMAP / Model Value-Added",2023-02-15-T05:35:22Z,,WMTS,https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/SMAP_L4_Snow_Mass/default/{Time}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.png,,,,SPL4SMGP_008,https://cmr.earthdata.nasa.gov/stac/NSIDC_CPRD,2023-03-02-T05:35:22Z
+wv-atmospheric_rivers-7,wv-atmospheric_rivers,,,-121.3216,39.6279,,,,SMAP_L4_Analyzed_Root_Zone_Soil_Moisture,"Root Zone Soil Moisture 9 km (L4, 12z Instantaneous) — SMAP / Model Value-Added",2022-11-19-T23:35:22Z,,WMTS,https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/SMAP_L4_Analyzed_Root_Zone_Soil_Moisture/default/{Time}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.png,,,,SPL4SMAU_008,https://cmr.earthdata.nasa.gov/stac/NSIDC_CPRD,2023-04-06-T21:35:22Z
+wv-atmospheric_rivers-8-1,wv-atmospheric_rivers,,,-119.6984,35.9666,,,,HLS_L30_Nadir_BRDF_Adjusted_Reflectance,Reflectance (Nadir BRDF-Adjusted) — HLS Landsat 8 & 9 / OLI,2023-03-13-T05:35:22Z,,WMTS,https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/HLS_L30_Nadir_BRDF_Adjusted_Reflectance/default/{Time}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.png,,,,HLSL30_2.0,https://cmr.earthdata.nasa.gov/stac/LPCLOUD,2023-04-30-T09:35:22Z
+wv-atmospheric_rivers-8-2,wv-atmospheric_rivers,,,-119.6984,35.9666,,,,OPERA_L3_Dynamic_Surface_Water_Extent-HLS,OPERA Dynamic Surface Water Extent (L3) — DSWx-HLS,2023-03-13-T05:35:22Z,,WMTS,https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/OPERA_L3_Dynamic_Surface_Water_Extent-HLS/default/{Time}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.png,,,,OPERA_L3_DSWX-HLS_V1_1.0,https://cmr.earthdata.nasa.gov/stac/POCLOUD,2023-04-30-T09:35:22Z
+wv-atmospheric_rivers-9-1,wv-atmospheric_rivers,,,-121.1294,38.7195,,,,HLS_S30_Nadir_BRDF_Adjusted_Reflectance,Reflectance (Nadir BRDF-Adjusted) — HLS Sentinel-2 / MSI,2022-11-20-T05:35:22Z,,WMTS,https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/HLS_S30_Nadir_BRDF_Adjusted_Reflectance/default/{Time}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.png,,,,HLSS30_2.0,https://cmr.earthdata.nasa.gov/stac/LPCLOUD,2023-04-09-T09:35:22Z
+wv-atmospheric_rivers-9-2,wv-atmospheric_rivers,,,-121.1294,38.7195,,,,HLS_L30_Nadir_BRDF_Adjusted_Reflectance,Reflectance (Nadir BRDF-Adjusted) — HLS Landsat 8 & 9 / OLI,2022-11-20-T05:35:22Z,,WMTS,https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/HLS_L30_Nadir_BRDF_Adjusted_Reflectance/default/{Time}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.png,,,,HLSL30_2.0,https://cmr.earthdata.nasa.gov/stac/LPCLOUD,2023-04-09-T09:35:22Z
+wv-atmospheric_rivers-10-1,wv-atmospheric_rivers,,,-121.4575,39.5980,,,,HLS_S30_Nadir_BRDF_Adjusted_Reflectance,Reflectance (Nadir BRDF-Adjusted) — HLS Sentinel-2 / MSI,2022-04-25-T20:12:08Z,,WMTS,https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/HLS_S30_Nadir_BRDF_Adjusted_Reflectance/default/{Time}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.png,,,,HLSS30_2.0,https://cmr.earthdata.nasa.gov/stac/LPCLOUD,2023-04-20-T09:35:22Z
+wv-atmospheric_rivers-10-2,wv-atmospheric_rivers,,,-121.4575,39.5980,,,,HLS_L30_Nadir_BRDF_Adjusted_Reflectance,Reflectance (Nadir BRDF-Adjusted) — HLS Landsat 8 & 9 / OLI,2022-04-25-T20:12:08Z,,WMTS,https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/HLS_L30_Nadir_BRDF_Adjusted_Reflectance/default/{Time}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.png,,,,HLSL30_2.0,https://cmr.earthdata.nasa.gov/stac/LPCLOUD,2023-04-20-T09:35:22Z
+wv-atmospheric_rivers-11-1,wv-atmospheric_rivers,,,-119.7515,35.0752,,,,HLS_S30_Nadir_BRDF_Adjusted_Reflectance,Reflectance (Nadir BRDF-Adjusted) — HLS Sentinel-2 / MSI,2020-04-16-T14:00:00Z,,WMTS,https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/HLS_S30_Nadir_BRDF_Adjusted_Reflectance/default/{Time}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.png,,,,HLSS30_2.0,https://cmr.earthdata.nasa.gov/stac/LPCLOUD,2023-04-11-T12:00:00Z
+wv-atmospheric_rivers-11-2,wv-atmospheric_rivers,,,-119.7515,35.0752,,,,HLS_L30_Nadir_BRDF_Adjusted_Reflectance,Reflectance (Nadir BRDF-Adjusted) — HLS Landsat 8 & 9 / OLI,2020-04-16-T14:00:00Z,,WMTS,https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/HLS_L30_Nadir_BRDF_Adjusted_Reflectance/default/{Time}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.png,,,,HLSL30_2.0,https://cmr.earthdata.nasa.gov/stac/LPCLOUD,2023-04-11-T12:00:00Z
+wv-atmospheric_rivers-12-1,wv-atmospheric_rivers,,,-118.3567,34.7207,,,,HLS_S30_Nadir_BRDF_Adjusted_Reflectance,Reflectance (Nadir BRDF-Adjusted) — HLS Sentinel-2 / MSI,2020-04-18-T02:00:00Z,,WMTS,https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/HLS_S30_Nadir_BRDF_Adjusted_Reflectance/default/{Time}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.png,,,,HLSS30_2.0,https://cmr.earthdata.nasa.gov/stac/LPCLOUD,2023-04-07-T16:00:00Z
+wv-atmospheric_rivers-12-2,wv-atmospheric_rivers,,,-118.3567,34.7207,,,,HLS_L30_Nadir_BRDF_Adjusted_Reflectance,Reflectance (Nadir BRDF-Adjusted) — HLS Landsat 8 & 9 / OLI,2020-04-18-T02:00:00Z,,WMTS,https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/HLS_L30_Nadir_BRDF_Adjusted_Reflectance/default/{Time}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.png,,,,HLSL30_2.0,https://cmr.earthdata.nasa.gov/stac/LPCLOUD,2023-04-07-T16:00:00Z
+wv-black_marble_night_lights-1,wv-black_marble_night_lights,,,-15.1501,9.6401,,,,VIIRS_SNPP_DayNightBand_At_Sensor_Radiance,Black Marble Nighttime At Sensor Radiance (Day/Night Band) — Suomi NPP / VIIRS,2022-02-06-T00:00:00Z,,WMTS,https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/VIIRS_SNPP_DayNightBand_At_Sensor_Radiance/default/{Time}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.png,,,,"VNP46A1_NRT_1
+VNP46A1G_NRT_1
+VNP46A1_NRT_2
+VNP46A1G_NRT_2","https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS",
+wv-black_marble_night_lights-2,wv-black_marble_night_lights,,,-15.1501,9.6401,,,,VIIRS_SNPP_DayNightBand_At_Sensor_Radiance,Black Marble Nighttime At Sensor Radiance (Day/Night Band) — Suomi NPP / VIIRS,2022-01-17-T00:00:00Z,,WMTS,https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/VIIRS_SNPP_DayNightBand_At_Sensor_Radiance/default/{Time}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.png,,,,"VNP46A1_NRT_1
+VNP46A1G_NRT_1
+VNP46A1_NRT_2
+VNP46A1G_NRT_2","https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS",
+wv-black_marble_night_lights-3,wv-black_marble_night_lights,,,99.9113,11.6427,,,,VIIRS_SNPP_DayNightBand_At_Sensor_Radiance,Black Marble Nighttime At Sensor Radiance (Day/Night Band) — Suomi NPP / VIIRS,2022-01-30-T20:11:27Z,,WMTS,https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/VIIRS_SNPP_DayNightBand_At_Sensor_Radiance/default/{Time}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.png,,,,"VNP46A1_NRT_1
+VNP46A1G_NRT_1
+VNP46A1_NRT_2
+VNP46A1G_NRT_2","https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS",
+wv-black_marble_night_lights-4,wv-black_marble_night_lights,,,-95.3929,29.5743,,,,VIIRS_SNPP_DayNightBand_At_Sensor_Radiance,Black Marble Nighttime At Sensor Radiance (Day/Night Band) — Suomi NPP / VIIRS,2021-02-07-T17:19:37Z,,WMTS,https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/VIIRS_SNPP_DayNightBand_At_Sensor_Radiance/default/{Time}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.png,,,,"VNP46A1_NRT_1
+VNP46A1G_NRT_1
+VNP46A1_NRT_2
+VNP46A1G_NRT_2","https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS",2021-02-16-T14:18:55Z
+wv-black_marble_night_lights-5,wv-black_marble_night_lights,,,138.4198,32.6106,,,,VIIRS_SNPP_DayNightBand_AtSensor_M15,Black Marble Nighttime Blue/Yellow Composite (Day/Night Band) — Suomi NPP / VIIRS,2021-09-30-T00:00:00Z,,WMTS,https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/VIIRS_SNPP_DayNightBand_AtSensor_M15/default/{Time}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.jpeg,,,,"VNP46A1G_NRT_1
+VNP46A1_NRT_1
+VNP46A1G_NRT_2
+VNP46A1_NRT_2","https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS",
+wv-black_marble_night_lights-6,wv-black_marble_night_lights,,,-93.0978,60.2684,,,,VIIRS_SNPP_DayNightBand_AtSensor_M15,Black Marble Nighttime Blue/Yellow Composite (Day/Night Band) — Suomi NPP / VIIRS,2022-02-04-T00:08:14Z,,WMTS,https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/VIIRS_SNPP_DayNightBand_AtSensor_M15/default/{Time}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.jpeg,,,,"VNP46A1G_NRT_1
+VNP46A1_NRT_1
+VNP46A1G_NRT_2
+VNP46A1_NRT_2","https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS",
+wv-black_marble_night_lights-7-1,wv-black_marble_night_lights,,,-102.1325,47.6412,,,,VIIRS_SNPP_Thermal_Anomalies_375m_Night,"Fires and Thermal Anomalies (Night, 375m) — Suomi NPP / VIIRS",2022-01-12-T00:37:21Z,,WMTS,https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/VIIRS_SNPP_Thermal_Anomalies_375m_Night/default/{Time}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.mvt,,,,"VNP14IMG_NRT_2
+VNP14IMGTDL_NRT_2","https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS",
+wv-black_marble_night_lights-7-2,wv-black_marble_night_lights,,,-102.1325,47.6412,,,,VIIRS_SNPP_DayNightBand_AtSensor_M15,Black Marble Nighttime Blue/Yellow Composite (Day/Night Band) — Suomi NPP / VIIRS,2022-01-12-T00:37:21Z,,WMTS,https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/VIIRS_SNPP_DayNightBand_AtSensor_M15/default/{Time}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.jpeg,,,,"VNP46A1G_NRT_1
+VNP46A1_NRT_1
+VNP46A1G_NRT_2
+VNP46A1_NRT_2","https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS",
+wv-black_marble_night_lights-8-1,wv-black_marble_night_lights,,,-118.9154,35.7896,,,,VIIRS_SNPP_Thermal_Anomalies_375m_Night,"Fires and Thermal Anomalies (Night, 375m) — Suomi NPP / VIIRS",2021-09-23-T00:00:00Z,,WMTS,https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/VIIRS_SNPP_Thermal_Anomalies_375m_Night/default/{Time}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.mvt,,,,"VNP14IMG_NRT_2
+VNP14IMGTDL_NRT_2","https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS",
+wv-black_marble_night_lights-8-2,wv-black_marble_night_lights,,,-118.9154,35.7896,,,,VIIRS_SNPP_DayNightBand_AtSensor_M15,Black Marble Nighttime Blue/Yellow Composite (Day/Night Band) — Suomi NPP / VIIRS,2021-09-23-T00:00:00Z,,WMTS,https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/VIIRS_SNPP_DayNightBand_AtSensor_M15/default/{Time}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.jpeg,,,,"VNP46A1G_NRT_1
+VNP46A1_NRT_1
+VNP46A1G_NRT_2
+VNP46A1_NRT_2","https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS",
+wv-black_marble_night_lights-8-3,wv-black_marble_night_lights,,,-118.9154,35.7896,,,,VIIRS_SNPP_CorrectedReflectance_TrueColor,Corrected Reflectance (True Color) — Suomi NPP / VIIRS,2021-09-23-T00:00:00Z,,WMTS,https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/VIIRS_SNPP_CorrectedReflectance_TrueColor/default/{Time}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.jpeg,,,,"VNP02IMG_NRT_2
+VNP03IMG_NRT_2
+VNP02MOD_NRT_2
+VNP03MOD_NRT_2","https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS",
+wv-dust_storms_overview_2019-1,wv-dust_storms_overview_2019,,,-11.1160,-4.3612,,,,MERRA2_Dust_Surface_Mass_Concentration_Monthly,Dust Surface Mass Concentration (Monthly) — MERRA-2,2019-02-01-T00:00:00Z,,WMTS,https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/MERRA2_Dust_Surface_Mass_Concentration_Monthly/default/{Time}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.png,,,,M2TMNXAER_5.12.4,https://cmr.earthdata.nasa.gov/stac/GES_DISC,
+wv-dust_storms_overview_2019-2,wv-dust_storms_overview_2019,,,-26.8385,16.6737,,,,VIIRS_SNPP_CorrectedReflectance_TrueColor,Corrected Reflectance (True Color) — Suomi NPP / VIIRS,2019-08-30-T00:00:00Z,,WMTS,https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/VIIRS_SNPP_CorrectedReflectance_TrueColor/default/{Time}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.jpeg,,,,"VNP02IMG_NRT_2
+VNP03IMG_NRT_2
+VNP02MOD_NRT_2
+VNP03MOD_NRT_2","https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS",
+wv-dust_storms_overview_2019-3,wv-dust_storms_overview_2019,,,42.6654,15.9546,,,,VIIRS_SNPP_CorrectedReflectance_TrueColor,Corrected Reflectance (True Color) — Suomi NPP / VIIRS,2019-04-22-T00:00:00Z,,WMTS,https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/VIIRS_SNPP_CorrectedReflectance_TrueColor/default/{Time}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.jpeg,,,,"VNP02IMG_NRT_2
+VNP03IMG_NRT_2
+VNP02MOD_NRT_2
+VNP03MOD_NRT_2","https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS",
+wv-dust_storms_overview_2019-4-1,wv-dust_storms_overview_2019,,,83.6777,36.0818,,,,OMPS_Aerosol_Index,Aerosol Index — Suomi NPP / OMPS,2019-05-19-T00:00:00Z,,WMTS,https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/OMPS_Aerosol_Index/default/{Time}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.png,,,,"NMMIEAI-L2-NRT_2
+OMPS_NPP_NMMIEAI_L2_2","https://cmr.earthdata.nasa.gov/stac/OMINRT
+https://cmr.earthdata.nasa.gov/stac/GES_DISC",
+wv-dust_storms_overview_2019-4-2,wv-dust_storms_overview_2019,,,83.6777,36.0818,,,,VIIRS_SNPP_CorrectedReflectance_TrueColor,Corrected Reflectance (True Color) — Suomi NPP / VIIRS,2019-05-19-T00:00:00Z,,WMTS,https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/VIIRS_SNPP_CorrectedReflectance_TrueColor/default/{Time}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.jpeg,,,,"VNP02IMG_NRT_2
+VNP03IMG_NRT_2
+VNP02MOD_NRT_2
+VNP03MOD_NRT_2","https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS",
+wv-dust_storms_overview_2019-5,wv-dust_storms_overview_2019,,,-146.2622,58.4186,,,,MODIS_Aqua_CorrectedReflectance_TrueColor,Corrected Reflectance (True Color) — Aqua / MODIS,2017-11-15-T00:00:00Z,,WMTS,https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/MODIS_Aqua_CorrectedReflectance_TrueColor/default/{Time}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.jpeg,,,,"MYD021KM_6.1NRT
+MYD02HKM_6.1NRT
+MYD02QKM_6.1NRT
+MYD02QKM_6.1
+MYD02HKM_6.1
+MYD021KM_6.1","https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LAADS
+https://cmr.earthdata.nasa.gov/stac/LAADS
+https://cmr.earthdata.nasa.gov/stac/LAADS",
+wv-surface_water_extent-1,wv-surface_water_extent,,,-16.3630,0.7024,,,,OPERA_L3_Dynamic_Surface_Water_Extent-HLS,OPERA Dynamic Surface Water Extent (L3) — DSWx-HLS,2023-09-16-T00:00:00Z,,WMTS,https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/OPERA_L3_Dynamic_Surface_Water_Extent-HLS/default/{Time}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.png,,,,OPERA_L3_DSWX-HLS_V1_1.0,https://cmr.earthdata.nasa.gov/stac/POCLOUD,
+wv-surface_water_extent-2,wv-surface_water_extent,,,-70.9149,-33.8555,,,,HLS_L30_Nadir_BRDF_Adjusted_Reflectance,Reflectance (Nadir BRDF-Adjusted) — HLS Landsat 8 & 9 / OLI,2023-05-18-T02:00:00Z,,WMTS,https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/HLS_L30_Nadir_BRDF_Adjusted_Reflectance/default/{Time}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.png,,,,HLSL30_2.0,https://cmr.earthdata.nasa.gov/stac/LPCLOUD,
+wv-surface_water_extent-3,wv-surface_water_extent,,,-70.9149,-33.8555,,,,HLS_L30_Nadir_BRDF_Adjusted_Reflectance,Reflectance (Nadir BRDF-Adjusted) — HLS Landsat 8 & 9 / OLI,2023-05-18-T02:00:00Z,,WMTS,https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/HLS_L30_Nadir_BRDF_Adjusted_Reflectance/default/{Time}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.png,,,,HLSL30_2.0,https://cmr.earthdata.nasa.gov/stac/LPCLOUD,2023-09-15-T00:00:00Z
+wv-surface_water_extent-4-1,wv-surface_water_extent,,,-70.9149,-33.8555,,,,OPERA_L3_Dynamic_Surface_Water_Extent-HLS,OPERA Dynamic Surface Water Extent (L3) — DSWx-HLS,2023-09-15-T00:00:00Z,,WMTS,https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/OPERA_L3_Dynamic_Surface_Water_Extent-HLS/default/{Time}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.png,,,,OPERA_L3_DSWX-HLS_V1_1.0,https://cmr.earthdata.nasa.gov/stac/POCLOUD,2023-12-20-T00:00:00Z
+wv-surface_water_extent-4-2,wv-surface_water_extent,,,-70.9149,-33.8555,,,,HLS_L30_Nadir_BRDF_Adjusted_Reflectance,Reflectance (Nadir BRDF-Adjusted) — HLS Landsat 8 & 9 / OLI,2023-09-15-T00:00:00Z,,WMTS,https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/HLS_L30_Nadir_BRDF_Adjusted_Reflectance/default/{Time}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.png,,,,HLSL30_2.0,https://cmr.earthdata.nasa.gov/stac/LPCLOUD,2023-12-20-T00:00:00Z
+wv-surface_water_extent-5,wv-surface_water_extent,,,68.1374,27.7155,,,,HLS_Shortwave_Infrared_Landsat,"Reflectance (Shortwave Infrared, Bands 7-5-4) *BETA* — HLS Landsat 8 & 9 / OLI",2023-05-03-T00:00:00Z,,titiler,https://openveda.cloud/api/titiler-cmr/,,,,HLSL30_2.0,https://cmr.earthdata.nasa.gov/stac/LPCLOUD,2023-08-07-T00:00:00Z
+wv-surface_water_extent-6-1,wv-surface_water_extent,,,68.1374,27.7155,,,,OPERA_L3_Dynamic_Surface_Water_Extent-HLS,OPERA Dynamic Surface Water Extent (L3) — DSWx-HLS,2023-05-03-T00:00:00Z,,WMTS,https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/OPERA_L3_Dynamic_Surface_Water_Extent-HLS/default/{Time}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.png,,,,OPERA_L3_DSWX-HLS_V1_1.0,https://cmr.earthdata.nasa.gov/stac/POCLOUD,2023-08-07-T00:00:00Z
+wv-surface_water_extent-6-2,wv-surface_water_extent,,,68.1374,27.7155,,,,HLS_L30_Nadir_BRDF_Adjusted_Reflectance,Reflectance (Nadir BRDF-Adjusted) — HLS Landsat 8 & 9 / OLI,2023-05-03-T00:00:00Z,,WMTS,https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/HLS_L30_Nadir_BRDF_Adjusted_Reflectance/default/{Time}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.png,,,,HLSL30_2.0,https://cmr.earthdata.nasa.gov/stac/LPCLOUD,2023-08-07-T00:00:00Z
+wv-surface_water_extent-6-3,wv-surface_water_extent,,,68.1374,27.7155,,,,and_Water_Map,,2023-05-03-T00:00:00Z,,,,,,,,,2023-08-07-T00:00:00Z
+wv-surface_water_extent-7-1,wv-surface_water_extent,,,34.6339,47.3131,,,,OPERA_L3_Dynamic_Surface_Water_Extent-HLS,OPERA Dynamic Surface Water Extent (L3) — DSWx-HLS,2023-06-05-T00:00:00ZZ,,WMTS,https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/OPERA_L3_Dynamic_Surface_Water_Extent-HLS/default/{Time}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.png,,,,OPERA_L3_DSWX-HLS_V1_1.0,https://cmr.earthdata.nasa.gov/stac/POCLOUD,2023-07-05-T00:00:00Z
+wv-surface_water_extent-7-2,wv-surface_water_extent,,,34.6339,47.3131,,,,HLS_S30_Nadir_BRDF_Adjusted_Reflectance,Reflectance (Nadir BRDF-Adjusted) — HLS Sentinel-2 / MSI,2023-06-05-T00:00:00ZZ,,WMTS,https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/HLS_S30_Nadir_BRDF_Adjusted_Reflectance/default/{Time}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.png,,,,HLSS30_2.0,https://cmr.earthdata.nasa.gov/stac/LPCLOUD,2023-07-05-T00:00:00Z
+wv-surface_water_extent-8-1,wv-surface_water_extent,,,33.3602,46.7674,,,,OPERA_L3_Dynamic_Surface_Water_Extent-HLS,OPERA Dynamic Surface Water Extent (L3) — DSWx-HLS,2023-06-05-T00:00:00Z,,WMTS,https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/OPERA_L3_Dynamic_Surface_Water_Extent-HLS/default/{Time}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.png,,,,OPERA_L3_DSWX-HLS_V1_1.0,https://cmr.earthdata.nasa.gov/stac/POCLOUD,2023-08-04-T00:00:00Z
+wv-surface_water_extent-8-2,wv-surface_water_extent,,,33.3602,46.7674,,,,HLS_S30_Nadir_BRDF_Adjusted_Reflectance,Reflectance (Nadir BRDF-Adjusted) — HLS Sentinel-2 / MSI,2023-06-05-T00:00:00Z,,WMTS,https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/HLS_S30_Nadir_BRDF_Adjusted_Reflectance/default/{Time}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.png,,,,HLSS30_2.0,https://cmr.earthdata.nasa.gov/stac/LPCLOUD,2023-08-04-T00:00:00Z
+wv-surface_water_extent-9-1,wv-surface_water_extent,,,-119.6973,35.9640,,,,HLS_L30_Nadir_BRDF_Adjusted_Reflectance,Reflectance (Nadir BRDF-Adjusted) — HLS Landsat 8 & 9 / OLI,2023-04-30-T00:00:00Z,,WMTS,https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/HLS_L30_Nadir_BRDF_Adjusted_Reflectance/default/{Time}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.png,,,,HLSL30_2.0,https://cmr.earthdata.nasa.gov/stac/LPCLOUD,2023-04-30-T00:00:00Z
+wv-surface_water_extent-9-2,wv-surface_water_extent,,,-119.6973,35.9640,,,,OPERA_L3_Dynamic_Surface_Water_Extent-HLS,OPERA Dynamic Surface Water Extent (L3) — DSWx-HLS,2023-04-30-T00:00:00Z,,WMTS,https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/OPERA_L3_Dynamic_Surface_Water_Extent-HLS/default/{Time}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.png,,,,OPERA_L3_DSWX-HLS_V1_1.0,https://cmr.earthdata.nasa.gov/stac/POCLOUD,2023-04-30-T00:00:00Z
+wv-milky_seas-1,wv-milky_seas,,,54.4332,-5.3596,,,,,Background map only,2021-07-10-T00:0:00Z,,,,,,,,,
+wv-milky_seas-2,wv-milky_seas,,,105.7780,-0.3262,,,,VIIRS_SNPP_DayNightBand,Nighttime Imagery (Day/Night Band) — Suomi NPP / VIIRS,2021-07-07-T00:0:00Z,,WMTS,https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/VIIRS_SNPP_DayNightBand/default/{Time}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.png,,,,"VNP02DNB_NRT_2
+VNP03DNB_NRT_2
+VNP02DNB_2
+VNP03DNB_2","https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LAADS
+https://cmr.earthdata.nasa.gov/stac/LAADS",
+wv-milky_seas-3,wv-milky_seas,,,108.9668,-9.8791,,,,VIIRS_SNPP_DayNightBand,Nighttime Imagery (Day/Night Band) — Suomi NPP / VIIRS,2019-08-04-T00:00:00Z,,WMTS,https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/VIIRS_SNPP_DayNightBand/default/{Time}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.png,,,,"VNP02DNB_NRT_2
+VNP03DNB_NRT_2
+VNP02DNB_2
+VNP03DNB_2","https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LAADS
+https://cmr.earthdata.nasa.gov/stac/LAADS",
+wv-milky_seas-4,wv-milky_seas,,,108.9668,-9.8791,,,,VIIRS_SNPP_DayNightBand,Nighttime Imagery (Day/Night Band) — Suomi NPP / VIIRS,2019-07-28-T18:00:00Z,,WMTS,https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/VIIRS_SNPP_DayNightBand/default/{Time}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.png,,,,"VNP02DNB_NRT_2
+VNP03DNB_NRT_2
+VNP02DNB_2
+VNP03DNB_2","https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LAADS
+https://cmr.earthdata.nasa.gov/stac/LAADS",
+wv-milky_seas-5-1,wv-milky_seas,,,108.9668,-9.8791,,,,VIIRS_SNPP_DayNightBand,Nighttime Imagery (Day/Night Band) — Suomi NPP / VIIRS,2019-08-04-T00:00:00Z,,WMTS,https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/VIIRS_SNPP_DayNightBand/default/{Time}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.png,,,,"VNP02DNB_NRT_2
+VNP03DNB_NRT_2
+VNP02DNB_2
+VNP03DNB_2","https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LAADS
+https://cmr.earthdata.nasa.gov/stac/LAADS",2019-08-04-T00:00:00Z
+wv-milky_seas-5-2,wv-milky_seas,,,108.9668,-9.8791,,,,VIIRS_SNPP_Brightness_Temp_BandI5_Night,"Brightness Temperature (Band I5, Night) — Suomi NPP / VIIRS",2019-08-04-T00:00:00Z,,WMTS,https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/VIIRS_SNPP_Brightness_Temp_BandI5_Night/default/{Time}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.png,,,,"VNP02IMG_NRT_2
+VNP03IMG_NRT_2","https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS",2019-08-04-T00:00:00Z
+wv-milky_seas-6-1,wv-milky_seas,,,108.9668,-9.8791,,,,VIIRS_SNPP_DayNightBand,Nighttime Imagery (Day/Night Band) — Suomi NPP / VIIRS,2019-08-04-T00:00:00Z,,WMTS,https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/VIIRS_SNPP_DayNightBand/default/{Time}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.png,,,,"VNP02DNB_NRT_2
+VNP03DNB_NRT_2
+VNP02DNB_2
+VNP03DNB_2","https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LAADS
+https://cmr.earthdata.nasa.gov/stac/LAADS",2019-08-04-T00:00:00Z
+wv-milky_seas-6-2,wv-milky_seas,,,108.9668,-9.8791,,,,VIIRS_SNPP_L2_Sea_Surface_Temp_Night,"Sea Surface Temperature (Night, L2) — Suomi NPP / VIIRS",2019-08-04-T00:00:00Z,,WMTS,https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/VIIRS_SNPP_L2_Sea_Surface_Temp_Night/default/{Time}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.png,,,,"VIIRSN_L2_SST_NRT_2016.2
+VIIRSN_L2_SST_2016.2","https://cmr.earthdata.nasa.gov/stac/OB_DAAC
+https://cmr.earthdata.nasa.gov/stac/OB_DAAC",2019-08-04-T00:00:00Z
+wv-milky_seas-7-1,wv-milky_seas,,,108.9668,-9.8791,,,,VIIRS_SNPP_DayNightBand,Nighttime Imagery (Day/Night Band) — Suomi NPP / VIIRS,2019-08-04-T00:00:00Z,,WMTS,https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/VIIRS_SNPP_DayNightBand/default/{Time}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.png,,,,"VNP02DNB_NRT_2
+VNP03DNB_NRT_2
+VNP02DNB_2
+VNP03DNB_2","https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LAADS
+https://cmr.earthdata.nasa.gov/stac/LAADS",2019-08-04-T00:00:00Z
+wv-milky_seas-7-2,wv-milky_seas,,,108.9668,-9.8791,,,,VIIRS_SNPP_L2_Chlorophyll_A,Chlorophyll a (L2) — Suomi NPP / VIIRS,2019-08-04-T00:00:00Z,,WMTS,https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/VIIRS_SNPP_L2_Chlorophyll_A/default/{Time}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.png,,,,"VIIRSN_L2_OC_NRT_2022.0
+VIIRSN_L2_OC_2022.0","https://cmr.earthdata.nasa.gov/stac/OB_CLOUD
+https://cmr.earthdata.nasa.gov/stac/OB_CLOUD",2019-08-04-T00:00:00Z
+wv-milky_seas-8,wv-milky_seas,,,53.3659,3.8811,,,,VIIRS_SNPP_DayNightBand,Nighttime Imagery (Day/Night Band) — Suomi NPP / VIIRS,2018-01-20-T00:00:00Z,,WMTS,https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/VIIRS_SNPP_DayNightBand/default/{Time}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.png,,,,"VNP02DNB_NRT_2
+VNP03DNB_NRT_2
+VNP02DNB_2
+VNP03DNB_2","https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LAADS
+https://cmr.earthdata.nasa.gov/stac/LAADS",
+wv-milky_seas-9,wv-milky_seas,,,56.8311,11.1323,,,,VIIRS_SNPP_DayNightBand,Nighttime Imagery (Day/Night Band) — Suomi NPP / VIIRS,2021-01-17-T00:00:00Z,,WMTS,https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/VIIRS_SNPP_DayNightBand/default/{Time}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.png,,,,"VNP02DNB_NRT_2
+VNP03DNB_NRT_2
+VNP02DNB_2
+VNP03DNB_2","https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LAADS
+https://cmr.earthdata.nasa.gov/stac/LAADS",
+wv-milky_seas-10,wv-milky_seas,,,-20.3755,0.0286,,,,VIIRS_NOAA21_DayNightBand,Nighttime Imagery (Day/Night Band) — NOAA-21 / VIIRS,2025-08-24-T00:00:00Z,,WMTS,https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/VIIRS_NOAA21_DayNightBand/default/{Time}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.png,,,,"VJ202DNB_NRT_2.1
+VJ203DNB_NRT_2.1
+VJ202DNB_2.1
+VJ203DNB_2.1","https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LANCEMODIS
+https://cmr.earthdata.nasa.gov/stac/LAADS
+https://cmr.earthdata.nasa.gov/stac/LAADS",

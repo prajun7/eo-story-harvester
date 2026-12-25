@@ -420,5 +420,13 @@
   "checked": "2026-12-22",
   "evidence": "Title, year and first author agree with the Crossref record: Optimizing and comparing gap-filling techniques using simulated NDVI time series from remotely sensed global data (2019), International Journal of Applied Earth Observation and Geoinformation 76 93-111.",
   "rechecked": "Rechecked 2026-12-23: the publisher page refused automated reading; OpenAlex and Semantic Scholar both give the same title, first author and year (OpenAlex dates it 2018, the online date; Semantic Scholar 2019, the issue the story cites)."
+ },
+ "urban-health-final-dataset-3": {
+  "as_written": "Bunpei Tojo, \"Application of earth observation satellite data to public health Comparison of night light (VIIRS) and solar radiation (SGLI) and domestic COVID-19 epidemic\", Transdisciplinary 12th Federation of Science and Technology conference 2021\n",
+  "match": "Confirmed after check",
+  "doi": "10.11487/oukan.2021.0_B-4-4",
+  "registry": "JaLC",
+  "checked": "2026-12-24",
+  "evidence": "The registry record (doi.org, citation JSON) is in Japanese: title 地球観測衛星データの公衆衛生学への応用 (Application of earth observation satellite data to public health), author 東城 文柄 (Bunpei Tojo), 2021, 横幹連合コンファレンス予稿集 (proceedings of the Transdisciplinary Federation of Science and Technology conference), page B-4-4. Author, year, conference and the title's main part agree with the citation; the citation adds the subtitle."
  }
 }
